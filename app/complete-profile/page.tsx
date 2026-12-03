@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import EmployeeDetailsForm from "@/components/EmployeeDetailsForm";
 import LogoutButton from "@/components/LogoutButton";
+import SessionTokenCard from "@/components/SessionTokenCard";
 import { getSession } from "@/lib/auth";
 import { isEmployeeProfileComplete, type Employee } from "@/lib/employee";
 import { getEmployeeById } from "@/lib/employee-store";
@@ -32,7 +33,12 @@ async function CompleteProfileContent() {
     redirect("/dashboard");
   }
 
-  return <EmployeeDetailsForm employee={employee} />;
+  return (
+    <div className="space-y-6">
+      <EmployeeDetailsForm employee={employee} />
+      <SessionTokenCard />
+    </div>
+  );
 }
 
 function CompleteProfileFallback() {

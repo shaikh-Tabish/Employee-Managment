@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import LogoutButton from "@/components/LogoutButton";
+import SessionTokenCard from "@/components/SessionTokenCard";
 import { getSession } from "@/lib/auth";
 import { getEmployeeById } from "@/lib/employee-store";
 import { isEmployeeProfileComplete, type Employee } from "@/lib/employee";
@@ -99,6 +100,7 @@ async function ProfileContent() {
   return (
     <div className="space-y-6">
       <ProfileCard employee={employee} />
+      <SessionTokenCard />
     </div>
   );
 }
