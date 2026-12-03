@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id                     String    @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId             String    @unique
+  name                   String
+  age                    Int?
+  email                  String    @unique
+  phone                  String?
+  department             String?
+  passwordHash           String?
+  resetPasswordTokenHash String?
+  resetPasswordExpiresAt DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@map("employees")
+}
+
+model Counter {
+  id  String @id @map("_id")
+  seq Int    @default(0)
+
+  @@map("counters")
+}
