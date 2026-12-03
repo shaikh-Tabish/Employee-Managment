@@ -20,6 +20,7 @@ const PROFILE_FIELDS: { label: string; key: keyof Employee }[] = [
   { label: "Email", key: "email" },
   { label: "Mobile No", key: "phone" },
   { label: "Department", key: "department" },
+  { label: "Status", key: "status" },
 ];
 
 function ProfileCard({ employee }: { employee: Employee }) {
@@ -65,6 +66,23 @@ function ProfileCard({ employee }: { employee: Employee }) {
                 >
                   {employee.email}
                 </a>
+              ) : field.key === "status" ? (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ${
+                    employee.status === "active"
+                      ? "bg-emerald-100 text-emerald-800 ring-emerald-200"
+                      : "bg-amber-100 text-amber-800 ring-amber-200"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      employee.status === "active"
+                        ? "bg-emerald-500"
+                        : "bg-amber-500"
+                    }`}
+                  />
+                  {employee.status === "active" ? "Active" : "Registered"}
+                </span>
               ) : employee[field.key] === null ||
                 employee[field.key] === "" ? (
                 "—"

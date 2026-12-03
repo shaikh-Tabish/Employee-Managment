@@ -1,3 +1,5 @@
+export type EmployeeStatus = "registered" | "active";
+
 export interface Employee {
   id: string;
   employeeId: string;
@@ -6,6 +8,7 @@ export interface Employee {
   email: string;
   phone: string | null;
   department: string | null;
+  status: EmployeeStatus;
   createdAt: string;
   updatedAt: string;
 }
@@ -60,6 +63,11 @@ export interface NormalizedEmployeeDetails {
   department: string;
 }
 
+export interface EmailOtpInput {
+  email: string;
+  code: string;
+}
+
 /**
  * Returns true when the employee has filled all required post-login details.
  */
@@ -80,6 +88,53 @@ export const EMPTY_EMPLOYEE_DETAILS: EmployeeDetailsInput = {
   age: "",
   department: "",
 };
+
+export const EMPTY_EMAIL_OTP: EmailOtpInput = {
+  email: "",
+  code: "",
+};
+
+const OTP_PATTERN = /^\d{6}$/;
+
+/**
+ * Validates the email verification code submitted by the employee.
+ */
+export function validateEmailOtp(input: EmailOtpInput): {
+  errors: Partial<Record<keyof EmailOtpInput, string>>;
+  data: { email: string; code: string } | null;
+} {
+  const errors: Partial<Record<keyof EmailOtpInput, string>> = {};
+  const email = input.email.trim().toLowerCase();
+  const code = input.code.trim();
+
+  if (!email) {
+    errors.email = "Email is required.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  if (!code) {
+    errors.code = "Enter the 6-digit code from your email.";
+  } else if (!OTP_PATTERN.test(code)) {
+    errors.code = "The code must be exactly 6 digits.";
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { errors, data: null };
+  }
+  return { errors: {}, data: { email, code } };
+}
+
+export function parseEmailOtpInput(body: unknown): EmailOtpInput {
+  const record = (body && typeof body === "object" ? body : {}) as Record<
+    string,
+    unknown
+  >;
+  return {
+    email: String(record.email ?? ""),
+    code: String(record.code ?? record.otp ?? ""),
+  };
+}
 
 export type SignupFieldName = keyof SignupFormInput;
 
@@ -396,7 +451,15 @@ export function parseEmployeeDetailsInput(body: unknown): EmployeeDetailsInput {
  * Formats employee records as an RFC 4180 CSV string.
  */
 export function employeesToCsv(employees: Employee[]): string {
-  const headers = ["Employee ID", "Name", "Age", "Email", "Phone No", "Created At"];
+  const headers = [
+    "Employee ID",
+    "Name",
+    "Age",
+    "Email",
+    "Phone No",
+    "Status",
+    "Created At",
+  ];
   const escapeCell = (value: string | number | null | undefined) => {
     const str = String(value ?? "");
     if (/[",\n\r]/.test(str)) {
@@ -406,7 +469,15 @@ export function employeesToCsv(employees: Employee[]): string {
   };
 
   const rows = employees.map((emp) =>
-    [emp.employeeId, emp.name, emp.age, emp.email, emp.phone, emp.createdAt]
+    [
+      emp.employeeId,
+      emp.name,
+      emp.age,
+      emp.email,
+      emp.phone,
+      emp.status,
+      emp.createdAt,
+    ]
       .map(escapeCell)
       .join(",")
   );

@@ -234,4 +234,77 @@ export async function trySendPasswordResetEmail(
   }
 }
 
+export type EmailOtpEmailEmployee = Pick<
+  Employee,
+  "employeeId" | "name" | "email"
+>;
+
+/**
+ * Sends a 6-digit account verification code to the employee via Resend.
+ */
+export async function sendOtpEmail(
+  employee: EmailOtpEmailEmployee,
+  code: string
+): Promise<{ id?: string } | null> {
+  const resend = getResendClient();
+  const from = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
+
+  const safeName = escapeHtml(employee.name);
+  const safeCode = escapeHtml(code);
+
+  const { data, error } = await resend.emails.send({
+    from,
+    to: [employee.email],
+    subject: `${code} is your employee account verification code`,
+    text: [
+      `Hi ${employee.name},`,
+      "",
+      "Your employee account is registered but not active yet.",
+      `Your verification code is: ${code}`,
+      "",
+      "This code expires in 10 minutes and can only be used once.",
+      "If you did not create this account, you can ignore this email.",
+      "Regards,",
+      "HR Team",
+    ].join("\n"),
+    html: `
+      <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
+        <h2 style="margin-bottom: 8px; color: #1e293b;">Verify your email</h2>
+        <p style="margin-top: 0;">Hi ${safeName}, your employee account is registered but not active yet.</p>
+        <p style="margin: 20px 0 8px;">Your verification code is:</p>
+        <p style="margin: 0 0 20px; font-size: 34px; font-weight: 700; letter-spacing: 8px; color: #4f46e5;">${safeCode}</p>
+        <p>Enter this code on the verification page to activate your account. It expires in 10 minutes and can only be used once.</p>
+        <p>If you did not create this account, you can ignore this email.</p>
+        <p style="margin-bottom: 0;">Regards,<br /><strong>HR Team</strong></p>
+      </div>
+    `,
+  });
+
+  if (error) {
+    throw new EmailDeliveryError(
+      error.message || "Failed to send verification email."
+    );
+  }
+
+  return data;
+}
+
+/**
+ * Best-effort wrapper for OTP delivery; the code stays valid if sending fails.
+ */
+export async function trySendOtpEmail(
+  employee: EmailOtpEmailEmployee,
+  code: string
+): Promise<EmailStatus> {
+  try {
+    const data = await sendOtpEmail(employee, code);
+    return { sent: true, id: data?.id ?? null };
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Failed to send verification email.";
+    console.error("Verification email error:", message);
+    return { sent: false, error: message };
+  }
+}
+
 export default sendWelcomeEmail;

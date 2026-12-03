@@ -34,6 +34,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (employee.status === "registered") {
+      return NextResponse.json(
+        {
+          error:
+            "Your account is registered but not active yet. Verify the 6-digit code sent to your email.",
+          requiresVerification: true,
+          email: employee.email,
+        },
+        { status: 403 }
+      );
+    }
+
     const response = NextResponse.json({ employee });
     response.cookies.set(
       SESSION_COOKIE,

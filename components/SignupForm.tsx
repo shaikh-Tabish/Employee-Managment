@@ -71,6 +71,10 @@ export default function SignupForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [banner, setBanner] = useState<StatusBanner | null>(null);
   const [registered, setRegistered] = useState<Employee | null>(null);
+  const [emailStatus, setEmailStatus] = useState<{
+    sent: boolean;
+    error?: string;
+  } | null>(null);
 
   const clientValidation = useMemo(() => validateSignupInput(form), [form]);
 
@@ -149,6 +153,7 @@ export default function SignupForm() {
       }
 
       setRegistered(payload.employee);
+      setEmailStatus(payload.emailStatus ?? null);
       setForm(EMPTY_SIGNUP_FORM);
       setTouched({});
       setServerErrors({});
@@ -169,23 +174,42 @@ export default function SignupForm() {
           ✓
         </div>
         <h2 className="mt-4 text-xl font-semibold text-slate-900">
-          Account created
+          Account registered
         </h2>
-        <p className="mt-2 text-sm text-slate-600">
+        <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-amber-200">
+          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+          Status: Registered
+        </span>
+        <p className="mt-3 text-sm text-slate-600">
           You are registered as{" "}
           <span className="font-semibold text-slate-900">
             {registered.name}
           </span>{" "}
-          ({registered.employeeId}). You can now sign in with{" "}
-          <span className="font-medium text-slate-900">{registered.email}</span>{" "}
-          and your password.
+          ({registered.employeeId}). Your account becomes{" "}
+          <span className="font-semibold text-slate-900">active</span> after you
+          verify the 6-digit code sent to{" "}
+          <span className="font-medium text-slate-900">{registered.email}</span>.
         </p>
-        <Link
-          href="/login"
-          className="mt-6 inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 focus:ring-3 focus:ring-indigo-200 focus:outline-none"
-        >
-          Continue to Sign In
-        </Link>
+        {emailStatus && !emailStatus.sent && (
+          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800">
+            We could not send the verification email automatically. Open the
+            verification page and tap &quot;Resend code&quot;.
+          </p>
+        )}
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href={`/verify-otp?email=${encodeURIComponent(registered.email)}`}
+            className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 focus:ring-3 focus:ring-indigo-200 focus:outline-none"
+          >
+            Verify Email
+          </Link>
+          <Link
+            href="/login"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:ring-3 focus:ring-slate-200 focus:outline-none"
+          >
+            Go to Sign In
+          </Link>
+        </div>
       </section>
     );
   }

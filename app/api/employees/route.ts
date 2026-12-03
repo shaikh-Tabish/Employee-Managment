@@ -13,10 +13,11 @@ import {
 import {
   createEmployee,
   deleteEmployeesBulk,
+  issueEmailOtp,
   listEmployees,
   nextEmployeeId,
 } from "@/lib/employee-store";
-import { trySendWelcomeEmail } from "@/Service/emailService";
+import { trySendOtpEmail } from "@/Service/emailService";
 
 const ALLOWED_SORT_FIELDS = new Set<EmployeeSortField>([
   "createdAt",
@@ -72,7 +73,17 @@ export async function POST(request: NextRequest) {
       { ...data, employeeId },
       password
     );
-    const emailStatus = await trySendWelcomeEmail(employee);
+
+    // New accounts start as "registered" and only become "active" after the
+    // 6-digit code sent to their email is verified.
+    const otp = await issueEmailOtp(employee.email);
+    const emailStatus = otp
+      ? await trySendOtpEmail(otp.employee, otp.code)
+      : {
+          sent: false,
+          error: "Could not prepare a verification code. Please request a new one.",
+        };
+
     return NextResponse.json({ employee, emailStatus }, { status: 201 });
   } catch (err) {
     return handleApiError(err, "Failed to save employee record.");

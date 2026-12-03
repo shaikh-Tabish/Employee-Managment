@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import {
   Prisma,
@@ -17,6 +18,13 @@ import {
   type NormalizedEmployeeDetails,
 } from "./employee";
 import { connectToDatabase, prisma } from "./prisma";
+import {
+  EMAIL_OTP_MAX_ATTEMPTS,
+  EMAIL_OTP_RESEND_COOLDOWN_MS,
+  EMAIL_OTP_TTL_MS,
+  createEmailOtp,
+  hashEmailOtp,
+} from "./email-otp";
 import {
   createPasswordResetToken,
   hashPasswordResetToken,
@@ -41,6 +49,23 @@ export class InvalidInputError extends Error {
   }
 }
 
+export type EmailOtpErrorCode =
+  | "not_found"
+  | "already_active"
+  | "expired"
+  | "too_many_attempts"
+  | "invalid"
+  | "too_soon";
+
+export class EmailOtpError extends Error {
+  code: EmailOtpErrorCode;
+  constructor(code: EmailOtpErrorCode, message: string) {
+    super(message);
+    this.name = "EmailOtpError";
+    this.code = code;
+  }
+}
+
 const OBJECT_ID_PATTERN = /^[0-9a-fA-F]{24}$/;
 
 function serializeEmployee(doc: PrismaEmployee): Employee {
@@ -52,6 +77,7 @@ function serializeEmployee(doc: PrismaEmployee): Employee {
     email: doc.email,
     phone: doc.phone ?? null,
     department: doc.department ?? null,
+    status: doc.status === "registered" ? "registered" : "active",
     createdAt: doc.createdAt.toISOString(),
     updatedAt: doc.updatedAt.toISOString(),
   };
@@ -270,12 +296,147 @@ export async function createEmployee(
   const passwordHash = await bcrypt.hash(password, 10);
   try {
     const created = await prisma.employee.create({
-      data: { ...payload, passwordHash },
+      data: { ...payload, status: "registered", passwordHash },
     });
     return serializeEmployee(created);
   } catch (err) {
     handleDuplicateKeyError(err, payload);
   }
+}
+
+function recordsMatch(left: string, right: string): boolean {
+  const leftBuffer = Buffer.from(left);
+  const rightBuffer = Buffer.from(right);
+  return (
+    leftBuffer.length === rightBuffer.length &&
+    timingSafeEqual(leftBuffer, rightBuffer)
+  );
+}
+
+/**
+ * Issues a fresh 6-digit email verification code for a registered account.
+ * Only the hash is stored; the plain code is returned so it can be emailed.
+ */
+export async function issueEmailOtp(
+  email: string
+): Promise<{ employee: Employee; code: string } | null> {
+  await connectToDatabase();
+  const doc = await prisma.employee.findUnique({
+    where: { email: email.trim().toLowerCase() },
+  });
+
+  if (!doc) {
+    return null;
+  }
+
+  if (doc.status !== "registered") {
+    throw new EmailOtpError(
+      "already_active",
+      "This account is already active. You can sign in."
+    );
+  }
+
+  const issuedAt = doc.emailOtpExpiresAt
+    ? doc.emailOtpExpiresAt.getTime() - EMAIL_OTP_TTL_MS
+    : 0;
+  if (doc.emailOtpExpiresAt && Date.now() < issuedAt + EMAIL_OTP_RESEND_COOLDOWN_MS) {
+    throw new EmailOtpError(
+      "too_soon",
+      "Please wait a minute before requesting another code."
+    );
+  }
+
+  const otp = createEmailOtp();
+  const updated = await prisma.employee.update({
+    where: { id: doc.id },
+    data: {
+      emailOtpHash: otp.codeHash,
+      emailOtpExpiresAt: otp.expiresAt,
+      emailOtpAttempts: 0,
+    },
+  });
+
+  return { employee: serializeEmployee(updated), code: otp.code };
+}
+
+/**
+ * Checks a 6-digit email code and flips a registered account to active.
+ */
+export async function verifyEmailOtp(
+  email: string,
+  code: string
+): Promise<Employee> {
+  await connectToDatabase();
+  const doc = await prisma.employee.findUnique({
+    where: { email: email.trim().toLowerCase() },
+  });
+
+  if (!doc) {
+    throw new EmailOtpError(
+      "not_found",
+      "We could not find an account with that email."
+    );
+  }
+
+  if (doc.status !== "registered") {
+    throw new EmailOtpError(
+      "already_active",
+      "This account is already active. You can sign in."
+    );
+  }
+
+  if (!doc.emailOtpHash || !doc.emailOtpExpiresAt) {
+    throw new EmailOtpError(
+      "expired",
+      "This code has expired. Request a new one."
+    );
+  }
+
+  if (doc.emailOtpExpiresAt.getTime() <= Date.now()) {
+    throw new EmailOtpError(
+      "expired",
+      "This code has expired. Request a new one."
+    );
+  }
+
+  if (doc.emailOtpAttempts >= EMAIL_OTP_MAX_ATTEMPTS) {
+    throw new EmailOtpError(
+      "too_many_attempts",
+      "Too many incorrect attempts. Request a new code."
+    );
+  }
+
+  if (!recordsMatch(hashEmailOtp(code), doc.emailOtpHash)) {
+    const updated = await prisma.employee.update({
+      where: { id: doc.id },
+      data: { emailOtpAttempts: { increment: 1 } },
+      select: { emailOtpAttempts: true },
+    });
+
+    if (updated.emailOtpAttempts >= EMAIL_OTP_MAX_ATTEMPTS) {
+      throw new EmailOtpError(
+        "too_many_attempts",
+        "Too many incorrect attempts. Request a new code."
+      );
+    }
+
+    throw new EmailOtpError(
+      "invalid",
+      "That code is incorrect. Check your email and try again."
+    );
+  }
+
+  const activated = await prisma.employee.update({
+    where: { id: doc.id },
+    data: {
+      status: "active",
+      emailOtpHash: null,
+      emailOtpExpiresAt: null,
+      emailOtpAttempts: 0,
+    },
+  });
+
+  return serializeEmployee(activated);
 }
 
 /**

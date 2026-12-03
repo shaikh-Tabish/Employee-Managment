@@ -3,6 +3,7 @@ import { Prisma } from "@/lib/generated/prisma/client";
 import { DatabaseConnectionError } from "./prisma";
 import {
   ConflictError,
+  EmailOtpError,
   InvalidInputError,
   NotFoundError,
 } from "./employee-store";
@@ -59,6 +60,19 @@ export function handleApiError(
 
   if (err instanceof NotFoundError) {
     return NextResponse.json({ error: err.message }, { status: 404 });
+  }
+
+  if (err instanceof EmailOtpError) {
+    const status =
+      err.code === "too_soon" || err.code === "too_many_attempts"
+        ? 429
+        : err.code === "already_active"
+          ? 409
+          : 400;
+    return NextResponse.json(
+      { error: err.message, code: err.code },
+      { status }
+    );
   }
 
   if (

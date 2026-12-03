@@ -32,7 +32,17 @@ export default function LoginForm() {
       const payload = (await response.json().catch(() => ({}))) as {
         error?: string;
         employee?: Employee;
+        requiresVerification?: boolean;
+        email?: string;
       };
+
+      if (response.status === 403 && payload.requiresVerification) {
+        router.replace(
+          `/verify-otp?email=${encodeURIComponent(payload.email ?? email)}`
+        );
+        router.refresh();
+        return;
+      }
 
       if (!response.ok) {
         setError(payload.error ?? "Invalid email or password.");
