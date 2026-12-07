@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../lib/generated/prisma"
+  provider      = "prisma-client"
+  output        = "../lib/generated/prisma"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -16,6 +17,8 @@ model Employee {
   email                  String    @unique
   phone                  String?
   department             String?
+  jobTitle               String?
+  managerEmployeeId      String?
   status                 String    @default("active")
   passwordHash           String?
   emailOtpHash           String?
@@ -34,4 +37,403 @@ model Counter {
   seq Int    @default(0)
 
   @@map("counters")
+}
+
+enum LeaveType {
+  CASUAL
+  SICK
+  EARNED
+  COMP_OFF
+  WFH
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model LeaveRequest {
+  id           String      @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId   String      @db.ObjectId
+  employeeName String
+  employeeCode String
+  type         LeaveType
+  startDate    DateTime
+  endDate      DateTime
+  days         Float
+  reason       String
+  status       LeaveStatus @default(PENDING)
+  reviewerNote String?
+  reviewedBy   String?
+  reviewedAt   DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([employeeId])
+  @@index([status])
+  @@map("leave_requests")
+}
+
+model Holiday {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  date      DateTime
+  name      String
+  type      String   @default("Public Holiday")
+  year      Int
+  createdAt DateTime @default(now())
+
+  @@unique([date, name])
+  @@index([year])
+  @@map("holidays")
+}
+
+enum AttendanceStatus {
+  PRESENT
+  HALF_DAY
+  ABSENT
+  WFH
+}
+
+enum RegularizationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Shift {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  startTime  String
+  endTime    String
+  timezone   String   @default("Asia/Kolkata")
+  workingDays String  @default("Mon,Tue,Wed,Thu,Fri")
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("shifts")
+}
+
+model ShiftSchedule {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId   String   @db.ObjectId
+  employeeName String
+  employeeCode String
+  shiftId      String   @db.ObjectId
+  shiftName    String
+  startTime    String
+  endTime      String
+  date         DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([employeeId])
+  @@index([date])
+  @@map("shift_schedules")
+}
+
+model AttendanceRecord {
+  id             String           @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId     String           @db.ObjectId
+  employeeName   String
+  employeeCode   String
+  date           DateTime
+  checkInAt      DateTime?
+  checkOutAt     DateTime?
+  checkInLat     Float?
+  checkInLng     Float?
+  checkInAccuracy Float?
+  checkInAddress String?
+  checkOutLat    Float?
+  checkOutLng    Float?
+  checkOutAccuracy Float?
+  checkOutAddress String?
+  withinFence    Boolean?
+  distanceMeters Float?
+  selfieDataUrl  String?
+  shiftName      String?
+  status         AttendanceStatus @default(PRESENT)
+  workNotes      String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([employeeId])
+  @@index([date])
+  @@map("attendance_records")
+}
+
+model AttendanceRegularization {
+  id              String               @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId      String               @db.ObjectId
+  employeeName    String
+  employeeCode    String
+  date            DateTime
+  requestedCheckIn  DateTime?
+  requestedCheckOut DateTime?
+  reason          String
+  status          RegularizationStatus @default(PENDING)
+  reviewerNote    String?
+  reviewedBy      String?
+  reviewedAt      DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([employeeId])
+  @@index([status])
+  @@map("attendance_regularizations")
+}
+
+model Payslip {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId    String   @db.ObjectId
+  employeeName  String
+  employeeCode  String
+  month         Int
+  year          Int
+  basic         Float
+  hra           Float
+  allowances    Float
+  bonus         Float    @default(0)
+  grossEarnings Float
+  pf            Float
+  professionalTax Float  @default(200)
+  incomeTax     Float
+  otherDeductions Float  @default(0)
+  totalDeductions Float
+  netPay        Float
+  status        String   @default("Published")
+  createdAt     DateTime @default(now())
+
+  @@unique([employeeId, month, year])
+  @@index([employeeId])
+  @@map("payslips")
+}
+
+model TaxComputation {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId     String   @db.ObjectId
+  employeeName   String
+  employeeCode   String
+  financialYear  String
+  grossAnnual    Float
+  standardDeduction Float @default(50000)
+  taxableIncome  Float
+  totalTax       Float
+  cess           Float
+  netTax         Float
+  regime         String   @default("New")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([employeeId, financialYear])
+  @@index([employeeId])
+  @@map("tax_computations")
+}
+
+enum TravelStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum ClaimStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  PAID
+}
+
+model TravelRequest {
+  id            String       @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId    String       @db.ObjectId
+  employeeName  String
+  employeeCode  String
+  destination   String
+  purpose       String
+  startDate     DateTime
+  endDate       DateTime
+  estimatedCost Float
+  status        TravelStatus @default(SUBMITTED)
+  reviewerNote  String?
+  reviewedBy    String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([employeeId])
+  @@map("travel_requests")
+}
+
+model ReimbursementClaim {
+  id             String      @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId     String      @db.ObjectId
+  employeeName   String
+  employeeCode   String
+  travelRequestId String?
+  category       String
+  amount         Float
+  description    String
+  receiptName    String?
+  receiptDataUrl String?
+  status         ClaimStatus @default(SUBMITTED)
+  policyFlags    String[]    @default([])
+  reviewerNote   String?
+  reviewedBy     String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([employeeId])
+  @@index([status])
+  @@map("reimbursement_claims")
+}
+
+model Goal {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId   String   @db.ObjectId
+  employeeName String
+  employeeCode String
+  title        String
+  description  String?
+  type         String   @default("OKR")
+  metric       String?
+  targetValue  Float?
+  currentValue Float    @default(0)
+  progress     Int      @default(0)
+  status       String   @default("On Track")
+  cycle        String   @default("2026")
+  dueDate      DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([employeeId])
+  @@map("goals")
+}
+
+model Feedback {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  fromEmployeeId String @db.ObjectId
+  fromName     String
+  toEmployeeId String   @db.ObjectId
+  toName       String
+  type         String   @default("continuous")
+  message      String
+  rating       Int?
+  createdAt    DateTime @default(now())
+
+  @@index([toEmployeeId])
+  @@map("feedback")
+}
+
+model Appraisal {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId     String   @db.ObjectId
+  employeeName   String
+  employeeCode   String
+  cycle          String
+  type           String
+  selfRating     Int?
+  managerRating  Int?
+  selfComments   String?
+  managerComments String?
+  peerReviews    String[] @default([])
+  status         String   @default("Draft")
+  reviewerName   String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([employeeId])
+  @@map("appraisals")
+}
+
+model Course {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  category    String   @default("General")
+  durationMins Int     @default(30)
+  isCompliance Boolean @default(false)
+  content     String
+  createdAt   DateTime @default(now())
+
+  @@map("courses")
+}
+
+model CourseEnrollment {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId   String   @db.ObjectId
+  employeeName String
+  courseId     String   @db.ObjectId
+  courseTitle  String
+  progress     Int      @default(0)
+  completed    Boolean  @default(false)
+  completedAt  DateTime?
+  certificateCode String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([employeeId, courseId])
+  @@index([employeeId])
+  @@map("course_enrollments")
+}
+
+model Recognition {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  fromEmployeeId String @db.ObjectId
+  fromName     String
+  toEmployeeId String   @db.ObjectId
+  toName       String
+  badge        String
+  message      String
+  createdAt    DateTime @default(now())
+
+  @@index([toEmployeeId])
+  @@map("recognitions")
+}
+
+model Survey {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String?
+  type        String   @default("survey")
+  options     String[] @default([])
+  isActive    Boolean  @default(true)
+  createdBy   String
+  createdAt   DateTime @default(now())
+
+  @@map("surveys")
+}
+
+model SurveyResponse {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  surveyId   String   @db.ObjectId
+  employeeId String   @db.ObjectId
+  employeeName String
+  answer     String
+  score      Int?
+  createdAt  DateTime @default(now())
+
+  @@unique([surveyId, employeeId])
+  @@index([surveyId])
+  @@map("survey_responses")
+}
+
+model Ticket {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId   String   @db.ObjectId
+  employeeName String
+  employeeCode String
+  category     String
+  priority     String   @default("Medium")
+  subject      String
+  description  String
+  status       String   @default("Open")
+  assignee     String?
+  resolution   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([employeeId])
+  @@index([status])
+  @@map("tickets")
 }

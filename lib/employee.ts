@@ -8,6 +8,8 @@ export interface Employee {
   email: string;
   phone: string | null;
   department: string | null;
+  jobTitle: string | null;
+  managerEmployeeId: string | null;
   status: EmployeeStatus;
   createdAt: string;
   updatedAt: string;

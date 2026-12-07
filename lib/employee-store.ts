@@ -77,6 +77,8 @@ function serializeEmployee(doc: PrismaEmployee): Employee {
     email: doc.email,
     phone: doc.phone ?? null,
     department: doc.department ?? null,
+    jobTitle: doc.jobTitle ?? null,
+    managerEmployeeId: doc.managerEmployeeId ?? null,
     status: doc.status === "registered" ? "registered" : "active",
     createdAt: doc.createdAt.toISOString(),
     updatedAt: doc.updatedAt.toISOString(),

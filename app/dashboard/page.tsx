@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import LogoutButton from "@/components/LogoutButton";
 import SessionTokenCard from "@/components/SessionTokenCard";
+import WorkspaceHeader from "@/components/WorkspaceHeader";
 import { getSession } from "@/lib/auth";
 import { getEmployeeById } from "@/lib/employee-store";
 import { isEmployeeProfileComplete, type Employee } from "@/lib/employee";
@@ -43,27 +43,18 @@ function ProfileCard({ employee }: { employee: Employee }) {
           {initials || "?"}
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-slate-900">
-            {employee.name}
-          </h2>
-          <p className="text-sm text-slate-500">
-            Member since {memberSince}
-          </p>
+          <h2 className="text-xl font-semibold text-slate-900">{employee.name}</h2>
+          <p className="text-sm text-slate-500">Member since {memberSince}</p>
         </div>
       </div>
 
       <dl className="grid gap-px bg-slate-100 sm:grid-cols-2">
         {PROFILE_FIELDS.map((field) => (
           <div key={field.key} className="bg-white px-6 py-4">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              {field.label}
-            </dt>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">{field.label}</dt>
             <dd className="mt-1 text-sm font-medium text-slate-900">
               {field.key === "email" ? (
-                <a
-                  href={`mailto:${employee.email}`}
-                  className="hover:text-indigo-600 hover:underline"
-                >
+                <a href={`mailto:${employee.email}`} className="hover:text-indigo-600 hover:underline">
                   {employee.email}
                 </a>
               ) : field.key === "status" ? (
@@ -74,17 +65,10 @@ function ProfileCard({ employee }: { employee: Employee }) {
                       : "bg-amber-100 text-amber-800 ring-amber-200"
                   }`}
                 >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      employee.status === "active"
-                        ? "bg-emerald-500"
-                        : "bg-amber-500"
-                    }`}
-                  />
+                  <span className={`h-1.5 w-1.5 rounded-full ${employee.status === "active" ? "bg-emerald-500" : "bg-amber-500"}`} />
                   {employee.status === "active" ? "Active" : "Registered"}
                 </span>
-              ) : employee[field.key] === null ||
-                employee[field.key] === "" ? (
+              ) : employee[field.key] === null || employee[field.key] === "" ? (
                 "—"
               ) : (
                 String(employee[field.key])
@@ -136,21 +120,9 @@ function ProfileFallback() {
 export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-              HR Workspace
-            </p>
-            <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
-              My Profile
-            </h1>
-          </div>
-          <LogoutButton />
-        </div>
-      </header>
+      <WorkspaceHeader title="My Profile" description="Your account and employee details." active="/dashboard" maxWidth="max-w-5xl" />
 
-      <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
         <Suspense fallback={<ProfileFallback />}>
           <ProfileContent />
         </Suspense>

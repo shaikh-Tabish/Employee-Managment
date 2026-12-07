@@ -11,6 +11,7 @@ import {
   EmailConfigurationError,
   EmailDeliveryError,
 } from "@/Service/emailService";
+import { LeaveConflictError } from "./leave-store";
 
 export class BadRequestError extends Error {
   fieldErrors?: Partial<Record<string, string>>;
@@ -56,6 +57,10 @@ export function handleApiError(
       { error: err.message, fieldErrors: { [err.field]: err.message } },
       { status: 409 }
     );
+  }
+
+  if (err instanceof LeaveConflictError) {
+    return NextResponse.json({ error: err.message }, { status: 409 });
   }
 
   if (err instanceof NotFoundError) {

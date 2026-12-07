@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HR Workspace - Complete Beginner's Guide</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --green: #047857;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+    --sky: #0369a1;
+    --sky-soft: #f0f9ff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 12.4px;
+    line-height: 1.55;
+    color: var(--body);
+    background: #f1f5f9;
+  }
+  .doc {
+    width: 210mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 16mm 15mm 20mm;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, .12);
+  }
+  h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; margin: 0; }
+  h1 { font-size: 24px; letter-spacing: -.02em; }
+  h2 { font-size: 16.5px; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--indigo-soft); }
+  h3 { font-size: 13.6px; margin: 16px 0 6px; color: #3730a3; }
+  h4 { font-size: 12.4px; margin: 12px 0 4px; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 6px 20px; padding: 0; }
+  li { margin: 3px 0; }
+  strong { color: var(--ink); }
+  a { color: var(--indigo); text-decoration: none; }
+  code, .mono {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 10.7px;
+    background: #f1f5f9;
+    color: #be123c;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 4px;
+    white-space: nowrap;
+  }
+  pre {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 10.2px;
+    line-height: 1.45;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--indigo);
+    border-radius: 6px;
+    padding: 9px 11px;
+    overflow: auto;
+    white-space: pre-wrap;
+    color: #1e293b;
+    margin: 8px 0;
+  }
+  pre code { background: none; border: 0; padding: 0; color: inherit; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 11.2px; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: var(--indigo-soft); color: #312e81; font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfcfe; }
+  tr { page-break-inside: avoid; }
+  .section { page-break-before: always; }
+  .section:first-of-type { page-break-before: auto; }
+  .cover { page-break-after: always; padding-top: 12mm; }
+  .cover .kicker { color: var(--indigo); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .cover h1 { font-size: 40px; margin: 10px 0 6px; letter-spacing: -.03em; }
+  .cover .subtitle { font-size: 17px; color: #475569; max-width: 150mm; line-height: 1.45; }
+  .cover .rule { height: 5px; width: 70mm; background: linear-gradient(90deg, #4f46e5, #22d3ee); border-radius: 4px; margin: 20px 0; }
+  .cover .badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 26px; }
+  .chip { display: inline-block; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 3px 10px; font-size: 10.6px; font-weight: 600; }
+  .cover .meta { font-size: 11.5px; color: var(--muted); line-height: 1.9; border-top: 1px solid var(--line); padding-top: 12px; }
+  .cover .learn { margin-top: 22px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fbfcfe; }
+  .cover .learn h3 { margin-top: 0; }
+  .cover .learn ul { columns: 2; column-gap: 24px; }
+  .notice { border: 1px solid #fbcfe8; background: #fdf2f8; border-radius: 8px; padding: 10px 13px; margin: 12px 0; font-size: 11.6px; }
+  .tip, .warn, .note, .danger { border-radius: 8px; padding: 9px 12px; margin: 10px 0; font-size: 11.8px; page-break-inside: avoid; }
+  .tip { border: 1px solid #a7f3d0; background: var(--green-soft); }
+  .warn { border: 1px solid #fde68a; background: var(--amber-soft); }
+  .note { border: 1px solid #bae6fd; background: var(--sky-soft); }
+  .danger { border: 1px solid #fecdd3; background: var(--rose-soft); }
+  .tip b, .warn b, .note b, .danger b { color: var(--ink); }
+  .toc { margin-top: 6px; }
+  .toc ol { columns: 2; column-gap: 28px; margin-left: 18px; }
+  .toc li { margin: 4px 0; font-size: 11.8px; }
+  .toc .sub { color: var(--muted); font-size: 10.8px; }
+  .lead { font-size: 13px; color: #475569; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: #fff; page-break-inside: avoid; }
+  .card h4 { margin: 0 0 4px; color: #3730a3; }
+  .card p { margin: 3px 0; font-size: 11.5px; }
+  .kv { display: grid; grid-template-columns: 34mm 1fr; gap: 2px 10px; margin: 6px 0; font-size: 11.5px; }
+  .kv .k { color: var(--muted); font-weight: 600; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; }
+  .flow .box { border: 1px solid #c7d2fe; background: var(--indigo-soft); color: #312e81; border-radius: 8px; padding: 6px 9px; font-size: 10.8px; font-weight: 600; }
+  .flow .arrow { color: #6366f1; font-weight: 700; font-size: 14px; }
+  .stack { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .layer { border: 1px solid var(--line); border-left: 5px solid var(--indigo); border-radius: 6px; padding: 8px 11px; background: #fbfcfe; }
+  .layer b { display: block; color: var(--ink); font-size: 12px; }
+  .layer span { font-size: 11.4px; color: var(--muted); }
+  .pagehead { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; border-bottom: 2px solid var(--indigo-soft); padding-bottom: 7px; margin-bottom: 10px; }
+  .pagehead .tag { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--indigo); border: 1px solid #c7d2fe; background: var(--indigo-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .small { font-size: 10.7px; color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+  .footer-note { margin-top: 26px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.4px; }
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li { padding-left: 20px; position: relative; }
+  .checklist li:before { content: "☐"; position: absolute; left: 0; color: var(--indigo); font-size: 13px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--indigo); color: #fff; font-size: 10px; font-weight: 700; margin-right: 5px; }
+  @media print {
+    @page { size: A4; margin: 14mm 13mm 14mm; }
+    body { background: #fff; font-size: 12.1px; }
+    .doc { width: auto; margin: 0; padding: 0; box-shadow: none; }
+    a { color: inherit; }
+    .cover { padding-top: 4mm; }
+    pre { font-size: 9.8px; }
+    table { font-size: 10.8px; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <p class="kicker">Beginner's Guide · Version 1.0</p>
+  <h1>HR Workspace</h1>
+  <p class="subtitle">The complete, plain-language guide to the employee portal: every page, every component, every API, the database, security, and deployment.</p>
+  <div class="rule"></div>
+  <div class="badges">
+    <span class="chip">Next.js 16</span>
+    <span class="chip">React 19</span>
+    <span class="chip">TypeScript</span>
+    <span class="chip">Tailwind CSS 4</span>
+    <span class="chip">Prisma 6</span>
+    <span class="chip">MongoDB</span>
+    <span class="chip">Resend email</span>
+    <span class="chip">Vercel</span>
+  </div>
+  <div class="learn">
+    <h3>What you will understand after reading</h3>
+    <ul>
+      <li>What each technology does and why it is used</li>
+      <li>How a click travels from browser to database and back</li>
+      <li>How signup, email OTP, login, JWT, and password reset work</li>
+      <li>What all 16 pages and 18 components do</li>
+      <li>How every API route is structured</li>
+      <li>How the database schema models the HR domain</li>
+      <li>How leave, attendance, payroll, and expense rules are calculated</li>
+      <li>How to run the project locally</li>
+      <li>How to deploy it to Vercel safely</li>
+      <li>How to fix the most common errors</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <b>Project folder:</b> <code>C:\Users\Shaikh Tabish\Downloads\EMPLOYEE-FORM</code><br />
+    <b>Stack:</b> Next.js App Router + Prisma + MongoDB + Resend + JWT session cookie<br />
+    <b>Prepared:</b> 7 December 2026<br />
+    <b>Secrets:</b> This document contains variable names and placeholders only, never real keys.
+  </div>
+  <div class="notice">
+    <b>How to use this guide:</b> Read Sections 1–6 in order to build the mental model. Then keep Sections 7–11 open as a reference while you read the code. Sections 13–15 are the hands-on runbook. You do not need to memorise anything; the goal is to know <i>where</i> each thing lives and <i>why</i>.
+  </div>
+</section>
+
+<!-- ============================== TOC ============================== -->
+<section>
+  <h1>Contents</h1>
+  <div class="toc">
+    <ol>
+      <li>The Big Picture <span class="sub">— what the app does and how a request flows</span></li>
+      <li>Technology Stack <span class="sub">— every tool, in plain English</span></li>
+      <li>Folder and File Map <span class="sub">— where everything lives</span></li>
+      <li>Environment Variables <span class="sub">— configuration and secrets</span></li>
+      <li>Database Explained <span class="sub">— models, fields, and relationships</span></li>
+      <li>Authentication and Account Lifecycle <span class="sub">— signup, OTP, login, JWT, reset</span></li>
+      <li>Every Page, Step by Step <span class="sub">— 16 routes and what they do</span></li>
+      <li>Every Component, Step by Step <span class="sub">— 18 UI building blocks</span></li>
+      <li>API Routes Reference <span class="sub">— endpoints, methods, auth</span></li>
+      <li>Business Logic Files <span class="sub">— the <code>lib/</code> and <code>Service/</code> layer</span></li>
+      <li>Feature Deep Dives <span class="sub">— the formulas behind the features</span></li>
+      <li>UI and Styling <span class="sub">— how Tailwind builds the interface</span></li>
+      <li>Local Development <span class="sub">— run it on your computer</span></li>
+      <li>Deployment to Vercel <span class="sub">— from GitHub to a live URL</span></li>
+      <li>Troubleshooting Cookbook <span class="sub">— common errors and fixes</span></li>
+      <li>Security and Production Checklist</li>
+      <li>File-by-File Cheat Sheet <span class="sub">— “to change X, edit Y”</span></li>
+      <li>Glossary <span class="sub">— every term a beginner needs</span></li>
+      <li>Suggested Learning Path <span class="sub">— what to study next</span></li>
+      <li>Appendix <span class="sub">— commands, env template, test checklist</span></li>
+    </ol>
+  </div>
+  <div class="note">
+    <b>Reading tip:</b> Code snippets are shortened for clarity. When a snippet says “…” it means “the rest of the file continues here”. Always open the real file for the exact code.
+  </div>
+</section>
+
+<!-- ============================== 1. BIG PICTURE ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 1</p><h1>The Big Picture</h1></div>
+    <span class="tag">Start here</span>
+  </div>
+
+  <h2>1.1 What this application is</h2>
+  <p>This is an <b>employee self-service HR portal</b>. An employee creates an account, verifies their email with a 6-digit code, signs in, completes their profile, and then uses a workspace with ten modules:</p>
+  <div class="grid2">
+    <div class="card"><h4>People</h4><p>Profile, directory, and an interactive organisation chart.</p></div>
+    <div class="card"><h4>Time</h4><p>Attendance with geo-tagging, selfie, geo-fence, shifts, and regularization.</p></div>
+    <div class="card"><h4>Leave</h4><p>Balances, holidays, casual/sick/earned leave, comp-off, and WFH.</p></div>
+    <div class="card"><h4>Money</h4><p>Payslips, tax computation, annual statement, travel requests, and reimbursements.</p></div>
+    <div class="card"><h4>Growth</h4><p>OKRs/KPIs, continuous feedback, self-appraisal, and manager review.</p></div>
+    <div class="card"><h4>Learning</h4><p>Courses, compliance training, progress tracking, and certificates.</p></div>
+    <div class="card"><h4>Culture</h4><p>Recognition, badges, surveys, polls, and e-NPS.</p></div>
+    <div class="card"><h4>Support</h4><p>HR, IT, and Finance tickets with status tracking.</p></div>
+  </div>
+
+  <h2>1.2 A restaurant analogy</h2>
+  <p>If the app were a restaurant:</p>
+  <div class="stack">
+    <div class="layer"><b>The dining area — the browser (frontend)</b><span>What you see and touch: forms, buttons, tables, colours. Built with React components and styled with Tailwind CSS.</span></div>
+    <div class="layer"><b>The kitchen — the Next.js server (backend)</b><span>Receives your order (HTTP request), checks the rules (validation, authentication), and prepares the response. API routes and server components live here.</span></div>
+    <div class="layer"><b>The pantry — MongoDB (database)</b><span>Stores the ingredients permanently: employees, leave requests, payslips, tickets, and so on. Prisma is the waiter who carries things between the kitchen and the pantry.</span></div>
+  </div>
+  <p>When you click <b>Sign In</b>, the browser sends your email and password to the kitchen. The kitchen asks the pantry for the employee record, compares the password hash, and if everything matches, hands back a <b>cookie</b> that acts like a table reservation for the next 7 days.</p>
+
+  <h2>1.3 The three layers in this project</h2>
+  <table>
+    <thead><tr><th>Layer</th><th>Folder</th><th>Responsibility</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Presentation</td><td><code>app/</code>, <code>components/</code></td><td>Pages, layout, forms, buttons, tables, visual state</td><td><code>app/login/page.tsx</code>, <code>components/LoginForm.tsx</code></td></tr>
+      <tr><td>Application / API</td><td><code>app/api/</code></td><td>HTTP endpoints, request parsing, session checks, status codes</td><td><code>app/api/auth/login/route.ts</code></td></tr>
+      <tr><td>Domain / data</td><td><code>lib/</code>, <code>Service/</code>, <code>prisma/</code></td><td>Business rules, calculations, database queries, email sending</td><td><code>lib/leave-store.ts</code>, <code>Service/emailService.ts</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>1.4 The life of one request</h2>
+  <div class="flow">
+    <span class="box">Browser</span><span class="arrow">→</span>
+    <span class="box">Next.js route / page</span><span class="arrow">→</span>
+    <span class="box">lib store</span><span class="arrow">→</span>
+    <span class="box">Prisma</span><span class="arrow">→</span>
+    <span class="box">MongoDB</span>
+  </div>
+  <div class="flow">
+    <span class="box">MongoDB</span><span class="arrow">→</span>
+    <span class="box">Prisma result</span><span class="arrow">→</span>
+    <span class="box">JSON response</span><span class="arrow">→</span>
+    <span class="box">React re-render</span><span class="arrow">→</span>
+    <span class="box">You see the update</span>
+  </div>
+
+  <h3>Step by step: what happens when you click “Sign In”</h3>
+  <ol>
+    <li><span class="num">1</span>The browser runs the JavaScript inside <code>LoginForm</code>. It stops the normal form submission with <code>event.preventDefault()</code>.</li>
+    <li><span class="num">2</span>It sends <code>POST /api/auth/login</code> with a JSON body: <code>{ "email": "...", "password": "..." }</code>.</li>
+    <li><span class="num">3</span>Next.js matches the folder <code>app/api/auth/login/</code> and calls its <code>POST</code> function in <code>route.ts</code>.</li>
+    <li><span class="num">4</span>The route parses the body, validates that both fields exist, and calls <code>findEmployeeForLogin()</code>.</li>
+    <li><span class="num">5</span><code>findEmployeeForLogin()</code> connects to the database, finds the employee by email, and uses <code>bcrypt.compare()</code> to compare the typed password with the stored hash.</li>
+    <li><span class="num">6</span>If the account is still <code>registered</code> (email not verified), the route returns HTTP <b>403</b> with <code>requiresVerification: true</code>. The form redirects to <code>/verify-otp</code>.</li>
+    <li><span class="num">7</span>If the password is wrong, the route returns <b>401</b> and the form shows “Invalid email or password.”</li>
+    <li><span class="num">8</span>If everything is valid, the route creates a JWT with <code>createSessionToken()</code> and stores it in an <code>httpOnly</code> cookie named <code>employee_session</code>.</li>
+    <li><span class="num">9</span>The form reads the employee from the response. If the profile is incomplete, it goes to <code>/complete-profile</code>; otherwise it goes to <code>/dashboard</code>.</li>
+    <li><span class="num">10</span>The dashboard page runs on the server, reads the cookie, verifies the JWT, loads the employee, and renders the profile.</li>
+  </ol>
+  <div class="tip"><b>Key idea:</b> a “page” can run on the server (it can read cookies and the database directly), while a “client component” runs in the browser (it can use state, clicks, and <code>fetch</code>). This project mixes both on purpose.</div>
+</section>
+
+<!-- ============================== 2. STACK ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 2</p><h1>Technology Stack</h1></div>
+    <span class="tag">The tools</span>
+  </div>
+  <p class="lead">Every tool below solves one problem. You do not need to master them all at once; learn the job each one does.</p>
+
+  <table>
+    <thead><tr><th>Technology</th><th>Version</th><th>What it does here</th><th>Everyday analogy</th></tr></thead>
+    <tbody>
+      <tr><td><b>Next.js</b></td><td>16.4.6</td><td>Full-stack React framework. Turns folders into URLs, renders pages on the server, and hosts the API routes.</td><td>The building: rooms (pages) and service counters (APIs) under one roof.</td></tr>
+      <tr><td><b>React</b></td><td>19.3.0</td><td>Builds the interface from reusable components and updates it when state changes.</td><td>LEGO bricks for the UI.</td></tr>
+      <tr><td><b>TypeScript</b></td><td>5.x</td><td>JavaScript with types. Catches mistakes before the app runs.</td><td>Spell-check and grammar-check for code.</td></tr>
+      <tr><td><b>Tailwind CSS</b></td><td>4.3.3</td><td>Utility classes such as <code>rounded-xl</code> and <code>text-sm</code> style the UI without separate CSS files.</td><td>A box of pre-labelled paint swatches.</td></tr>
+      <tr><td><b>Prisma</b></td><td>6.19.3</td><td>ORM: lets you read/write MongoDB using typed JavaScript instead of raw queries. Generates a client from <code>schema.prisma</code>.</td><td>A translator between JavaScript and the database.</td></tr>
+      <tr><td><b>MongoDB</b></td><td>Atlas or local</td><td>Document database. Stores each record as a JSON-like document in a collection.</td><td>A filing cabinet of flexible folders.</td></tr>
+      <tr><td><b>Resend</b></td><td>6.41.0</td><td>Sends transactional email: OTP codes, password-reset links, welcome mail.</td><td>The post office.</td></tr>
+      <tr><td><b>bcryptjs</b></td><td>3.0.3</td><td>Hashes passwords with a salt so the real password is never stored.</td><td>A one-way blender: easy to make a smoothie, impossible to turn it back into fruit.</td></tr>
+      <tr><td><b>Node crypto</b></td><td>built-in</td><td>Creates HMAC-SHA256 signatures for JWTs and OTPs, and SHA-256 hashes for reset tokens.</td><td>A tamper-proof wax seal.</td></tr>
+      <tr><td><b>ESLint</b></td><td>9.x</td><td>Checks code quality and catches common bugs such as unused variables or <code>any</code> types.</td><td>A strict proofreader.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.1 Why Next.js App Router</h2>
+  <p>The project uses the <b>App Router</b>. The rule is simple: <b>a folder is a URL, and a special file inside it decides what happens.</b></p>
+  <table>
+    <thead><tr><th>File name</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>page.tsx</code></td><td>The visible page for that URL</td><td><code>app/payroll/page.tsx</code> → <code>/payroll</code></td></tr>
+      <tr><td><code>layout.tsx</code></td><td>A wrapper shared by pages below it</td><td><code>app/layout.tsx</code> wraps every page</td></tr>
+      <tr><td><code>route.ts</code></td><td>An API endpoint (no HTML)</td><td><code>app/api/auth/login/route.ts</code> → <code>POST /api/auth/login</code></td></tr>
+      <tr><td><code>[id]</code></td><td>A dynamic URL segment</td><td><code>app/api/employees/[id]/route.ts</code> → <code>/api/employees/abc123</code></td></tr>
+      <tr><td><code>loading.tsx</code></td><td>Optional loading UI for a route</td><td>Not used here; this project uses <code>Suspense</code> instead</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 Server components vs client components</h2>
+  <table>
+    <thead><tr><th></th><th>Server component (default)</th><th>Client component (<code>"use client"</code>)</th></tr></thead>
+    <tbody>
+      <tr><td>Runs where</td><td>On the server</td><td>In the browser (and once on the server for the first HTML)</td></tr>
+      <tr><td>Can read cookies/DB?</td><td>Yes, directly</td><td>No; it calls APIs</td></tr>
+      <tr><td>Can use <code>useState</code>?</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Can handle clicks?</td><td>Only by sending a form action; usually not interactive</td><td>Yes</td></tr>
+      <tr><td>Examples here</td><td><code>app/dashboard/page.tsx</code>, <code>app/payroll/page.tsx</code></td><td><code>components/LoginForm.tsx</code>, <code>components/AttendancePanel.tsx</code></td></tr>
+    </tbody>
+  </table>
+  <p>The pattern in this project is: a <b>server page</b> checks the session, loads the initial data, and passes it to a <b>client panel</b> as props. The panel then handles all interactions and calls the API routes.</p>
+
+  <h2>2.3 What “rendering” means</h2>
+  <p>Rendering is the process of turning React code into HTML the browser can display. Next.js does the first render on the server, so the page arrives already filled in. Then React “hydrates” it: it attaches event handlers so buttons and forms become interactive. This is why the app feels fast and still works well on slow phones.</p>
+  <div class="note"><b>Cache Components:</b> <code>next.config.ts</code> enables <code>cacheComponents</code> and <code>partialPrefetching</code>. In simple terms, Next.js can reuse parts of pages and prefetch links. The pages that read the session call <code>await connection()</code> to opt out of static caching, because a profile page must always be fresh and personal.</div>
+</section>
+
+<!-- ============================== 3. FOLDER MAP ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 3</p><h1>Folder and File Map</h1></div>
+    <span class="tag">Where things live</span>
+  </div>
+
+  <h2>3.1 The top level</h2>
+<pre><code>EMPLOYEE-FORM/
+├── app/                  Pages, layouts, and API routes (the Next.js app)
+├── components/           Reusable React UI pieces (forms, panels, header)
+├── lib/                  Business logic, validation, database stores, auth
+│   └── generated/prisma/ Auto-generated Prisma client (git-ignored)
+├── Service/              External services (email via Resend)
+├── prisma/
+│   └── schema.prisma     The database blueprint
+├── docs/                 This guide (HTML + PDF)
+├── public/               Static assets such as images (if present)
+├── .env / .env.local     Secret configuration (git-ignored)
+├── .gitignore            Files Git must never commit
+├── package.json          Dependencies and npm scripts
+├── next.config.ts        Next.js configuration
+├── prisma.config.ts      Prisma CLI configuration
+├── tsconfig.json         TypeScript configuration
+├── eslint.config.mjs     Lint rules
+└── AGENTS.md             Notes for AI coding agents</code></pre>
+
+  <h2>3.2 Inside <code>app/</code></h2>
+<pre><code>app/
+├── layout.tsx            Root HTML wrapper for every page
+├── globals.css           Tailwind import + base colours
+├── page.tsx              "/"         Sign-up page
+├── login/                "/login"    Sign-in page
+├── verify-otp/           "/verify-otp"
+├── complete-profile/     "/complete-profile"
+├── dashboard/            "/dashboard"
+├── attendance/           "/attendance"
+├── leaves/               "/leaves"
+├── payroll/              "/payroll"
+├── expenses/             "/expenses"
+├── performance/          "/performance"
+├── learning/             "/learning"
+├── engagement/           "/engagement"
+├── directory/            "/directory"
+├── helpdesk/             "/helpdesk"
+├── forgot-password/      "/forgot-password"
+├── reset-password/       "/reset-password"
+└── api/                  All JSON endpoints
+    ├── auth/             login, logout, session, OTP, reset
+    ├── employees/        employee CRUD, stats, CSV export
+    ├── employee-details/ profile completion
+    ├── attendance/       check-in/out, regularizations
+    ├── shifts/           shift list and assignment
+    ├── leaves/           leave CRUD and review
+    ├── holidays/         holiday calendar
+    ├── payroll/          payslips and tax
+    ├── expenses/         travel and claims
+    ├── performance/      goals, feedback, appraisals
+    ├── learning/         courses/enrollments
+    ├── engagement/       recognitions and surveys
+    ├── directory/        directory data
+    ├── tickets/          helpdesk tickets
+    └── health/           database + email health check</code></pre>
+
+  <h2>3.3 Inside <code>components/</code></h2>
+  <p>Each file is one reusable piece. Files with <code>"use client"</code> at the top are interactive; the rest are mostly presentational or server-rendered.</p>
+  <table>
+    <thead><tr><th>Group</th><th>Components</th></tr></thead>
+    <tbody>
+      <tr><td>Auth</td><td><code>SignupForm</code>, <code>LoginForm</code>, <code>VerifyOtpForm</code>, <code>ForgotPasswordForm</code>, <code>ResetPasswordForm</code>, <code>SessionTokenCard</code>, <code>LogoutButton</code></td></tr>
+      <tr><td>Profile</td><td><code>EmployeeDetailsForm</code>, <code>WorkspaceHeader</code></td></tr>
+      <tr><td>HR modules</td><td><code>LeaveManagement</code>, <code>AttendancePanel</code>, <code>PayrollPanel</code>, <code>ExpensesPanel</code>, <code>PerformancePanel</code>, <code>LearningPanel</code>, <code>EngagementPanel</code>, <code>DirectoryPanel</code>, <code>HelpdeskPanel</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3.4 Inside <code>lib/</code></h2>
+  <table>
+    <thead><tr><th>File</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>prisma.ts</code></td><td>Creates one shared Prisma client and the <code>connectToDatabase()</code> helper.</td></tr>
+      <tr><td><code>auth.ts</code></td><td>Creates/verifies JWT session tokens and reads the cookie.</td></tr>
+      <tr><td><code>api-auth.ts</code></td><td>Helpers for protected routes: <code>requireEmployee()</code>, <code>unauthorized()</code>, <code>asError()</code>.</td></tr>
+      <tr><td><code>api-response.ts</code></td><td>Parses JSON and converts errors to consistent HTTP responses.</td></tr>
+      <tr><td><code>employee.ts</code></td><td>Types plus validation for signup, profile, and employee forms.</td></tr>
+      <tr><td><code>employee-store.ts</code></td><td>All employee database operations: create, find, update, delete, OTP, reset, sequential IDs.</td></tr>
+      <tr><td><code>email-otp.ts</code></td><td>Generates and hashes 6-digit email codes.</td></tr>
+      <tr><td><code>password-reset.ts</code></td><td>Generates and hashes one-time reset tokens.</td></tr>
+      <tr><td><code>leave.ts</code> / <code>leave-store.ts</code></td><td>Leave types, validation, day counting, balances, and queries.</td></tr>
+      <tr><td><code>attendance.ts</code> / <code>attendance-store.ts</code></td><td>Geo math, dates, check-in/out, shifts, regularization.</td></tr>
+      <tr><td><code>payroll-store.ts</code></td><td>Payslip math, tax slabs, annual statement.</td></tr>
+      <tr><td><code>expenses-store.ts</code></td><td>Travel requests, claims, and policy checks.</td></tr>
+      <tr><td><code>performance-store.ts</code></td><td>Goals, feedback, appraisals.</td></tr>
+      <tr><td><code>lms-store.ts</code></td><td>Courses, enrollment, progress, certificates.</td></tr>
+      <tr><td><code>engagement-store.ts</code></td><td>Recognition, badges, surveys, e-NPS stats.</td></tr>
+      <tr><td><code>directory-store.ts</code></td><td>Employee directory list for the org chart.</td></tr>
+      <tr><td><code>helpdesk-store.ts</code></td><td>Ticket creation, listing, and status updates.</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Rule of thumb:</b> <code>page.tsx</code> = “what the URL shows”; <code>route.ts</code> = “what the URL returns as JSON”; <code>lib/*-store.ts</code> = “how the data is read or changed”; <code>lib/*.ts</code> without “store” = “pure rules and helpers”.</div>
+</section>
+
+<!-- ============================== 4. ENV ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 4</p><h1>Environment Variables</h1></div>
+    <span class="tag">Configuration</span>
+  </div>
+  <p>Environment variables are settings kept outside the code. The same code can run locally, in preview, and in production with different values. They live in <code>.env.local</code> (and sometimes <code>.env</code>) locally, and in the Vercel dashboard in production.</p>
+
+  <table>
+    <thead><tr><th>Variable</th><th>Example (placeholder)</th><th>What it controls</th></tr></thead>
+    <tbody>
+      <tr><td><code>DATABASE_URL</code></td><td><code>mongodb+srv://USER:PASS@cluster.mongodb.net/employeedata</code></td><td>The MongoDB connection string, including the database name. Used by Prisma at runtime and by <code>prisma db push</code>.</td></tr>
+      <tr><td><code>AUTH_SECRET</code></td><td>a long random string (32+ characters)</td><td>Signs JWTs and hashes OTP codes. Changing it invalidates all existing sessions and pending OTPs.</td></tr>
+      <tr><td><code>RESEND_API_KEY</code></td><td><code>re_xxxxxxxxxxxxxxxx</code></td><td>Authenticates requests to Resend so the app can send email.</td></tr>
+      <tr><td><code>RESEND_FROM_EMAIL</code></td><td><code>"Simple Invoicing &lt;support@simpleinvoicing.in&gt;"</code></td><td>The sender name and address. The domain must be verified in Resend.</td></tr>
+      <tr><td><code>APP_URL</code></td><td><code>https://your-app.vercel.app</code></td><td>Base URL used to build the password-reset link in the email. Falls back to the request origin.</td></tr>
+      <tr><td><code>ADMIN_EMAILS</code></td><td><code>hr@company.com,it@company.com</code></td><td>Comma-separated list of reviewers. If unset, the app runs in demo mode and allows any signed-in employee to review.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_NAME</code></td><td><code>Head Office</code></td><td>Display name of the office used for geo-fencing.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_LAT</code></td><td><code>19.076</code></td><td>Latitude of the office centre.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_LNG</code></td><td><code>72.8777</code></td><td>Longitude of the office centre.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_RADIUS_M</code></td><td><code>250</code></td><td>Allowed radius in metres. A check-in farther than this is flagged as outside the fence.</td></tr>
+      <tr><td><code>PORT</code></td><td><code>5000</code></td><td>Optional local port. The npm scripts already pass <code>-p 5000</code>.</td></tr>
+      <tr><td><code>MONGO_URI</code></td><td>(legacy)</td><td>Older connection variable; the code reads <code>DATABASE_URL</code>. Keep only if another tool needs it.</td></tr>
+      <tr><td><code>MONGO_DB_NAME</code></td><td><code>employeedata</code></td><td>Fallback database name for the health endpoint when the URL has no database name.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4.1 Why some variables start with <code>NEXT_PUBLIC_</code></h2>
+  <p>Next.js only exposes variables to the browser if their name starts with <code>NEXT_PUBLIC_</code>. The office coordinates need to be visible in the browser so the attendance panel can calculate the distance while you are standing there. Everything else stays on the server, which is safer.</p>
+  <div class="danger"><b>Never do this:</b> do not put <code>DATABASE_URL</code>, <code>AUTH_SECRET</code>, or <code>RESEND_API_KEY</code> in a <code>NEXT_PUBLIC_</code> variable. Anything public can be read by every visitor.</div>
+
+  <h2>4.2 A safe local template</h2>
+  <p>Create <code>.env.local</code> in the project root. This is a template; replace the placeholders with your own values.</p>
+<pre><code>DATABASE_URL="mongodb+srv://USER:PASSWORD@cluster.mongodb.net/employeedata?retryWrites=true&amp;w=majority"
+AUTH_SECRET="replace-with-a-long-random-string"
+RESEND_API_KEY="re_your_key_here"
+RESEND_FROM_EMAIL="Simple Invoicing &lt;support@simpleinvoicing.in&gt;"
+APP_URL="http://localhost:5000"
+ADMIN_EMAILS="you@company.com"
+
+NEXT_PUBLIC_OFFICE_NAME="Head Office"
+NEXT_PUBLIC_OFFICE_LAT="19.076"
+NEXT_PUBLIC_OFFICE_LNG="72.8777"
+NEXT_PUBLIC_OFFICE_RADIUS_M="250"</code></pre>
+  <div class="warn"><b>Important:</b> <code>.gitignore</code> contains <code>.env*</code>, so these files are never committed. Do not remove that line. When you deploy, add the same variables in the hosting dashboard.</div>
+
+  <h2>4.3 How to generate a good <code>AUTH_SECRET</code></h2>
+  <p>On Windows PowerShell, run:</p>
+<pre><code>node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"</code></pre>
+  <p>Paste the output as the value of <code>AUTH_SECRET</code>. Use a different secret for production than for local development.</p>
+</section>
+
+<!-- ============================== 5. DATABASE ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 5</p><h1>Database Explained</h1></div>
+    <span class="tag">prisma/schema.prisma</span>
+  </div>
+
+  <h2>5.1 MongoDB and Prisma in plain English</h2>
+  <p>MongoDB stores data as <b>documents</b>. A document looks like a JSON object:</p>
+<pre><code>{
+  "_id": "66f1c2...",
+  "employeeId": "EMP-101",
+  "name": "Aarav Sharma",
+  "email": "aarav@company.com",
+  "status": "active"
+}</code></pre>
+  <p>Documents are grouped into <b>collections</b> — the equivalent of tables in a spreadsheet. Prisma gives you a typed API: instead of writing raw Mongo queries, you write <code>prisma.employee.findUnique({ where: { email } })</code>.</p>
+
+  <h2>5.2 How to read the schema</h2>
+<pre><code>model Employee {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  employeeId String  @unique
+  name      String
+  age       Int?
+  status    String   @default("active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("employees")
+}</code></pre>
+  <table>
+    <thead><tr><th>Syntax</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>model Employee</code></td><td>Defines a collection called “Employee” in Prisma's mind.</td></tr>
+      <tr><td><code>String</code>, <code>Int</code>, <code>Float</code>, <code>Boolean</code>, <code>DateTime</code></td><td>Field types.</td></tr>
+      <tr><td><code>Int?</code></td><td>The <code>?</code> means optional (the field may be missing or null).</td></tr>
+      <tr><td><code>@id</code></td><td>This field is the primary key (unique identifier for the document).</td></tr>
+      <tr><td><code>@default(auto())</code> + <code>@db.ObjectId</code></td><td>MongoDB generates a unique ObjectId automatically.</td></tr>
+      <tr><td><code>@unique</code></td><td>No two documents may share this value (used for email and employeeId).</td></tr>
+      <tr><td><code>@default("active")</code></td><td>If you do not provide a value, use this one.</td></tr>
+      <tr><td><code>@updatedAt</code></td><td>Prisma updates this timestamp automatically on every change.</td></tr>
+      <tr><td><code>@@map("employees")</code></td><td>Store the collection in MongoDB under the name <code>employees</code>.</td></tr>
+      <tr><td><code>@@index([employeeId])</code></td><td>Speed up lookups by that field.</td></tr>
+      <tr><td><code>enum</code></td><td>A fixed list of allowed values, such as <code>PENDING</code>, <code>APPROVED</code>, <code>REJECTED</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.3 All collections and what they store</h2>
+  <table>
+    <thead><tr><th>Model / collection</th><th>What one document represents</th><th>Important fields</th></tr></thead>
+    <tbody>
+      <tr><td><code>Employee</code> → <code>employees</code></td><td>One person's account and profile</td><td><code>employeeId</code>, <code>email</code>, <code>passwordHash</code>, <code>status</code>, <code>phone</code>, <code>age</code>, <code>department</code>, <code>jobTitle</code>, <code>managerEmployeeId</code>, OTP and reset fields</td></tr>
+      <tr><td><code>Counter</code> → <code>counters</code></td><td>A sequence used to generate employee IDs</td><td><code>_id: "employeeId"</code>, <code>seq</code></td></tr>
+      <tr><td><code>LeaveRequest</code> → <code>leave_requests</code></td><td>One leave, comp-off, or WFH request</td><td><code>type</code>, <code>startDate</code>, <code>endDate</code>, <code>days</code>, <code>reason</code>, <code>status</code>, reviewer fields</td></tr>
+      <tr><td><code>Holiday</code> → <code>holidays</code></td><td>One public holiday</td><td><code>date</code>, <code>name</code>, <code>type</code>, <code>year</code></td></tr>
+      <tr><td><code>Shift</code> → <code>shifts</code></td><td>A work shift definition</td><td><code>name</code>, <code>startTime</code>, <code>endTime</code>, <code>timezone</code>, <code>workingDays</code>, <code>isDefault</code></td></tr>
+      <tr><td><code>ShiftSchedule</code> → <code>shift_schedules</code></td><td>An employee assigned to a shift on a date</td><td><code>employeeId</code>, <code>shiftId</code>, <code>date</code>, copied start/end times</td></tr>
+      <tr><td><code>AttendanceRecord</code> → <code>attendance_records</code></td><td>One day's check-in/out record</td><td><code>date</code>, <code>checkInAt</code>, <code>checkOutAt</code>, coordinates, accuracy, selfie, <code>withinFence</code>, <code>distanceMeters</code>, <code>status</code></td></tr>
+      <tr><td><code>AttendanceRegularization</code> → <code>attendance_regularizations</code></td><td>A request to fix a missed punch</td><td><code>date</code>, requested in/out times, <code>reason</code>, <code>status</code></td></tr>
+      <tr><td><code>Payslip</code> → <code>payslips</code></td><td>One month's salary breakdown</td><td><code>month</code>, <code>year</code>, earnings, deductions, <code>netPay</code></td></tr>
+      <tr><td><code>TaxComputation</code> → <code>tax_computations</code></td><td>Annual tax estimate</td><td><code>financialYear</code>, <code>grossAnnual</code>, <code>taxableIncome</code>, <code>netTax</code>, <code>regime</code></td></tr>
+      <tr><td><code>TravelRequest</code> → <code>travel_requests</code></td><td>A planned business trip</td><td><code>destination</code>, <code>purpose</code>, dates, <code>estimatedCost</code>, <code>status</code></td></tr>
+      <tr><td><code>ReimbursementClaim</code> → <code>reimbursement_claims</code></td><td>An expense claim</td><td><code>category</code>, <code>amount</code>, <code>description</code>, receipt, <code>policyFlags</code>, <code>status</code></td></tr>
+      <tr><td><code>Goal</code> → <code>goals</code></td><td>An OKR or KPI</td><td><code>title</code>, <code>metric</code>, <code>targetValue</code>, <code>currentValue</code>, <code>progress</code>, <code>status</code>, <code>cycle</code></td></tr>
+      <tr><td><code>Feedback</code> → <code>feedback</code></td><td>One piece of continuous feedback</td><td><code>fromEmployeeId</code>, <code>toEmployeeId</code>, <code>type</code>, <code>message</code>, <code>rating</code></td></tr>
+      <tr><td><code>Appraisal</code> → <code>appraisals</code></td><td>A self or manager review cycle</td><td><code>cycle</code>, <code>type</code>, <code>selfRating</code>, <code>managerRating</code>, comments, <code>peerReviews</code>, <code>status</code></td></tr>
+      <tr><td><code>Course</code> → <code>courses</code></td><td>A learning course</td><td><code>title</code>, <code>category</code>, <code>durationMins</code>, <code>isCompliance</code>, <code>content</code></td></tr>
+      <tr><td><code>CourseEnrollment</code> → <code>course_enrollments</code></td><td>One employee's progress in one course</td><td><code>progress</code>, <code>completed</code>, <code>completedAt</code>, <code>certificateCode</code></td></tr>
+      <tr><td><code>Recognition</code> → <code>recognitions</code></td><td>A badge and message sent to a colleague</td><td><code>fromEmployeeId</code>, <code>toEmployeeId</code>, <code>badge</code>, <code>message</code></td></tr>
+      <tr><td><code>Survey</code> → <code>surveys</code></td><td>A survey, poll, or e-NPS question</td><td><code>type</code>, <code>options</code>, <code>isActive</code></td></tr>
+      <tr><td><code>SurveyResponse</code> → <code>survey_responses</code></td><td>One answer from one employee</td><td><code>surveyId</code>, <code>employeeId</code>, <code>answer</code>, <code>score</code></td></tr>
+      <tr><td><code>Ticket</code> → <code>tickets</code></td><td>An HR/IT/Finance support ticket</td><td><code>category</code>, <code>priority</code>, <code>subject</code>, <code>description</code>, <code>status</code>, <code>assignee</code>, <code>resolution</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.4 Enums</h2>
+  <table>
+    <thead><tr><th>Enum</th><th>Values</th><th>Used by</th></tr></thead>
+    <tbody>
+      <tr><td><code>LeaveType</code></td><td>CASUAL, SICK, EARNED, COMP_OFF, WFH</td><td>Leave requests</td></tr>
+      <tr><td><code>LeaveStatus</code></td><td>PENDING, APPROVED, REJECTED, CANCELLED</td><td>Leave requests</td></tr>
+      <tr><td><code>AttendanceStatus</code></td><td>PRESENT, HALF_DAY, ABSENT, WFH</td><td>Attendance records</td></tr>
+      <tr><td><code>RegularizationStatus</code></td><td>PENDING, APPROVED, REJECTED</td><td>Regularization requests</td></tr>
+      <tr><td><code>TravelStatus</code></td><td>DRAFT, SUBMITTED, APPROVED, REJECTED</td><td>Travel requests</td></tr>
+      <tr><td><code>ClaimStatus</code></td><td>SUBMITTED, APPROVED, REJECTED, PAID</td><td>Reimbursement claims</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.5 Relationships: how the collections connect</h2>
+  <p>MongoDB does not enforce foreign keys, so this project connects documents by storing IDs. Read these as plain sentences:</p>
+  <ul>
+    <li>A <b>LeaveRequest</b> belongs to one Employee through <code>employeeId</code>.</li>
+    <li>An <b>AttendanceRecord</b> belongs to one Employee and is unique per day (enforced in code by looking for an existing record with the same employee + date).</li>
+    <li>A <b>ShiftSchedule</b> points to an Employee and a Shift.</li>
+    <li>A <b>Payslip</b> belongs to an Employee; the pair <code>(employeeId, month, year)</code> is unique.</li>
+    <li>A <b>ReimbursementClaim</b> may optionally point to a TravelRequest.</li>
+    <li>A <b>Goal</b>, <b>Feedback</b>, <b>Appraisal</b>, <b>Recognition</b>, and <b>Ticket</b> each belong to employees.</li>
+    <li>A <b>CourseEnrollment</b> links one Employee to one Course; the pair is unique, so you cannot enroll twice.</li>
+    <li>A <b>SurveyResponse</b> links one Employee to one Survey; one response per person.</li>
+    <li>The <b>org chart</b> is built from Employee to Employee using <code>managerEmployeeId</code> (an employee's own <code>employeeId</code>, not the Mongo <code>id</code>).</li>
+  </ul>
+
+  <h2>5.6 <code>db push</code> instead of migrations</h2>
+  <p>SQL databases such as PostgreSQL use migration files to change structure. MongoDB is schemaless, so this project uses <code>prisma db push</code>: Prisma compares <code>schema.prisma</code> with the live database and makes the collections/indexes match. It does not delete your documents when you add fields.</p>
+  <div class="warn"><b>Careful:</b> <code>db push</code> can drop data if you remove a field or rename a model and confirm a destructive change. Always back up before large schema edits, and never run it against production casually.</div>
+
+  <h2>5.7 The sequential employee ID</h2>
+  <p>Employee codes look like <code>EMP-101</code>, <code>EMP-102</code>, and so on. The next number is calculated in <code>nextEmployeeId()</code>:</p>
+  <ol>
+    <li>Read every existing <code>employeeId</code> that starts with <code>EMP-</code>.</li>
+    <li>Find the highest numeric suffix (for example 119).</li>
+    <li>Atomically update the <code>counters</code> document with <code>$max</code>, so the sequence never goes backwards.</li>
+    <li>Increment by one and return <code>EMP-120</code>.</li>
+  </ol>
+  <p>Because the counter only moves forward, deleting <code>EMP-105</code> never causes it to be reused. Gaps are intentional: they keep historical references (emails, payslips, tickets) unambiguous.</p>
+  <div class="note"><b>Why a counter and not just “max + 1”?</b> Two signups at the same moment could both read the same maximum. The <code>findAndModify</code> operation is atomic, so each request gets a different number.</div>
+</section>
+
+<!-- ============================== 6. AUTH ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 6</p><h1>Authentication and Account Lifecycle</h1></div>
+    <span class="tag">The heart of the app</span>
+  </div>
+  <p class="lead">This is the most important section. Once you understand the account lifecycle, the rest of the app is “load data, show it, save changes”.</p>
+
+  <h2>6.1 The full lifecycle at a glance</h2>
+  <div class="flow">
+    <span class="box">Sign up</span><span class="arrow">→</span>
+    <span class="box">status: registered</span><span class="arrow">→</span>
+    <span class="box">6-digit OTP email</span><span class="arrow">→</span>
+    <span class="box">verify</span><span class="arrow">→</span>
+    <span class="box">status: active</span><span class="arrow">→</span>
+    <span class="box">sign in</span><span class="arrow">→</span>
+    <span class="box">JWT cookie</span><span class="arrow">→</span>
+    <span class="box">complete profile</span><span class="arrow">→</span>
+    <span class="box">dashboard</span>
+  </div>
+  <table>
+    <thead><tr><th>Stage</th><th>Database <code>status</code></th><th>Can sign in?</th><th>Can open dashboard?</th></tr></thead>
+    <tbody>
+      <tr><td>Just signed up</td><td><code>registered</code></td><td>No — 403 + “verify email”</td><td>No</td></tr>
+      <tr><td>OTP verified</td><td><code>active</code></td><td>Yes</td><td>Only after profile completion</td></tr>
+      <tr><td>Profile complete</td><td><code>active</code></td><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6.2 Sign-up, step by step</h2>
+  <p><b>Files:</b> <code>app/page.tsx</code> → <code>components/SignupForm.tsx</code> → <code>app/api/employees/route.ts</code> → <code>lib/employee-store.ts</code>.</p>
+  <ol>
+    <li>The form collects <b>name, email, password, confirm password</b>. Nothing else is asked at this stage.</li>
+    <li><code>validateSignupInput()</code> checks: name 2–80 characters, valid email, password 8–72 characters with at least one letter and one number, and matching confirmation.</li>
+    <li>The browser sends <code>POST /api/employees</code>.</li>
+    <li>The route calls <code>nextEmployeeId()</code> to reserve something like <code>EMP-120</code>.</li>
+    <li><code>createEmployee()</code> hashes the password with bcrypt (cost factor 10) and inserts the document with <code>status: "registered"</code>.</li>
+    <li><code>issueEmailOtp()</code> generates a random 6-digit code, stores only its HMAC hash, sets a 10-minute expiry, and resets the attempt counter.</li>
+    <li><code>trySendOtpEmail()</code> sends the code through Resend. If email fails, the account still exists and the response includes an <code>emailStatus</code> warning.</li>
+    <li>The form shows a success card with the new Employee ID and a “Verify Email” link.</li>
+  </ol>
+  <div class="tip"><b>Why hash the OTP?</b> If someone steals a database backup, they still cannot read the codes. The server hashes the code the user types and compares the two hashes.</div>
+
+  <h2>6.3 Email OTP rules</h2>
+  <table>
+    <thead><tr><th>Rule</th><th>Value</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Code length</td><td>6 digits</td><td><code>lib/email-otp.ts</code></td></tr>
+      <tr><td>Validity</td><td>10 minutes</td><td><code>EMAIL_OTP_TTL_MS</code></td></tr>
+      <tr><td>Maximum wrong attempts</td><td>5</td><td><code>EMAIL_OTP_MAX_ATTEMPTS</code></td></tr>
+      <tr><td>Resend cooldown</td><td>60 seconds</td><td><code>EMAIL_OTP_RESEND_COOLDOWN_MS</code></td></tr>
+      <tr><td>Stored value</td><td>HMAC-SHA256 hash, never the plain code</td><td><code>hashEmailOtp()</code></td></tr>
+      <tr><td>After success</td><td>status becomes <code>active</code>; OTP fields cleared</td><td><code>verifyEmailOtp()</code></td></tr>
+    </tbody>
+  </table>
+  <p>The hash uses <code>AUTH_SECRET</code> as the HMAC key and the string <code>email-otp:</code> as a prefix. This prevents an attacker from precomputing hashes of all one million possible codes.</p>
+
+  <h2>6.4 Sign-in and the JWT cookie</h2>
+  <p><b>Files:</b> <code>components/LoginForm.tsx</code> → <code>app/api/auth/login/route.ts</code> → <code>lib/employee-store.ts</code> → <code>lib/auth.ts</code>.</p>
+  <ol>
+    <li>The route checks that email and password are present.</li>
+    <li><code>findEmployeeForLogin()</code> finds the document by lowercased email and runs <code>bcrypt.compare(typedPassword, storedHash)</code>.</li>
+    <li>If the password is wrong, it returns <code>null</code> and the route replies <b>401</b>. The response deliberately does not say whether the email exists.</li>
+    <li>If the account is <code>registered</code>, the route replies <b>403</b> with <code>requiresVerification: true</code> and the email. The form redirects to <code>/verify-otp?email=...</code>.</li>
+    <li>Otherwise the route calls <code>createSessionToken(employee.id)</code>.</li>
+    <li>The token is written to the cookie <code>employee_session</code> with <code>httpOnly</code>, <code>sameSite=lax</code>, <code>secure</code> in production, path <code>/</code>, and a 7-day lifetime.</li>
+    <li>The form redirects to <code>/complete-profile</code> if phone, age, or department is missing; otherwise to <code>/dashboard</code>.</li>
+  </ol>
+
+  <h3>What is a JWT?</h3>
+  <p>A JSON Web Token has three base64url parts separated by dots:</p>
+<pre><code>header.payload.signature
+
+header    = { "alg": "HS256", "typ": "JWT" }
+payload   = { "sub": "employee-mongo-id", "iat": 1765000000, "exp": 1765604800 }
+signature = HMAC-SHA256(header + "." + payload, AUTH_SECRET)</code></pre>
+  <ul>
+    <li><b>header</b> says which algorithm was used.</li>
+    <li><b>payload</b> carries the subject (<code>sub</code> = employee id), issued-at (<code>iat</code>), and expiry (<code>exp</code>).</li>
+    <li><b>signature</b> proves the server created the token and nobody edited it.</li>
+  </ul>
+  <p>On every request, <code>getSession()</code> reads the cookie and <code>verifySessionToken()</code> checks the signature and expiry. If anything is wrong, it returns <code>null</code> and the page redirects to <code>/login</code>.</p>
+  <div class="warn"><b>Stateless sessions:</b> the server does not store a list of sessions. That is fast, but it means you cannot instantly “log out all devices” unless you change <code>AUTH_SECRET</code> (which invalidates every token) or add a session table. For this app, that trade-off is acceptable.</div>
+
+  <h2>6.5 How pages protect themselves</h2>
+  <p>Every protected page repeats the same guard. For example, <code>app/payroll/page.tsx</code>:</p>
+<pre><code>await connection();
+const session = await getSession();
+if (!session) redirect("/login");
+
+let employee;
+try { employee = await getEmployeeById(session.employeeId); }
+catch { redirect("/login"); }
+
+if (!isEmployeeProfileComplete(employee)) redirect("/complete-profile");</code></pre>
+  <p>There is no middleware file in this project; the guard lives inside each page's server component. This is explicit and easy to follow, but if you add a new protected page you must copy the guard (or create a shared helper).</p>
+
+  <h2>6.6 Profile completion</h2>
+  <p><b>Required:</b> Mobile No, Age, Department. The <code>isEmployeeProfileComplete()</code> helper returns true only when all three exist. The row is updated by <code>POST /api/employee-details</code>, which uses <code>updateEmployeeDetails()</code>.</p>
+
+  <h2>6.7 Forgot and reset password</h2>
+  <ol>
+    <li>The user enters an email on <code>/forgot-password</code>.</li>
+    <li>The API always responds with the same generic message, whether or not the account exists. This prevents “email enumeration”.</li>
+    <li>If the account exists, <code>createPasswordReset()</code> generates a random 32-byte token, stores only its SHA-256 hash, and sets a 1-hour expiry.</li>
+    <li>Resend emails a link: <code>${APP_URL}/reset-password?token=...</code>.</li>
+    <li>On <code>/reset-password</code>, the form asks for a new password and confirmation.</li>
+    <li><code>resetPasswordWithToken()</code> hashes the submitted token, finds a matching unexpired record, updates the password hash, and clears the reset fields. The token is single-use.</li>
+  </ol>
+
+  <h2>6.8 Logout</h2>
+  <p><code>POST /api/auth/logout</code> sets the cookie to an empty value with <code>maxAge: 0</code>, which tells the browser to delete it. The user is then sent to <code>/login</code>. The JWT itself is not revoked, but without the cookie the browser cannot present it.</p>
+
+  <h2>6.9 Error responses you will see</h2>
+  <table>
+    <thead><tr><th>Status</th><th>Meaning</th><th>Typical cause</th></tr></thead>
+    <tbody>
+      <tr><td>200 / 201</td><td>Success</td><td>Data loaded / record created</td></tr>
+      <tr><td>400</td><td>Bad request</td><td>Missing field, invalid date, wrong type</td></tr>
+      <tr><td>401</td><td>Not signed in</td><td>No cookie or invalid/expired token</td></tr>
+      <tr><td>403</td><td>Forbidden</td><td>Account not verified, or not an admin reviewer</td></tr>
+      <tr><td>404</td><td>Not found</td><td>Wrong ID, deleted record</td></tr>
+      <tr><td>409</td><td>Conflict</td><td>Duplicate email/employeeId, overlapping leave</td></tr>
+      <tr><td>429</td><td>Too many requests</td><td>OTP resend too soon or too many wrong codes</td></tr>
+      <tr><td>500</td><td>Server error</td><td>Unexpected bug</td></tr>
+      <tr><td>502</td><td>Bad gateway</td><td>Resend delivery failed</td></tr>
+      <tr><td>503</td><td>Service unavailable</td><td>Database or email configuration problem</td></tr>
+    </tbody>
+  </table>
+  <p><code>handleApiError()</code> in <code>lib/api-response.ts</code> is the single place that converts domain errors into these statuses, so every endpoint behaves consistently.</p>
+</section>
+
+<!-- ============================== 7. PAGES ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 7</p><h1>Every Page, Step by Step</h1></div>
+    <span class="tag">16 routes</span>
+  </div>
+  <p class="lead">A page file is the “front door” of a URL. In this project, most pages are <b>server components</b>: they check the session, load data, and pass it to an interactive panel.</p>
+
+  <!-- 7.1 -->
+  <h2>7.1 <code>/</code> — Employee Sign-Up</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/page.tsx</code> + <code>components/SignupForm.tsx</code></span>
+    <span class="k">Type</span><span>Server page containing a client form</span>
+    <span class="k">Access</span><span>Public</span>
+    <span class="k">APIs</span><span><code>POST /api/employees</code></span>
+  </div>
+  <p>This is the first screen a new employee sees. It has a white card with four fields: name, email, password, and confirm password. The header says “HR Workspace” and links to sign in.</p>
+  <h4>What happens when you submit</h4>
+  <ol>
+    <li>The form validates locally, then posts the four values to <code>/api/employees</code>.</li>
+    <li>The API creates the employee with a generated ID (for example <code>EMP-120</code>) and status <code>registered</code>.</li>
+    <li>An OTP email is sent. The screen switches to a success card showing the Employee ID and “Status: Registered”.</li>
+    <li>Two buttons appear: <b>Verify Email</b> (goes to <code>/verify-otp?email=...</code>) and <b>Go to Sign In</b>.</li>
+  </ol>
+  <div class="tip"><b>Beginner note:</b> the account is created even if the OTP email fails. The user can request a new code later from the verify page. The success card tells them whether the email was sent.</div>
+
+  <!-- 7.2 -->
+  <h2>7.2 <code>/login</code> — Sign In</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/login/page.tsx</code> + <code>components/LoginForm.tsx</code></span>
+    <span class="k">Type</span><span>Server page + client form</span>
+    <span class="k">Access</span><span>Public</span>
+    <span class="k">APIs</span><span><code>POST /api/auth/login</code></span>
+  </div>
+  <p>The form asks for email and password and includes a “Forgot password?” link. It shows a red alert box when something is wrong and disables the button while the request is in flight (“Signing in...”).</p>
+  <h4>Three possible outcomes</h4>
+  <table>
+    <thead><tr><th>Result</th><th>What the user sees</th><th>Where they go</th></tr></thead>
+    <tbody>
+      <tr><td>Wrong email/password (401)</td><td>“Invalid email or password.”</td><td>Stays on the page</td></tr>
+      <tr><td>Unverified account (403)</td><td>A short message, then redirect</td><td><code>/verify-otp?email=...</code></td></tr>
+      <tr><td>Success (200)</td><td>Button stops loading</td><td><code>/dashboard</code> or <code>/complete-profile</code></td></tr>
+    </tbody>
+  </table>
+  <p>On success the server has already set the <code>httpOnly</code> cookie, so the browser does not need to store any token in JavaScript. That is a deliberate security choice.</p>
+
+  <!-- 7.3 -->
+  <h2>7.3 <code>/verify-otp</code> — Activate Your Email</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/verify-otp/page.tsx</code> + <code>components/VerifyOtpForm.tsx</code></span>
+    <span class="k">Type</span><span>Server page + client form</span>
+    <span class="k">Access</span><span>Public</span>
+    <span class="k">APIs</span><span><code>POST /api/auth/verify-otp</code>, <code>POST /api/auth/resend-otp</code></span>
+  </div>
+  <p>The page reads the <code>email</code> query parameter and pre-fills it. It explains that the code expires in 10 minutes and has a six-digit input plus a resend button with a 60-second countdown.</p>
+  <h4>What happens</h4>
+  <ol>
+    <li>Submitting calls the verify endpoint with <code>{ email, code }</code>.</li>
+    <li>The server checks the hash, expiry, and attempt count.</li>
+    <li>On success, the account becomes <code>active</code>, the OTP fields are cleared, and the form shows a success message with a link to sign in.</li>
+    <li>On failure, the user sees a specific message (“incorrect”, “expired”, or “too many attempts”).</li>
+  </ol>
+  <div class="warn"><b>Do not refresh the page repeatedly:</b> the resend endpoint enforces a 60-second cooldown. If you click too soon, the API returns 429 and the form shows “Please wait a minute”.</div>
+
+  <!-- 7.4 -->
+  <h2>7.4 <code>/complete-profile</code> — Required Details</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/complete-profile/page.tsx</code> + <code>components/EmployeeDetailsForm.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client form</span>
+    <span class="k">Access</span><span>Signed-in users with an incomplete profile</span>
+    <span class="k">APIs</span><span><code>POST /api/employee-details</code></span>
+  </div>
+  <p>After the first sign-in, the app insists on three required fields: <b>Mobile No</b>, <b>Age</b>, and <b>Department</b>. It also shows the session token card and a logout button.</p>
+  <p>The page logic redirects signed-out users to <code>/login</code> and already-complete users to <code>/dashboard</code>. On submit, the form posts the three values, updates the profile, and sends the user to the dashboard. Age must be a whole number between 18 and 100; mobile must contain 7–15 digits.</p>
+
+  <!-- 7.5 -->
+  <h2>7.5 <code>/dashboard</code> — My Profile</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/dashboard/page.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page</span>
+    <span class="k">Access</span><span>Signed-in users with a complete profile</span>
+    <span class="k">APIs</span><span><code>GET /api/auth/session</code> (called by the token card)</span>
+  </div>
+  <p>The dashboard is the home of the workspace. It shows a large avatar with initials, the employee's name, “Member since …”, and a two-column grid of fields: Employee ID, Name, Age, Email, Mobile No, Department, and Status. Status is a coloured badge: green “Active” or amber “Registered”.</p>
+  <p>Below the profile is the <b>Session Token (JWT)</b> card. It reads the current token from the API and displays it, with a copy button and an explanation. This was added so you can see the actual authentication artefact while learning.</p>
+  <p>The shared <code>WorkspaceHeader</code> at the top links to all ten modules and contains the logout button.</p>
+
+  <!-- 7.6 -->
+  <h2>7.6 <code>/attendance</code> — Geo Check-In and Shifts</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/attendance/page.tsx</code> + <code>components/AttendancePanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + large client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET/POST /api/attendance</code>, <code>GET/POST/PATCH /api/attendance/regularizations</code>, <code>GET/POST /api/shifts</code></span>
+  </div>
+  <p>The page loads today's record, the full history, the shift schedule, the user's regularization requests, and — for reviewers — the pending regularization queue. It then renders a panel with these blocks:</p>
+  <ul>
+    <li><b>Geo-location card:</b> shows the office name, the allowed radius, current coordinates, and the distance from the office. “Refresh location” asks the browser for a new position.</li>
+    <li><b>Selfie card:</b> required for check-in. On a phone, the file input can open the camera directly; on a laptop, choose an image file.</li>
+    <li><b>Check-in / Check-out buttons:</b> send coordinates, accuracy, address (if available), selfie, and an optional work note.</li>
+    <li><b>Shift Schedule:</b> upcoming assigned shifts with date and times.</li>
+    <li><b>Regularization Request:</b> date, requested check-in/out times, and reason, for days when a punch was missed.</li>
+    <li><b>Attendance History:</b> one row per day with date, shift, status, check-in/out times, geo-fence result, and distance.</li>
+    <li><b>Regularization Requests:</b> your own requests and their statuses.</li>
+    <li><b>Regularization Approvals:</b> visible only to reviewers; approve or reject with an optional note.</li>
+  </ul>
+  <div class="note"><b>What the server actually does with the location:</b> it calculates the distance between your coordinates and the office using the Haversine formula, stores <code>withinFence</code> and <code>distanceMeters</code>, and still records the check-in if you are outside the fence. The record is flagged rather than blocked. This is a design decision: demo-friendly, but in production you would probably reject or require approval.</div>
+
+  <!-- 7.7 -->
+  <h2>7.7 <code>/leaves</code> — Leave Management</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/leaves/page.tsx</code> + <code>components/LeaveManagement.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + large client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET/POST/DELETE /api/leaves</code>, <code>GET/PATCH /api/leaves/review</code>, <code>PATCH /api/leaves/[id]</code>, <code>GET /api/holidays</code></span>
+  </div>
+  <p>The page has a slightly older custom header (not <code>WorkspaceHeader</code>) with a “My Profile” link and logout. The main panel contains:</p>
+  <ul>
+    <li><b>Summary cards:</b> Pending count, Approved count, and “Signed in as …”.</li>
+    <li><b>Leave Balance:</b> one card per type showing remaining / total, with used and pending amounts.</li>
+    <li><b>Apply for Leave:</b> type, start date, end date, live “Working days” count, and reason.</li>
+    <li><b>Holiday Calendar:</b> the current year's holidays with date, name, and type. Defaults are seeded automatically.</li>
+    <li><b>My Requests:</b> a table of all requests with type, dates, days, status, and a cancel action for pending items.</li>
+    <li><b>Approval Queue:</b> for reviewers only; shows the employee, dates, reason, and Approve/Reject buttons.</li>
+  </ul>
+  <p>Submitting a request checks the remaining balance, rejects overlaps with pending/approved requests, and creates a <code>PENDING</code> record. The page then refreshes its data so the new request and updated balances appear immediately.</p>
+
+  <!-- 7.8 -->
+  <h2>7.8 <code>/payroll</code> — Payslips, Tax, Annual Statement</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/payroll/page.tsx</code> + <code>components/PayrollPanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET /api/payroll/payslips</code>, <code>GET /api/payroll/tax</code></span>
+  </div>
+  <p>The page loads the user's payslips and tax computation on the server. If no payslips exist, it creates three sample months so the screen is never empty. The panel shows:</p>
+  <ul>
+    <li><b>Summary cards:</b> latest net pay and estimated annual tax.</li>
+    <li><b>Payslips list:</b> month/year and net pay; selecting one opens the detail view.</li>
+    <li><b>Payslip detail:</b> earnings (basic, HRA, allowances, bonus, gross) and deductions (PF, professional tax, income tax, other, total), ending in net pay. A <b>Print / Save PDF</b> button calls <code>window.print()</code>.</li>
+    <li><b>Tax Computation Sheet:</b> gross annual, standard deduction, taxable income, total tax, cess, net tax, regime.</li>
+    <li><b>Annual Statement:</b> year-to-date totals across payslips.</li>
+  </ul>
+  <div class="tip"><b>Demo data:</b> the sample payslips use basic 42,000, HRA 16,800, allowances 8,200, and a 5,000 bonus in March. They are only created when the employee has zero payslips.</div>
+
+  <!-- 7.9 -->
+  <h2>7.9 <code>/expenses</code> — Travel and Reimbursements</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/expenses/page.tsx</code> + <code>components/ExpensesPanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET/POST /api/expenses/travel</code>, <code>GET/POST /api/expenses/claims</code></span>
+  </div>
+  <p>Two forms sit at the top: a <b>Travel Requisition</b> (destination, purpose, dates, estimated cost) and a <b>Reimbursement Claim</b> (category, amount, related travel request, description, receipt upload).</p>
+  <p>Below the forms are two tables: <b>Travel Requests</b> and <b>Reimbursement Claims</b>. Claims show a policy badge: green “Within policy” or a list of flags such as “Amount exceeds Meals policy limit of INR 1500” or “Receipt is required for claims above INR 500”.</p>
+  <p>The receipt is read in the browser with <code>FileReader</code> as a data URL and stored with the claim (capped at 2.5 million characters). This keeps the demo self-contained, but it is not how you should store files in production.</p>
+
+  <!-- 7.10 -->
+  <h2>7.10 <code>/performance</code> — Goals, Feedback, Appraisals</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/performance/page.tsx</code> + <code>components/PerformancePanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users; review queue for reviewers</span>
+    <span class="k">APIs</span><span><code>GET/POST/PATCH /api/performance/goals</code>, <code>GET/POST /api/performance/feedback</code>, <code>GET/POST/PATCH /api/performance/appraisals</code></span>
+  </div>
+  <p>Four blocks:</p>
+  <ul>
+    <li><b>OKRs &amp; KPIs:</b> create a goal with title, description, type, metric, target, current value, cycle, and due date. Progress is calculated from current/target; you can update the current value and status.</li>
+    <li><b>Continuous Feedback:</b> choose a colleague, a type (continuous, peer, manager), a rating, and a message. Both sent and received feedback appear.</li>
+    <li><b>Self Appraisal:</b> choose mid-year or annual, a self rating from 1–5, and comments. Submitted appraisals appear in your list.</li>
+    <li><b>Manager Review Queue:</b> reviewers see submitted appraisals, can add a manager rating, comments, peer-review notes, and mark the appraisal reviewed.</li>
+  </ul>
+
+  <!-- 7.11 -->
+  <h2>7.11 <code>/learning</code> — Built-In LMS</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/learning/page.tsx</code> + <code>components/LearningPanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET/POST/PATCH /api/learning/courses</code></span>
+  </div>
+  <p>The system seeds a catalog on first use and shows three summary numbers: available courses, enrolled courses, and certifications earned. Each course card shows category, duration, compliance status, progress, and actions:</p>
+  <ul>
+    <li><b>Enroll</b> creates a <code>CourseEnrollment</code>.</li>
+    <li><b>Progress</b> lets you set a percentage; 100% marks the course complete.</li>
+    <li><b>Mark complete</b> sets progress to 100 and generates a certificate code.</li>
+    <li><b>View certificate</b> opens a printable “Certificate of Completion” with the employee name, course, code, and date.</li>
+  </ul>
+
+  <!-- 7.12 -->
+  <h2>7.12 <code>/engagement</code> — Recognition, Surveys, e-NPS</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/engagement/page.tsx</code> + <code>components/EngagementPanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET/POST /api/engagement/recognitions</code>, <code>GET/POST /api/engagement/surveys</code></span>
+  </div>
+  <p>The recognition card lets you select a colleague, choose a badge (for example “Team Player” or “Innovation”), write a message, and send it. Sent recognitions appear in a feed.</p>
+  <p>The survey area lists active surveys, polls, and the e-NPS question. You choose an option and submit; the card then shows live totals, a bar-style count per option, and — for e-NPS — the score calculated from promoters (9–10) minus detractors (0–6).</p>
+
+  <!-- 7.13 -->
+  <h2>7.13 <code>/directory</code> — People and Org Chart</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/directory/page.tsx</code> + <code>components/DirectoryPanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users</span>
+    <span class="k">APIs</span><span><code>GET /api/directory</code></span>
+  </div>
+  <p>A searchable list of everyone in the organisation, with department and job title. Selecting a person opens a <b>Profile Details</b> panel showing email, employee code, department, manager, and direct reports.</p>
+  <p>The <b>Interactive Org Chart</b> is built from <code>managerEmployeeId</code>. Employees with no manager become roots. Each node can be expanded or collapsed, and clicking a node selects that person. If the manager field is empty for everyone, you will see a flat list of roots.</p>
+
+  <!-- 7.14 -->
+  <h2>7.14 <code>/helpdesk</code> — HR, IT, Finance Tickets</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/helpdesk/page.tsx</code> + <code>components/HelpdeskPanel.tsx</code></span>
+    <span class="k">Type</span><span>Protected server page + client panel</span>
+    <span class="k">Access</span><span>Signed-in, profile-complete users; management queue for reviewers</span>
+    <span class="k">APIs</span><span><code>GET/POST/PATCH /api/tickets</code></span>
+  </div>
+  <p>Summary cards count Open/In Progress, Resolved, and Total tickets. The <b>Raise a Ticket</b> form collects category (HR, IT, Finance), priority, subject, and description. <b>My Tickets</b> lists your own requests with status. Reviewers also see a <b>Ticket Management Queue</b> where they can change status, assign someone, and add a resolution note.</p>
+
+  <!-- 7.15 -->
+  <h2>7.15 <code>/forgot-password</code> — Request a Reset Link</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/forgot-password/page.tsx</code> + <code>components/ForgotPasswordForm.tsx</code></span>
+    <span class="k">Type</span><span>Public page + client form</span>
+    <span class="k">Access</span><span>Public</span>
+    <span class="k">APIs</span><span><code>POST /api/auth/forgot-password</code></span>
+  </div>
+  <p>The user enters their email. The response is always the same generic confirmation, which avoids revealing whether an account exists. If it does, a one-hour, single-use reset link is emailed. A “Back to Sign In” link is always available.</p>
+
+  <!-- 7.16 -->
+  <h2>7.16 <code>/reset-password</code> — Set a New Password</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>app/reset-password/page.tsx</code> + <code>components/ResetPasswordForm.tsx</code></span>
+    <span class="k">Type</span><span>Public page + client form</span>
+    <span class="k">Access</span><span>Anyone with a valid token</span>
+    <span class="k">APIs</span><span><code>POST /api/auth/reset-password</code></span>
+  </div>
+  <p>The page reads the <code>token</code> query parameter. If it is missing, it shows an “Invalid reset link” state with a button to request a new one. Otherwise it asks for a new password and confirmation.</p>
+  <p>On submit, the server hashes the token, finds a matching unexpired record, validates the new password, updates the hash, and clears the token. Success shows a “Go to Sign In” link. Tokens cannot be reused.</p>
+
+  <div class="note"><b>Pattern to remember:</b> a protected page always does four things in order — <code>connection()</code>, <code>getSession()</code>, load the employee, check profile completeness. If you add a new module page, copy that guard exactly.</div>
+</section>
+
+<!-- ============================== 8. COMPONENTS ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 8</p><h1>Every Component, Step by Step</h1></div>
+    <span class="tag">18 building blocks</span>
+  </div>
+  <p class="lead">A component is a reusable piece of UI. It receives <b>props</b> (inputs from its parent), keeps <b>state</b> (values that change), and returns JSX (the visual description).</p>
+
+  <h2>8.1 <code>WorkspaceHeader</code> — the shared navigation</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/WorkspaceHeader.tsx</code></span>
+    <span class="k">Type</span><span>Server-compatible presentational component</span>
+    <span class="k">Props</span><span><code>title</code>, <code>description?</code>, <code>active</code>, <code>maxWidth?</code></span>
+  </div>
+  <p>Renders the “HR Workspace” eyebrow, page title, optional description, logout button, and a horizontal navigation bar. The <code>active</code> prop is the current path; the matching link gets an indigo background. The ten links are defined in the <code>LINKS</code> constant at the top, so adding a module means adding one entry there and creating its page.</p>
+
+  <h2>8.2 <code>SignupForm</code> — account creation</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/SignupForm.tsx</code></span>
+    <span class="k">Type</span><span>Client component (<code>"use client"</code>)</span>
+    <span class="k">State</span><span>form fields, field errors, general error, submitting flag, created employee + email status</span>
+  </div>
+  <p>Validates on the client using the same rules as the server, posts to <code>/api/employees</code>, and swaps to a result card after success. The result card shows the employee ID, status, whether the OTP email was delivered, and links to verification or sign-in.</p>
+
+  <h2>8.3 <code>LoginForm</code> — credentials to session</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/LoginForm.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">State</span><span>email, password, error, isSubmitting</span>
+  </div>
+  <p>The simplest interactive flow in the app: validate, POST, interpret three outcomes (403 verify, other error, success), then <code>router.replace()</code> and <code>router.refresh()</code>. The refresh is important because it makes the server re-read the new cookie.</p>
+
+  <h2>8.4 <code>VerifyOtpForm</code> — six-digit activation</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/VerifyOtpForm.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span><code>initialEmail</code></span>
+    <span class="k">State</span><span>email, code, error, success, submitting, resend countdown</span>
+  </div>
+  <p>Accepts only six digits, calls the verify endpoint, and calls the resend endpoint with a visible cooldown timer. It also handles the “already active” case by directing the user to sign in.</p>
+
+  <h2>8.5 <code>EmployeeDetailsForm</code> — required profile fields</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/EmployeeDetailsForm.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial values from the employee record</span>
+  </div>
+  <p>Three fields with inline validation: mobile (7–15 digits), age (18–100), and department (2–60 characters). Posts to <code>/api/employee-details</code>, then navigates to the dashboard.</p>
+
+  <h2>8.6 <code>LogoutButton</code> — end the session</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/LogoutButton.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+  </div>
+  <p>Calls <code>POST /api/auth/logout</code>, then sends the browser to <code>/login</code> and refreshes. It is used in the workspace header and in the complete-profile/leave headers.</p>
+
+  <h2>8.7 <code>SessionTokenCard</code> — see the JWT</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/SessionTokenCard.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">APIs</span><span><code>GET /api/auth/session</code></span>
+  </div>
+  <p>Fetches the current session token and displays it in a monospace box with a copy button. This is a learning aid. In a real product you would not display the token on screen, because anyone looking over the user's shoulder could copy it.</p>
+
+  <h2>8.8 <code>ForgotPasswordForm</code> — request a link</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/ForgotPasswordForm.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">State</span><span>email, error, submitting, sent</span>
+  </div>
+  <p>Posts the email and always shows a neutral “Check your email” state. It never reveals whether the address exists.</p>
+
+  <h2>8.9 <code>ResetPasswordForm</code> — choose a new password</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/ResetPasswordForm.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">State</span><span>password, confirmPassword, errors, submitting, success</span>
+  </div>
+  <p>Reads the token from the URL, validates password strength and matching confirmation, and posts to the reset endpoint. Handles missing/invalid tokens with a friendly fallback screen.</p>
+
+  <h2>8.10 <code>LeaveManagement</code> — the leave workspace</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/LeaveManagement.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span><code>initialBalances</code>, <code>initialRequests</code>, <code>initialHolidays</code>, <code>initialYear</code>, <code>canReview</code>, <code>initialPending</code>, <code>employeeName</code></span>
+  </div>
+  <p>The largest single component. It owns the apply form, balance cards, holiday table, request table, cancel action, and approval queue. After every successful mutation it re-fetches <code>/api/leaves</code> (and the review queue when allowed) so the UI stays consistent with the database. Working days are recalculated live as you change the dates.</p>
+
+  <h2>8.11 <code>AttendancePanel</code> — location, selfie, shifts</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/AttendancePanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial today/history/schedule/regularizations/pending, <code>canReview</code>, <code>office</code></span>
+  </div>
+  <p>Uses <code>navigator.geolocation.getCurrentPosition()</code> to read coordinates and the Haversine helper to show the distance. The selfie input uses <code>capture="user"</code> on mobile. Check-in/out posts to <code>/api/attendance</code>; regularization posts to its own endpoint; reviewer actions PATCH the regularization. All date/time values are formatted for display.</p>
+
+  <h2>8.12 <code>PayrollPanel</code> — money on screen</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/PayrollPanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>payslips, tax computation, annual statement</span>
+  </div>
+  <p>Maintains the selected payslip, renders earnings and deductions in a two-column table, and triggers the browser print dialog for a clean PDF. It also renders the tax sheet and the annual totals. Because payroll data is read-only in this version, there are no POST actions.</p>
+
+  <h2>8.13 <code>ExpensesPanel</code> — travel and claims</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/ExpensesPanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial travel requests and claims</span>
+  </div>
+  <p>Two forms and two tables. The file input reads the receipt with <code>FileReader.readAsDataURL()</code>. After submit, the panel refreshes both lists. Policy flags returned by the server are displayed as an amber warning list on each claim.</p>
+
+  <h2>8.14 <code>PerformancePanel</code> — goals and reviews</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/PerformancePanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial goals, feedback, appraisals, team appraisals, colleague list</span>
+  </div>
+  <p>Four independent sections, each with its own form and its own refresh. Progress bars are calculated from the goal values. The review queue is rendered only when the server marks the user as a reviewer.</p>
+
+  <h2>8.15 <code>LearningPanel</code> — courses and certificates</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/LearningPanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial courses and enrollments</span>
+  </div>
+  <p>Merges the course catalog with the user's enrollments to show one card per course. Enroll, update progress, and complete actions call the same endpoint with different payloads. The certificate view is a styled printable block, not a PDF file generated on the server.</p>
+
+  <h2>8.16 <code>EngagementPanel</code> — recognition and pulse</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/EngagementPanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial recognitions, surveys, stats, colleague list, badges</span>
+  </div>
+  <p>Recognition form, feed, badge chips, and survey cards. Each survey displays your current answer (if any), the options, and live counts. The e-NPS card shows the calculated score and the promoter/detractor split.</p>
+
+  <h2>8.17 <code>DirectoryPanel</code> — search and org chart</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/DirectoryPanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>the directory list (id, employeeId, name, email, department, jobTitle, managerEmployeeId, status)</span>
+  </div>
+  <p>Builds a <code>Map</code> from employee code to person, groups children by manager, finds the roots (no manager or manager not found), and renders a recursive tree. Search filters the directory list by name, email, department, or code. The details panel shows the selected person's manager and direct reports.</p>
+
+  <h2>8.18 <code>HelpdeskPanel</code> — tickets</h2>
+  <div class="kv">
+    <span class="k">File</span><span><code>components/HelpdeskPanel.tsx</code></span>
+    <span class="k">Type</span><span>Client component</span>
+    <span class="k">Props</span><span>initial tickets, <code>canManage</code>, employee info</span>
+  </div>
+  <p>Create form, summary counters, “My Tickets” table, and a management queue. Status changes PATCH <code>/api/tickets</code>; the server verifies the reviewer role before allowing the update.</p>
+
+  <div class="tip"><b>How to read any component:</b> look at the top for <code>"use client"</code>, then the props type, then the <code>useState</code> lines, then the <code>async function</code> that calls <code>fetch</code>, and finally the returned JSX. That is the whole story of the component.</div>
+</section>
+
+<!-- ============================== 9. API ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 9</p><h1>API Routes Reference</h1></div>
+    <span class="tag">app/api/</span>
+  </div>
+  <p class="lead">An API route is a function that receives an HTTP request and returns JSON. The file name is the URL; the exported function name is the HTTP method.</p>
+
+  <h2>9.1 The anatomy of a route</h2>
+<pre><code>import { NextRequest, NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
+import { asError, unauthorized } from "@/lib/api-auth";
+
+export async function POST(request: NextRequest) {
+  try {
+    const session = await getSession();
+    if (!session) return unauthorized();
+
+    const body = await request.json();
+    // ...validate, call a store function...
+    return NextResponse.json({ ok: true }, { status: 201 });
+  } catch (err) {
+    return asError(err, "Something went wrong.");
+  }
+}</code></pre>
+  <ul>
+    <li><code>request.json()</code> reads the body (the project wraps it in <code>parseJsonBody</code> for a friendly error).</li>
+    <li><code>getSession()</code> verifies the cookie.</li>
+    <li><code>NextResponse.json(data, { status })</code> sends JSON back.</li>
+    <li><code>asError()</code> converts known errors into the right status code.</li>
+  </ul>
+
+  <h2>9.2 Authentication</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td><code>/api/auth/login</code></td><td>Public</td><td>Check credentials; set session cookie; return employee and verification flag.</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/logout</code></td><td>Public</td><td>Clear the session cookie.</td></tr>
+      <tr><td>GET</td><td><code>/api/auth/session</code></td><td>Signed in</td><td>Return the current employee and raw JWT (used by the token card).</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/verify-otp</code></td><td>Public</td><td>Validate the 6-digit code, activate the account.</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/resend-otp</code></td><td>Public</td><td>Issue a new code, respecting the 60-second cooldown.</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/forgot-password</code></td><td>Public</td><td>Create a reset token and email the link (generic response).</td></tr>
+      <tr><td>POST</td><td><code>/api/auth/reset-password</code></td><td>Public</td><td>Consume a valid token and set a new password.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.3 Employees and profile</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/employees</code></td><td>Signed in</td><td>List, search, filter, sort, and paginate employees.</td></tr>
+      <tr><td>POST</td><td><code>/api/employees</code></td><td>Public</td><td>Sign up: create a registered account, generate ID, send OTP.</td></tr>
+      <tr><td>DELETE</td><td><code>/api/employees</code></td><td>Signed in</td><td>Bulk delete by IDs (legacy admin feature).</td></tr>
+      <tr><td>GET</td><td><code>/api/employees/stats</code></td><td>Signed in</td><td>Total employees, average/min/max age.</td></tr>
+      <tr><td>GET</td><td><code>/api/employees/export</code></td><td>Signed in</td><td>Download the employee list as CSV.</td></tr>
+      <tr><td>GET</td><td><code>/api/employees/[id]</code></td><td>Signed in</td><td>Fetch one employee by Mongo id, employee code, or email.</td></tr>
+      <tr><td>PUT</td><td><code>/api/employees/[id]</code></td><td>Signed in</td><td>Replace an employee's form fields.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/employees/[id]</code></td><td>Signed in</td><td>Partially update form fields.</td></tr>
+      <tr><td>DELETE</td><td><code>/api/employees/[id]</code></td><td>Signed in</td><td>Delete one employee.</td></tr>
+      <tr><td>POST</td><td><code>/api/employees/[id]/welcome-email</code></td><td>Signed in</td><td>Send a welcome email to that employee.</td></tr>
+      <tr><td>POST</td><td><code>/api/employee-details</code></td><td>Signed in</td><td>Save Mobile No, Age, and Department during profile completion.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.4 Attendance, shifts, and leave</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/attendance</code></td><td>Signed in</td><td>Today's record, history, upcoming schedule, and office settings.</td></tr>
+      <tr><td>POST</td><td><code>/api/attendance</code></td><td>Signed in</td><td>Action <code>check-in</code> or <code>check-out</code> with coordinates, selfie, notes.</td></tr>
+      <tr><td>GET</td><td><code>/api/attendance/regularizations</code></td><td>Signed in</td><td>Your requests; pending queue for reviewers.</td></tr>
+      <tr><td>POST</td><td><code>/api/attendance/regularizations</code></td><td>Signed in</td><td>Submit a missed-punch correction.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/attendance/regularizations</code></td><td>Reviewer</td><td>Approve or reject a request.</td></tr>
+      <tr><td>GET</td><td><code>/api/shifts</code></td><td>Signed in</td><td>List shifts and your schedule.</td></tr>
+      <tr><td>POST</td><td><code>/api/shifts</code></td><td>Reviewer</td><td>Assign a shift to an employee on a date.</td></tr>
+      <tr><td>GET</td><td><code>/api/leaves</code></td><td>Signed in</td><td>Your requests plus balances.</td></tr>
+      <tr><td>POST</td><td><code>/api/leaves</code></td><td>Signed in</td><td>Create a leave/comp-off/WFH request.</td></tr>
+      <tr><td>DELETE</td><td><code>/api/leaves</code></td><td>Signed in</td><td>Cancel one of your pending requests.</td></tr>
+      <tr><td>GET</td><td><code>/api/leaves/review</code></td><td>Reviewer</td><td>Pending requests and the <code>canReview</code> flag.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/leaves/review</code></td><td>Reviewer</td><td>Approve or reject a pending request.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/leaves/[id]</code></td><td>Signed in</td><td>Cancel a specific request (ownership checked).</td></tr>
+      <tr><td>GET</td><td><code>/api/holidays</code></td><td>Signed in</td><td>Holiday calendar for a year (seeds defaults if empty).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.5 Payroll, expenses, performance</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/payroll/payslips</code></td><td>Signed in</td><td>Your payslips (sample data seeded on first load).</td></tr>
+      <tr><td>GET</td><td><code>/api/payroll/tax</code></td><td>Signed in</td><td>Tax computation for a financial year.</td></tr>
+      <tr><td>GET</td><td><code>/api/expenses/travel</code></td><td>Signed in</td><td>Your travel requisitions.</td></tr>
+      <tr><td>POST</td><td><code>/api/expenses/travel</code></td><td>Signed in</td><td>Create a travel requisition.</td></tr>
+      <tr><td>GET</td><td><code>/api/expenses/claims</code></td><td>Signed in</td><td>Your reimbursement claims.</td></tr>
+      <tr><td>POST</td><td><code>/api/expenses/claims</code></td><td>Signed in</td><td>Create a claim, run policy checks, store the receipt.</td></tr>
+      <tr><td>GET</td><td><code>/api/performance/goals</code></td><td>Signed in</td><td>Your OKRs/KPIs.</td></tr>
+      <tr><td>POST</td><td><code>/api/performance/goals</code></td><td>Signed in</td><td>Create a goal.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/performance/goals</code></td><td>Signed in</td><td>Update progress, current value, or status.</td></tr>
+      <tr><td>GET</td><td><code>/api/performance/feedback</code></td><td>Signed in</td><td>Feedback you sent or received; colleague list.</td></tr>
+      <tr><td>POST</td><td><code>/api/performance/feedback</code></td><td>Signed in</td><td>Send feedback to a colleague.</td></tr>
+      <tr><td>GET</td><td><code>/api/performance/appraisals</code></td><td>Signed in</td><td>Your appraisals; review queue for reviewers.</td></tr>
+      <tr><td>POST</td><td><code>/api/performance/appraisals</code></td><td>Signed in</td><td>Submit a self appraisal.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/performance/appraisals</code></td><td>Reviewer</td><td>Add manager rating/comments and mark reviewed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.6 Learning, engagement, directory, tickets, health</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Auth</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/learning/courses</code></td><td>Signed in</td><td>Course catalog plus your enrollments.</td></tr>
+      <tr><td>POST</td><td><code>/api/learning/courses</code></td><td>Signed in</td><td>Enroll in a course.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/learning/courses</code></td><td>Signed in</td><td>Update progress; complete and issue a certificate code.</td></tr>
+      <tr><td>GET</td><td><code>/api/engagement/recognitions</code></td><td>Signed in</td><td>Recognition feed, badges, colleagues.</td></tr>
+      <tr><td>POST</td><td><code>/api/engagement/recognitions</code></td><td>Signed in</td><td>Send a badge and message.</td></tr>
+      <tr><td>GET</td><td><code>/api/engagement/surveys</code></td><td>Signed in</td><td>Active surveys, your answers, and live stats.</td></tr>
+      <tr><td>POST</td><td><code>/api/engagement/surveys</code></td><td>Signed in</td><td>Submit or update your survey response.</td></tr>
+      <tr><td>GET</td><td><code>/api/directory</code></td><td>Signed in</td><td>All employees for the directory and org chart.</td></tr>
+      <tr><td>GET</td><td><code>/api/tickets</code></td><td>Signed in</td><td>Your tickets; all tickets for reviewers.</td></tr>
+      <tr><td>POST</td><td><code>/api/tickets</code></td><td>Signed in</td><td>Raise a ticket.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/tickets</code></td><td>Reviewer</td><td>Update status, assignee, or resolution.</td></tr>
+      <tr><td>GET</td><td><code>/api/health</code></td><td>Public</td><td>Ping MongoDB and report whether Resend is configured.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Reviewer rule:</b> most management endpoints call a small <code>isAdmin()</code> helper that reads <code>ADMIN_EMAILS</code>. If the variable is missing or empty, the function returns <code>true</code> so the demo works for everyone. Set <code>ADMIN_EMAILS</code> before sharing the app with real users.</div>
+</section>
+
+<!-- ============================== 10. LIB ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 10</p><h1>Business Logic Files</h1></div>
+    <span class="tag">lib/ and Service/</span>
+  </div>
+  <p class="lead">The <code>lib/</code> folder is the brain. Routes stay thin: they authenticate, validate, and delegate. The real rules and database queries live here.</p>
+
+  <h2>10.1 <code>lib/prisma.ts</code> — one database connection</h2>
+  <p>Creates a single <code>PrismaClient</code> and stores it on <code>globalThis</code> during development, so hot reloads do not open a new connection every time. <code>connectToDatabase()</code> checks that <code>DATABASE_URL</code> exists, calls <code>$connect()</code>, caches the promise, and wraps failures in a <code>DatabaseConnectionError</code> (which becomes HTTP 503).</p>
+  <div class="tip"><b>Why cache the connection?</b> Serverless functions are reused. Creating a client on every request would exhaust MongoDB connections. The global cache is a standard Prisma pattern.</div>
+
+  <h2>10.2 <code>lib/auth.ts</code> — sessions</h2>
+  <table>
+    <thead><tr><th>Export</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>SESSION_COOKIE</code></td><td>The cookie name: <code>employee_session</code>.</td></tr>
+      <tr><td><code>createSessionToken(id)</code></td><td>Builds header + payload + HMAC signature. Payload: <code>sub</code>, <code>iat</code>, <code>exp</code> (7 days).</td></tr>
+      <tr><td><code>verifySessionToken(token)</code></td><td>Checks signature and expiry. Also accepts the legacy two-part format.</td></tr>
+      <tr><td><code>getSessionToken()</code></td><td>Reads the cookie with <code>next/headers</code>.</td></tr>
+      <tr><td><code>getSession()</code></td><td>Combines both: returns <code>{ employeeId, expiresAt }</code> or <code>null</code>.</td></tr>
+      <tr><td><code>sessionCookieOptions</code></td><td><code>httpOnly</code>, <code>sameSite=lax</code>, <code>secure</code> in production, 7-day <code>maxAge</code>.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Security details:</b> the signature comparison uses <code>timingSafeEqual</code>, which takes the same time whether the first byte or the last byte differs. This prevents timing attacks. The secret is read from <code>AUTH_SECRET</code>; a development fallback exists only when <code>NODE_ENV !== "production"</code>.</p>
+
+  <h2>10.3 <code>lib/api-auth.ts</code> and <code>lib/api-response.ts</code> — route helpers</h2>
+  <p><code>requireEmployee()</code> returns the signed-in employee or throws “Not signed in”. <code>unauthorized()</code> returns a ready-made 401 JSON response. <code>asError()</code> maps the “Not signed in” case to 401 and delegates everything else to <code>handleApiError()</code>.</p>
+  <p><code>handleApiError()</code> is the error dictionary. It recognises validation errors, conflicts, not-found, OTP errors, database connection errors, email configuration/delivery errors, and Prisma's <code>P2002</code> (duplicate) and <code>P2025</code> (missing record). Everything else becomes the fallback message with status 500.</p>
+
+  <h2>10.4 <code>lib/employee.ts</code> — types and validation</h2>
+  <p>This file is pure: no database, no network. It defines the shared TypeScript interfaces (<code>Employee</code>, <code>EmployeeFormInput</code>, <code>SignupFormInput</code>, etc.) and the validators used by both browser and server:</p>
+  <ul>
+    <li><code>validateSignupInput()</code> — name, email, password, confirmation.</li>
+    <li><code>validateEmployeeDetails()</code> — phone, age, department.</li>
+    <li><code>validateEmployeeInput()</code> — the older five-field employee form.</li>
+    <li><code>validateEmailOtp()</code> — exactly six digits.</li>
+    <li><code>validatePassword()</code> — length and letter+number rule.</li>
+    <li><code>isEmployeeProfileComplete()</code> — phone, age, and department all present.</li>
+    <li><code>employeesToCsv()</code> — RFC-4180 CSV with quote escaping.</li>
+  </ul>
+  <div class="tip"><b>Shared validation is a superpower:</b> the browser gets instant feedback, and the server re-checks the same rules. Never trust the browser alone; a user can bypass JavaScript.</div>
+
+  <h2>10.5 <code>lib/employee-store.ts</code> — the employee data layer</h2>
+  <table>
+    <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>nextEmployeeId()</code></td><td>Atomically reserves the next <code>EMP-###</code>, never reusing gaps.</td></tr>
+      <tr><td><code>createEmployee()</code></td><td>Hashes the password and inserts with status <code>registered</code>.</td></tr>
+      <tr><td><code>issueEmailOtp()</code></td><td>Generates a code, enforces the cooldown, stores the hash and expiry.</td></tr>
+      <tr><td><code>verifyEmailOtp()</code></td><td>Checks expiry/attempts/hash; activates the account and clears OTP fields.</td></tr>
+      <tr><td><code>findEmployeeForLogin()</code></td><td>bcrypt comparison; returns the employee or null.</td></tr>
+      <tr><td><code>updateEmployeeDetails()</code></td><td>Saves phone, age, and department.</td></tr>
+      <tr><td><code>createPasswordReset()</code></td><td>Creates a 1-hour hashed reset token.</td></tr>
+      <tr><td><code>resetPasswordWithToken()</code></td><td>Finds a valid token, updates the password, clears the token.</td></tr>
+      <tr><td><code>listEmployees()</code></td><td>Search, age filter, sort, pagination, and stats.</td></tr>
+      <tr><td><code>getEmployeeById()</code></td><td>Finds by Mongo id, employee code, or email.</td></tr>
+      <tr><td><code>updateEmployee()</code> / <code>patchEmployee()</code></td><td>Full or partial updates with duplicate handling.</td></tr>
+      <tr><td><code>deleteEmployee()</code> / <code>deleteEmployeesBulk()</code></td><td>Delete one or many records.</td></tr>
+      <tr><td><code>getEmployeeStats()</code></td><td>Total, average age, min/max age.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.6 <code>lib/email-otp.ts</code> and <code>lib/password-reset.ts</code></h2>
+  <p><b>Email OTP:</b> <code>createEmailOtp()</code> uses <code>crypto.randomInt(0, 1_000_000)</code>, pads to six digits, and returns both the plain code and its HMAC hash. The plain code goes only into the email; the hash goes into MongoDB.</p>
+  <p><b>Password reset:</b> <code>createPasswordResetToken()</code> uses 32 random bytes encoded as base64url, plus a SHA-256 hash and a 1-hour expiry. SHA-256 is enough here because the token itself is long and random; there is no need for bcrypt on a 256-bit random value.</p>
+
+  <h2>10.7 <code>lib/leave.ts</code> and <code>lib/leave-store.ts</code></h2>
+  <p><code>leave.ts</code> defines types, the five leave types, allowances, day counting, and validation. <code>leave-store.ts</code> talks to the database: list requests, compute balances, create with balance and overlap checks, review, cancel, list pending, seed/read holidays.</p>
+  <div class="tip"><b>Separation:</b> put calculations in <code>leave.ts</code> so they can be unit-tested without a database. Put queries in <code>leave-store.ts</code>. Follow this pattern for every new feature.</div>
+
+  <h2>10.8 <code>lib/attendance.ts</code> and <code>lib/attendance-store.ts</code></h2>
+  <p>The pure file contains the office configuration, the Haversine distance function, date helpers, and formatting helpers. The store contains <code>ensureDefaultShift()</code>, <code>listShifts()</code>, <code>getTodayAttendance()</code>, <code>listAttendance()</code>, <code>checkIn()</code>, <code>checkOut()</code>, regularization functions, and schedule functions.</p>
+
+  <h2>10.9 <code>lib/payroll-store.ts</code></h2>
+  <p>Contains the payroll calculator, payslip listing, sample-data seeding, tax computation creation, and annual aggregation. It is read-only from the UI's perspective; there is no route to edit a payslip.</p>
+
+  <h2>10.10 <code>lib/expenses-store.ts</code></h2>
+  <p>Travel and claim CRUD plus <code>evaluateClaimPolicy()</code>. The policy function is pure and returns <code>{ flags, limit, withinPolicy }</code>, which makes it easy to test and easy to display in the UI.</p>
+
+  <h2>10.11 <code>lib/performance-store.ts</code></h2>
+  <p>Goals, feedback, and appraisals. All list functions return DTOs (data transfer objects) with ISO date strings, so the client never has to deal with raw Date objects. Create/update functions validate ownership before changing a goal.</p>
+
+  <h2>10.12 <code>lib/lms-store.ts</code>, <code>engagement-store.ts</code>, <code>directory-store.ts</code>, <code>helpdesk-store.ts</code></h2>
+  <ul>
+    <li><b>LMS:</b> seeds four default courses (two compliance), enrolls idempotently, clamps progress to 0–100, and issues a certificate code on completion.</li>
+    <li><b>Engagement:</b> badges list, recognitions, survey seeding, one response per employee per survey, and e-NPS statistics.</li>
+    <li><b>Directory:</b> returns a light list of employees (no password or OTP fields) for the org chart.</li>
+    <li><b>Helpdesk:</b> validates category, subject, and description; normalises priority; allows statuses Open, In Progress, Resolved, Closed.</li>
+  </ul>
+
+  <h2>10.13 <code>Service/emailService.ts</code> — Resend</h2>
+  <p>Creates a Resend client from <code>RESEND_API_KEY</code>, escapes every user value before inserting it into HTML (to prevent HTML injection), and sends three kinds of mail: OTP, password reset, and welcome. It throws <code>EmailConfigurationError</code> when the key is missing and <code>EmailDeliveryError</code> when Resend rejects the message, which the API maps to 503 and 502 respectively.</p>
+  <div class="warn"><b>Resend test mode:</b> until you verify a domain, Resend only delivers to the email address that owns the Resend account, and it rejects addresses such as <code>example.com</code>. Verify <code>simpleinvoicing.in</code> (or your own domain) and use the matching <code>RESEND_FROM_EMAIL</code> before testing with real users.</div>
+</section>
+
+<!-- ============================== 11. DEEP DIVES ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 11</p><h1>Feature Deep Dives</h1></div>
+    <span class="tag">The formulas</span>
+  </div>
+  <p class="lead">This section explains the actual calculations. You do not need to memorise the maths, but you should understand what each number means.</p>
+
+  <h2>11.1 Sequential employee IDs</h2>
+  <p>Start: <code>EMP-101</code>. The code reads all existing IDs, finds the highest suffix, and uses a Mongo <code>findAndModify</code> on the <code>counters</code> collection with <code>$max</code> and <code>$add</code>. If the highest is 119, the next is 120. If 105 was deleted, it is never reused. This is why the database may show gaps.</p>
+
+  <h2>11.2 Leave day counting</h2>
+  <p>Weekends are skipped. The function walks from the start date to the end date one day at a time and counts only Monday–Friday:</p>
+<pre><code>count = 0
+for each date from start to end:
+  if day is not Saturday and not Sunday:
+    count += 1</code></pre>
+  <p>Examples:</p>
+  <table>
+    <thead><tr><th>Range</th><th>Days counted</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Mon → Mon (same day)</td><td>1</td><td>One weekday</td></tr>
+      <tr><td>Fri → Mon</td><td>2</td><td>Friday and Monday; weekend skipped</td></tr>
+      <tr><td>Sat → Sun</td><td>0</td><td>Validation rejects “select at least one weekday”</td></tr>
+      <tr><td>Mon → Fri</td><td>5</td><td>Full work week</td></tr>
+    </tbody>
+  </table>
+  <p>Balance = allowance − approved days − pending days, never below zero. Allowances: Casual 12, Sick 10, Earned 15, Comp-off 12, WFH 24. A request is rejected if it exceeds the remaining balance or overlaps an existing pending/approved request.</p>
+
+  <h2>11.3 Geo-fencing with the Haversine formula</h2>
+  <p>The Earth is a sphere, so you cannot use flat geometry for GPS distances. Haversine calculates the great-circle distance between two latitude/longitude points:</p>
+<pre><code>a = sin²(Δlat/2) + cos(lat1) · cos(lat2) · sin²(Δlng/2)
+distance = 2 · R · atan2(√a, √(1−a))
+R = 6,371,000 metres</code></pre>
+  <p>The code rounds the result to whole metres. If <code>distance &lt;= radiusMeters</code> (default 250), the record is <b>within the fence</b>. Example: a point 0.001° of latitude away is roughly 111 metres; two such points are about 222 metres apart, still inside a 250 m fence.</p>
+  <div class="note"><b>Accuracy matters:</b> the browser also reports an accuracy radius in metres. A reading with 500 m accuracy is not trustworthy for a 250 m fence. The app stores the accuracy for audit purposes but does not currently reject low-accuracy readings.</div>
+
+  <h2>11.4 Selfie and receipt storage</h2>
+  <p>Both are read with <code>FileReader.readAsDataURL()</code> and stored as base64 data URLs in MongoDB. Selfies are capped at 2.5 million characters; receipts at the same cap. This is simple for a demo but heavy for a real database. In production, upload to S3/Cloudinary/Azure Blob, store the URL and a thumbnail, and enforce file size/type limits.</p>
+
+  <h2>11.5 Regularization</h2>
+  <p>A regularization is a correction request: “I forgot to check out on 3 December at 18:30.” It stores the date, the requested times, a reason, and status <code>PENDING</code>. A reviewer approves or rejects with an optional note. Approval currently records the decision but does not automatically rewrite the attendance record; that would be a good next enhancement.</p>
+
+  <h2>11.6 Payroll maths</h2>
+  <p>For each month:</p>
+<pre><code>grossEarnings = basic + HRA + allowances + bonus
+pf            = basic × 12%
+professionalTax = 200
+annualTaxable = max(0, grossEarnings × 12 − 50,000)
+annualTax     = slab calculation on annualTaxable
+if annualTaxable ≤ 700,000: annualTax = 0      // rebate
+cess          = annualTax × 4%
+incomeTax     = (annualTax + cess) / 12         // monthly TDS
+totalDeductions = pf + professionalTax + incomeTax + otherDeductions
+netPay        = grossEarnings − totalDeductions</code></pre>
+  <p>The slab table in code is a simplified new-regime estimate: 0% up to 3 lakh, then 5%, 10%, 15%, 20%, and 30% for the remaining bands, each band 3 lakh wide. This is a demonstration, not tax advice. Real payroll needs the current statutory slabs, surcharge, exemptions, and proof declarations.</p>
+  <p><b>Example:</b> basic 42,000 + HRA 16,800 + allowances 8,200 = gross 67,000. PF = 5,040. Annual taxable = 67,000 × 12 − 50,000 = 754,000. Tax is computed on 754,000, then 4% cess is added, then divided by 12. The result is subtracted along with PF and professional tax to get net pay.</p>
+
+  <h2>11.7 Expense policy rules</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Limit (INR)</th></tr></thead>
+    <tbody>
+      <tr><td>Meals</td><td>1,500</td></tr>
+      <tr><td>Lodging</td><td>8,000</td></tr>
+      <tr><td>Transport</td><td>5,000</td></tr>
+      <tr><td>Fuel</td><td>3,000</td></tr>
+      <tr><td>Office Supplies</td><td>2,000</td></tr>
+      <tr><td>Other</td><td>5,000</td></tr>
+    </tbody>
+  </table>
+  <p>Flags are generated when: the amount exceeds the category limit; the amount is above 500 and no receipt is attached; the amount is zero or negative; or the description is shorter than five characters. Flags do not block submission; they warn the reviewer. A production system would likely block or require a justification.</p>
+
+  <h2>11.8 OKR/KPI progress</h2>
+  <p>If a numeric target greater than zero exists:</p>
+<pre><code>progress = clamp(round(currentValue / targetValue × 100), 0, 100)</code></pre>
+  <p>Otherwise the user-provided progress percentage is clamped to 0–100. The clamp prevents “120% complete” bars from breaking the layout. Status is free text (for example “On Track”, “At Risk”, “Done”).</p>
+
+  <h2>11.9 LMS certificates</h2>
+  <p>When progress reaches 100, the enrollment gets a certificate code in the form:</p>
+<pre><code>CERT-&lt;last 4 of courseId&gt;-&lt;last 4 of employeeId&gt;-&lt;last 6 digits of timestamp&gt;</code></pre>
+  <p>The code is generated once and reused if the enrollment is updated again, so the certificate remains stable. The certificate view is printable HTML, which is why “Save as PDF” works from the browser's print dialog.</p>
+
+  <h2>11.10 e-NPS</h2>
+  <p>e-NPS measures willingness to recommend the company. Responses are scored 0–10:</p>
+  <ul>
+    <li><b>Promoters:</b> score ≥ 9</li>
+    <li><b>Passives:</b> score 7–8</li>
+    <li><b>Detractors:</b> score ≤ 6</li>
+  </ul>
+<pre><code>eNPS = round((promoters − detractors) / totalResponses × 100)</code></pre>
+  <p>The result ranges from −100 to +100. A single response of 10 gives +100; a single response of 0 gives −100. The card also shows the count per option so you can see the distribution.</p>
+
+  <h2>11.11 Org chart construction</h2>
+  <p>The directory list is turned into a tree in the browser:</p>
+  <ol>
+    <li>Create a map of <code>employeeId → person</code>.</li>
+    <li>For each person, find their manager by <code>managerEmployeeId</code>.</li>
+    <li>If the manager exists, add the person to that manager's children; otherwise treat them as a root.</li>
+    <li>Render each root recursively, with an expand/collapse state per node.</li>
+  </ol>
+  <p>The field stores the manager's <b>employee code</b> (for example <code>EMP-101</code>), not the Mongo <code>_id</code>. This makes the data easier to read and edit.</p>
+
+  <h2>11.12 Ticket lifecycle</h2>
+  <div class="flow">
+    <span class="box">Open</span><span class="arrow">→</span>
+    <span class="box">In Progress</span><span class="arrow">→</span>
+    <span class="box">Resolved</span><span class="arrow">→</span>
+    <span class="box">Closed</span>
+  </div>
+  <p>New tickets always start as <b>Open</b> with priority Medium unless a valid priority is supplied. Reviewers can move the ticket forward, assign an owner, and record a resolution. The UI shows counts for Open/In Progress, Resolved, and Total.</p>
+</section>
+
+<!-- ============================== 12. UI ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 12</p><h1>UI and Styling</h1></div>
+    <span class="tag">Tailwind CSS</span>
+  </div>
+
+  <h2>12.1 JSX in one minute</h2>
+  <p>JSX looks like HTML but it is JavaScript. Two rules trip up beginners:</p>
+  <ul>
+    <li><code>className</code> is used instead of <code>class</code>.</li>
+    <li>Curly braces insert JavaScript: <code>{employee.name}</code>, <code>{items.map(...)}</code>, <code>{isOpen &amp;&amp; &lt;Panel /&gt;}</code>.</li>
+  </ul>
+<pre><code>function Greeting({ name }: { name: string }) {
+  return &lt;p className="text-sm text-slate-600"&gt;Hello, {name}!</p&gt;;
+}</code></pre>
+
+  <h2>12.2 Annotated Tailwind example</h2>
+  <p>This is the pattern used for most cards in the app:</p>
+<pre><code>&lt;section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"&gt;
+  &lt;h2 className="text-lg font-semibold text-slate-900"&gt;Sign In&lt;/h2&gt;
+  &lt;p className="text-xs text-slate-500"&gt;Use your work email.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+  <table>
+    <thead><tr><th>Class</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>rounded-2xl</code></td><td>Large rounded corners (about 16px).</td></tr>
+      <tr><td><code>border</code></td><td>1px border on all sides.</td></tr>
+      <tr><td><code>border-slate-200</code></td><td>Light grey border colour.</td></tr>
+      <tr><td><code>bg-white</code></td><td>White background.</td></tr>
+      <tr><td><code>p-6</code></td><td>Padding of 1.5rem (24px) on all sides.</td></tr>
+      <tr><td><code>shadow-sm</code></td><td>Small shadow for depth.</td></tr>
+      <tr><td><code>text-lg</code></td><td>Large text (1.125rem).</td></tr>
+      <tr><td><code>font-semibold</code></td><td>Semi-bold weight.</td></tr>
+      <tr><td><code>text-slate-900</code></td><td>Almost-black text.</td></tr>
+      <tr><td><code>text-xs</code></td><td>Extra-small text (0.75rem).</td></tr>
+      <tr><td><code>text-slate-500</code></td><td>Muted grey text.</td></tr>
+    </tbody>
+  </table>
+  <p>Tailwind's naming is consistent: <code>bg-</code> background, <code>text-</code> text colour or size, <code>p-</code> padding, <code>m-</code> margin, <code>w-</code>/<code>h-</code> width/height, <code>flex</code>/<code>grid</code> layout, <code>gap-</code> spacing between items. Numbers are a scale: 1 = 0.25rem, 2 = 0.5rem, 4 = 1rem, 6 = 1.5rem, 8 = 2rem.</p>
+
+  <h2>12.3 Responsive design</h2>
+  <p>Prefixes apply a class only at a certain screen width or larger:</p>
+  <ul>
+    <li><code>sm:</code> — 640px and up (large phone / small tablet)</li>
+    <li><code>md:</code> — 768px and up</li>
+    <li><code>lg:</code> — 1024px and up (laptop)</li>
+  </ul>
+  <p>Example from the workspace header: <code>flex-col gap-4 lg:flex-row lg:items-start lg:justify-between</code>. On a phone the title and logout button stack vertically; on a laptop they sit on opposite ends.</p>
+
+  <h2>12.4 The reusable visual patterns</h2>
+  <table>
+    <thead><tr><th>Pattern</th><th>Typical classes</th></tr></thead>
+    <tbody>
+      <tr><td>Page background</td><td><code>min-h-screen bg-slate-50 text-slate-900</code></td></tr>
+      <tr><td>Container</td><td><code>mx-auto w-full max-w-6xl px-4 py-8 sm:px-6</code></td></tr>
+      <tr><td>Card</td><td><code>rounded-2xl border border-slate-200 bg-white p-6 shadow-sm</code></td></tr>
+      <tr><td>Label</td><td><code>mb-1.5 block text-sm font-medium text-slate-700</code></td></tr>
+      <tr><td>Input</td><td><code>w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100</code></td></tr>
+      <tr><td>Primary button</td><td><code>rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700</code></td></tr>
+      <tr><td>Secondary button</td><td><code>rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50</code></td></tr>
+      <tr><td>Status badge</td><td><code>rounded-full px-2.5 py-1 text-xs font-semibold uppercase ring-1</code></td></tr>
+      <tr><td>Loading skeleton</td><td><code>animate-pulse rounded-2xl bg-slate-200</code></td></tr>
+      <tr><td>Error alert</td><td><code>rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800</code> with <code>role="alert"</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>12.5 Loading states with <code>Suspense</code></h2>
+  <p>A server page often awaits the database. While it waits, Next.js can show a fallback:</p>
+<pre><code>&lt;Suspense fallback={&lt;ProfileFallback /&gt;}&gt;
+  &lt;ProfileContent /&gt;
+&lt;/Suspense&gt;</code></pre>
+  <p>The fallback is a grey animated skeleton. This makes the app feel responsive instead of showing a blank screen. <code>await connection()</code> inside the content marks the page as dynamic (it needs a fresh request), so it is not cached as static HTML.</p>
+
+  <h2>12.6 Accessibility details already present</h2>
+  <ul>
+    <li>Every input has a <code>label</code> with a matching <code>htmlFor</code>/<code>id</code>.</li>
+    <li>Error boxes use <code>role="alert"</code> so screen readers announce them.</li>
+    <li>The navigation has <code>aria-label="Workspace sections"</code>.</li>
+    <li>Buttons use real <code>&lt;button&gt;</code> elements, so keyboard users can activate them.</li>
+    <li>Colour is never the only signal: status badges also contain text.</li>
+  </ul>
+
+  <h2>12.7 How to add a new field safely</h2>
+  <ol>
+    <li><b>Database:</b> add the field to the relevant model in <code>prisma/schema.prisma</code> (use <code>?</code> if optional).</li>
+    <li><b>Generate:</b> run <code>npx prisma generate</code> and then <code>npm run db:push</code>.</li>
+    <li><b>Types:</b> add the field to the DTO/interface in <code>lib/</code>.</li>
+    <li><b>Validation:</b> add a rule in the validator and an error message.</li>
+    <li><b>Store:</b> include the field in the create/update query.</li>
+    <li><b>API:</b> parse the new field from the body and pass it through.</li>
+    <li><b>UI:</b> add the input with a label, wire it to state, and show the value in the relevant table/card.</li>
+    <li><b>Test:</b> create a record, refresh, edit, and check the database in <code>npm run db:studio</code>.</li>
+  </ol>
+  <div class="tip"><b>Golden rule:</b> change one layer at a time and keep the app running. If you change all layers at once and something breaks, you will not know which change caused it.</div>
+</section>
+
+<!-- ============================== 13. LOCAL DEV ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 13</p><h1>Local Development, Step by Step</h1></div>
+    <span class="tag">Run it yourself</span>
+  </div>
+
+  <h2>13.1 Prerequisites</h2>
+  <table>
+    <thead><tr><th>Tool</th><th>Recommended</th><th>How to check</th></tr></thead>
+    <tbody>
+      <tr><td>Node.js</td><td>22 LTS (20 also works). Avoid very new odd-numbered versions for Prisma stability.</td><td><code>node -v</code></td></tr>
+      <tr><td>npm</td><td>Comes with Node</td><td><code>npm -v</code></td></tr>
+      <tr><td>Git</td><td>Any recent version</td><td><code>git --version</code></td></tr>
+      <tr><td>MongoDB</td><td>Atlas free cluster, or a local server</td><td>Connection string ready</td></tr>
+      <tr><td>Resend account</td><td>Free tier is enough for testing</td><td>API key and verified sender</td></tr>
+      <tr><td>Editor</td><td>VS Code</td><td><code>code --version</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>13.2 Install dependencies</h2>
+  <p>Open a terminal in the project folder and run:</p>
+<pre><code>cd "C:\Users\Shaikh Tabish\Downloads\EMPLOYEE-FORM"
+npm install</code></pre>
+  <p><code>npm install</code> reads <code>package.json</code>, downloads the libraries into <code>node_modules</code>, and runs the <code>postinstall</code> script, which is <code>prisma generate</code>.</p>
+
+  <h2>13.3 Create the environment file</h2>
+  <p>Create <code>.env.local</code> with the variables from Section 4. At minimum you need <code>DATABASE_URL</code> and <code>AUTH_SECRET</code>. Add Resend variables if you want OTP and reset emails.</p>
+  <div class="warn"><b>Do not copy a real production key into a shared document or screenshot.</b> Use a separate development key and rotate it if it is ever exposed.</div>
+
+  <h2>13.4 Prepare the database</h2>
+<pre><code>npm run db:generate
+npm run db:push</code></pre>
+  <ul>
+    <li><code>db:generate</code> rebuilds the typed Prisma client in <code>lib/generated/prisma</code>.</li>
+    <li><code>db:push</code> creates/updates the collections and indexes in MongoDB.</li>
+  </ul>
+  <p>If <code>db:push</code> cannot connect, check the password, the cluster host, and MongoDB Atlas → Network Access. For local development, adding your current IP (or <code>0.0.0.0/0</code> temporarily) is usually necessary.</p>
+
+  <h2>13.5 Start the development server</h2>
+<pre><code>npm run dev</code></pre>
+  <p>Open <code>http://localhost:5000</code>. The npm script is <code>next dev -p 5000</code>, so the port is 5000, not the default 3000. The first compile takes a few seconds.</p>
+
+  <h2>13.6 Test the complete flow</h2>
+  <ol>
+    <li>Open <code>/</code> and sign up with a real email you can access.</li>
+    <li>Copy the generated Employee ID from the success card.</li>
+    <li>Open the OTP email (or the Resend dashboard logs) and enter the six-digit code.</li>
+    <li>Sign in. You should be sent to <code>/complete-profile</code>.</li>
+    <li>Enter a mobile number, age, and department. You should land on <code>/dashboard</code>.</li>
+    <li>Click through Attendance, Leave, Payroll, Expenses, Performance, Learning, Engagement, Directory, and Helpdesk.</li>
+    <li>Use <code>/forgot-password</code> and complete a reset to verify email delivery.</li>
+  </ol>
+
+  <h2>13.7 Inspect the data</h2>
+  <p>Prisma Studio is a visual database browser:</p>
+<pre><code>npm run db:studio</code></pre>
+  <p>It usually opens on <code>http://localhost:5555</code>. Open <code>employees</code> to see the password hash (never the plain password), OTP hash, status, and profile fields.</p>
+
+  <h2>13.8 Quality checks</h2>
+  <table>
+    <thead><tr><th>Command</th><th>What it checks</th><th>Expected result</th></tr></thead>
+    <tbody>
+      <tr><td><code>npm run lint</code></td><td>ESLint rules and TypeScript-aware lint</td><td>No errors</td></tr>
+      <tr><td><code>npm run build</code></td><td>Prisma generate + production compile + type check</td><td>“Compiled successfully” and a route table</td></tr>
+      <tr><td><code>npm run start</code></td><td>Runs the production build on port 5000</td><td>Starts without errors</td></tr>
+    </tbody>
+  </table>
+  <div class="danger"><b>EPERM on Windows:</b> if <code>npm run build</code> fails with <code>EPERM ... query_engine-windows.dll.node</code>, the dev server is still holding the Prisma engine file. Stop it first (Ctrl+C, or kill the process listening on port 5000), then build.</div>
+
+  <h2>13.9 Useful npm scripts</h2>
+  <table>
+    <thead><tr><th>Script</th><th>Command it runs</th></tr></thead>
+    <tbody>
+      <tr><td><code>npm run dev</code></td><td><code>next dev -p 5000</code></td></tr>
+      <tr><td><code>npm run build</code></td><td><code>prisma generate &amp;&amp; next build</code></td></tr>
+      <tr><td><code>npm run start</code></td><td><code>next start -p 5000</code></td></tr>
+      <tr><td><code>npm run lint</code></td><td><code>eslint</code></td></tr>
+      <tr><td><code>npm run db:generate</code></td><td><code>prisma generate</code></td></tr>
+      <tr><td><code>npm run db:push</code></td><td><code>prisma db push</code></td></tr>
+      <tr><td><code>npm run db:studio</code></td><td><code>prisma studio</code></td></tr>
+      <tr><td><code>npm run postinstall</code></td><td><code>prisma generate</code> (runs automatically after install)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>13.10 When email does not arrive</h2>
+  <ol>
+    <li>Check the terminal for an <code>emailStatus</code> warning or a Resend error.</li>
+    <li>Confirm <code>RESEND_API_KEY</code> is set and not expired.</li>
+    <li>Confirm the sender domain is verified in Resend.</li>
+    <li>In test mode, send only to the email address that owns the Resend account.</li>
+    <li>Check spam and the Resend dashboard's “Emails” log.</li>
+    <li>If the code is lost, use the resend button after 60 seconds.</li>
+  </ol>
+</section>
+
+<!-- ============================== 14. DEPLOY ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 14</p><h1>Deployment to Vercel</h1></div>
+    <span class="tag">Go live</span>
+  </div>
+  <p class="lead">Deployment means putting the app on a public server so anyone with the URL can use it. This project is built for Vercel, but the same build works on any Node.js host.</p>
+
+  <h2>14.1 The deployment pipeline</h2>
+  <div class="flow">
+    <span class="box">Your folder</span><span class="arrow">→</span>
+    <span class="box">git push</span><span class="arrow">→</span>
+    <span class="box">GitHub repo</span><span class="arrow">→</span>
+    <span class="box">Vercel build</span><span class="arrow">→</span>
+    <span class="box">Live URL</span>
+  </div>
+  <p>Vercel watches the repository. Every push to the production branch triggers a new build: install dependencies, run <code>prisma generate</code>, compile Next.js, and publish. Other branches can get preview URLs automatically.</p>
+
+  <h2>14.2 Pre-flight checklist</h2>
+  <ul class="checklist">
+    <li><code>npm run lint</code> passes with no errors.</li>
+    <li><code>npm run build</code> passes locally (stop the dev server first).</li>
+    <li><code>.env</code>, <code>.env.local</code>, and <code>.env.example</code> are not committed (the <code>.gitignore</code> rule <code>.env*</code> covers them).</li>
+    <li><code>lib/generated/prisma</code> is not committed; it is generated during install/build.</li>
+    <li>You have a MongoDB Atlas connection string and the database user's password.</li>
+    <li>You have a Resend API key and a verified sender address.</li>
+    <li>You generated a strong production <code>AUTH_SECRET</code>.</li>
+  </ul>
+
+  <h2>14.3 Push the code to GitHub</h2>
+  <p>If the repository is already connected (this project uses <code>https://github.com/shaikh-Tabish/Employee-Managment.git</code>):</p>
+<pre><code>git status
+git add .
+git commit -m "Add HR workspace modules and deployment fixes"
+git push origin main</code></pre>
+  <div class="warn"><b>Check before committing:</b> run <code>git status</code> and look for <code>.env</code> or <code>.env.local</code>. If they appear, stop and confirm that <code>.gitignore</code> contains <code>.env*</code>. Once a secret is pushed, consider it leaked and rotate it.</div>
+
+  <h2>14.4 Import the project into Vercel</h2>
+  <ol>
+    <li>Sign in at <code>vercel.com</code> with GitHub.</li>
+    <li>Click <b>Add New… → Project</b>.</li>
+    <li>Find the repository and click <b>Import</b>.</li>
+    <li>Framework preset: <b>Next.js</b> (auto-detected).</li>
+    <li>Root directory: the repository root (leave empty).</li>
+    <li>Build command: <code>npm run build</code> (already runs Prisma generate).</li>
+    <li>Install command: <code>npm install</code>.</li>
+    <li>Output directory: leave the default (Next.js manages it).</li>
+    <li>Do not deploy yet; add the environment variables first.</li>
+  </ol>
+
+  <h2>14.5 Add environment variables</h2>
+  <p>In the Vercel project, open <b>Settings → Environment Variables</b> and add each variable for <b>Production</b>, <b>Preview</b>, and <b>Development</b> (or at least Production).</p>
+  <table>
+    <thead><tr><th>Name</th><th>Production value</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>DATABASE_URL</code></td><td>your MongoDB Atlas URL ending in <code>/employeedata</code></td><td>Use a database user with read/write access to this database only.</td></tr>
+      <tr><td><code>AUTH_SECRET</code></td><td>a new random 48-byte string</td><td>Do not reuse the local secret.</td></tr>
+      <tr><td><code>RESEND_API_KEY</code></td><td>your Resend key</td><td>Use a production key, not a personal test key.</td></tr>
+      <tr><td><code>RESEND_FROM_EMAIL</code></td><td><code>"Simple Invoicing &lt;support@simpleinvoicing.in&gt;"</code></td><td>The domain must be verified in Resend.</td></tr>
+      <tr><td><code>APP_URL</code></td><td><code>https://your-project.vercel.app</code></td><td>Used in password-reset links. Update after adding a custom domain.</td></tr>
+      <tr><td><code>ADMIN_EMAILS</code></td><td><code>hr@company.com,it@company.com</code></td><td>Without this, every signed-in user can review.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_NAME</code></td><td><code>Head Office</code></td><td>Shown in the attendance panel.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_LAT</code></td><td><code>19.076</code></td><td>Office latitude.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_LNG</code></td><td><code>72.8777</code></td><td>Office longitude.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_OFFICE_RADIUS_M</code></td><td><code>250</code></td><td>Fence radius in metres.</td></tr>
+    </tbody>
+  </table>
+  <div class="danger"><b>Environment variables are read at build time for <code>NEXT_PUBLIC_</code> values.</b> If you change an office coordinate, you must redeploy. Server-only variables are read at runtime, but redeploying after any change is the safest habit.</div>
+
+  <h2>14.6 MongoDB Atlas configuration</h2>
+  <ol>
+    <li>Create a free cluster (or use an existing one).</li>
+    <li>Create a database user with a strong password.</li>
+    <li>Grant <b>Read and write to any database</b> or specifically to <code>employeedata</code>.</li>
+    <li>Open <b>Network Access</b> and add an IP address. Vercel functions use dynamic IPs, so the common choice is <code>0.0.0.0/0</code>. This is broad; for stricter security, use Vercel's static IP feature (paid) or a private connection.</li>
+    <li>Copy the connection string and replace <code>&lt;password&gt;</code>; keep the database name <code>employeedata</code>.</li>
+  </ol>
+  <div class="tip"><b>Test the connection before deploying:</b> run <code>npm run db:push</code> locally with the production URL. If it succeeds, Vercel will almost certainly connect too. If it fails with a timeout, the network access list is the usual cause.</div>
+
+  <h2>14.7 Resend configuration</h2>
+  <ol>
+    <li>Create a Resend account and an API key.</li>
+    <li>Add your domain under <b>Domains</b> and copy the DNS records (SPF, DKIM, sometimes DMARC) into your domain provider.</li>
+    <li>Wait for verification, then set <code>RESEND_FROM_EMAIL</code> to an address on that domain.</li>
+    <li>Until the domain is verified, test only with the account owner's address; Resend rejects unrelated recipients.</li>
+    <li>After the first real send, check the Resend “Emails” log for delivery status.</li>
+  </ol>
+
+  <h2>14.8 Deploy and verify</h2>
+  <ol>
+    <li>Click <b>Deploy</b>. The first build usually takes 2–4 minutes.</li>
+    <li>Open the live URL. If the build fails, read the log: the error is usually TypeScript, a missing env var, or Prisma generation.</li>
+    <li>Visit <code>/api/health</code>. A healthy response looks like:
+<pre><code>{ "ok": true, "database": "employeedata", "readyState": 1,
+  "resendConfigured": true, "timestamp": "..." }</code></pre></li>
+    <li>Sign up with a real address, receive the OTP, verify, sign in, and complete the profile.</li>
+    <li>Click through every module and create at least one record in each.</li>
+    <li>Test forgot password end-to-end.</li>
+  </ol>
+
+  <h2>14.9 Why the Prisma engine fix works</h2>
+  <p>The Prisma client is generated to a custom folder, <code>lib/generated/prisma</code>. A serverless Linux runtime needs a Linux query engine, not the Windows DLL. Two settings solve it:</p>
+<pre><code>// prisma/schema.prisma
+generator client {
+  provider      = "prisma-client"
+  output        = "../lib/generated/prisma"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+// next.config.ts
+outputFileTracingIncludes: {
+  "/*": ["./lib/generated/prisma/**/*"],
+}</code></pre>
+  <ul>
+    <li><code>binaryTargets</code> tells Prisma to download both the local engine and the Linux engine used by Vercel.</li>
+    <li><code>outputFileTracingIncludes</code> tells Next.js to copy the whole generated folder into the serverless bundle.</li>
+    <li><code>npm run build</code> starts with <code>prisma generate</code>, and <code>postinstall</code> does the same, so the engine exists in the deployment even though the folder is git-ignored.</li>
+  </ul>
+  <div class="note"><b>If you ever see “Query Engine for runtime rhel-openssl-3.0.x could not be found” again:</b> confirm these two settings are still present, run <code>npx prisma generate</code>, commit the changes, and redeploy. Do not copy only the Windows DLL.</div>
+
+  <h2>14.10 Later deployments and rollback</h2>
+  <ul>
+    <li>Push to <code>main</code> → Vercel builds a new production deployment automatically.</li>
+    <li>Push to another branch → a preview URL is created for testing.</li>
+    <li>To roll back, open <b>Deployments</b>, find the last known-good deployment, and choose <b>Promote to Production</b>.</li>
+    <li>If you change the database schema, run <code>npm run db:push</code> against the production database before or immediately after deploying code that needs the new fields.</li>
+  </ul>
+
+  <h2>14.11 Custom domain (optional)</h2>
+  <ol>
+    <li>In Vercel: <b>Settings → Domains → Add</b>.</li>
+    <li>Add the DNS record Vercel shows at your domain provider.</li>
+    <li>Wait for verification and automatic HTTPS.</li>
+    <li>Update <code>APP_URL</code> to the custom domain and redeploy, so password-reset emails use the right host.</li>
+  </ol>
+
+  <h2>14.12 Deploying somewhere else</h2>
+  <p>Any host that runs Node.js 20+ can run this app:</p>
+<pre><code>npm ci
+npm run build
+npm run start   # listens on port 5000 by default</code></pre>
+  <p>Set the same environment variables in that host, allow outbound access to MongoDB and Resend, and put the app behind HTTPS. If the host uses a different port, set <code>PORT</code> or change the start script.</p>
+</section>
+
+<!-- ============================== 15. TROUBLESHOOTING ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 15</p><h1>Troubleshooting Cookbook</h1></div>
+    <span class="tag">When it breaks</span>
+  </div>
+  <p class="lead">Errors are clues, not failures. Read the first line, find the matching symptom below, and apply the fix.</p>
+
+  <h2>15.1 Build and Prisma</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>“Query Engine for runtime rhel-openssl-3.0.x could not be found”</td><td>The Linux engine or the generated folder is missing from the deployment.</td><td>Confirm <code>binaryTargets</code> and <code>outputFileTracingIncludes</code>, run <code>npx prisma generate</code>, commit, redeploy.</td></tr>
+      <tr><td><code>EPERM ... query_engine-windows.dll.node</code></td><td>The dev server has the DLL open while you build.</td><td>Stop the dev server, then <code>npm run build</code>.</td></tr>
+      <tr><td>“Environment variable not found: DATABASE_URL”</td><td>Prisma CLI cannot see the variable.</td><td>Create <code>.env.local</code> with <code>DATABASE_URL</code>; <code>prisma.config.ts</code> imports <code>dotenv/config</code>. For <code>.env.local</code>, confirm the Prisma version loads it, or temporarily copy the value into <code>.env</code>.</td></tr>
+      <tr><td>“Prisma Client did not initialize yet”</td><td>The generated client is stale or missing.</td><td>Run <code>npm run db:generate</code> and restart the dev server.</td></tr>
+      <tr><td>Type error after a schema change</td><td>The generated types do not include the new field yet.</td><td>Run <code>npx prisma generate</code>; if the field is new in the database, also <code>npm run db:push</code>.</td></tr>
+      <tr><td>Vercel build runs out of memory</td><td>Large client bundle or many pages compiling.</td><td>Check for huge imports, avoid sending large data URLs through server components, and use a larger build machine if needed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.2 Database connection</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>MongoServerError: bad auth : Authentication failed</code></td><td>Wrong username/password, or the password contains unescaped special characters.</td><td>Reset the database user's password; URL-encode special characters (for example <code>@</code> → <code>%40</code>).</td></tr>
+      <tr><td>Connection timeout / <code>ENOTFOUND</code></td><td>Wrong cluster host or IP not allowed.</td><td>Copy the host from Atlas, and add the current IP (or <code>0.0.0.0/0</code> for testing) in Network Access.</td></tr>
+      <tr><td>“Database connection failed” (503)</td><td><code>connectToDatabase()</code> could not reach MongoDB.</td><td>Check the live logs, test the URL locally, and confirm the cluster is running.</td></tr>
+      <tr><td>Data appears in the wrong database</td><td>The connection string has no database name, or a different one.</td><td>End the URL with <code>/employeedata</code> (or your chosen name) and redeploy.</td></tr>
+      <tr><td>Duplicate key error</td><td>Email or employeeId already exists.</td><td>Use a different email; employee IDs are generated automatically. The API returns 409 with a field message.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.3 Email and OTP</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>“RESEND_API_KEY is not configured”</td><td>Missing env var.</td><td>Add it locally and in Vercel; redeploy.</td></tr>
+      <tr><td>Resend 403 / “domain is not verified”</td><td>The sender domain is not verified.</td><td>Verify the domain's DNS records, or use <code>onboarding@resend.dev</code> for a quick test.</td></tr>
+      <tr><td>Resend rejects <code>example.com</code></td><td>Resend test mode only allows the account owner's address.</td><td>Use the email that owns the Resend account, or verify a domain and send to real recipients.</td></tr>
+      <tr><td>OTP never arrives, account exists</td><td>Delivery failed, but the account was created.</td><td>Use “Resend code” after 60 seconds, or check the Resend log. The API's <code>emailStatus</code> explains the failure.</td></tr>
+      <tr><td>“Code expired”</td><td>More than 10 minutes passed.</td><td>Request a new code.</td></tr>
+      <tr><td>“Too many attempts”</td><td>Five wrong codes were entered.</td><td>Request a new code; the counter resets.</td></tr>
+      <tr><td>“Please wait a minute”</td><td>Resend cooldown is 60 seconds.</td><td>Wait for the countdown, then retry.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.4 Login and sessions</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Sign-in succeeds but you bounce back to <code>/login</code></td><td>The cookie was not stored, or <code>AUTH_SECRET</code> changed and the token no longer verifies.</td><td>Use HTTPS in production, keep a stable <code>AUTH_SECRET</code>, clear the old cookie, and sign in again.</td></tr>
+      <tr><td>403 “verify the code” every time</td><td>The account is still <code>registered</code>.</td><td>Complete OTP verification, or check the database status in Prisma Studio.</td></tr>
+      <tr><td>Redirect loop between dashboard and complete-profile</td><td>One of phone, age, or department is empty or whitespace.</td><td>Save all three fields; check the database values.</td></tr>
+      <tr><td>“Invalid email or password” for a known account</td><td>Wrong password, or the account was created before password login existed and has no hash.</td><td>Use password reset, or inspect <code>passwordHash</code> in the database.</td></tr>
+      <tr><td>Reset link says “invalid”</td><td>Token expired (1 hour), was already used, or the URL lost its query string.</td><td>Request a new link and open it exactly as received.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.5 UI and runtime</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Port 5000 already in use</td><td>An old dev server is still running.</td><td>PowerShell: <code>Get-NetTCPConnection -LocalPort 5000 -State Listen</code>, then <code>Stop-Process -Id &lt;pid&gt; -Force</code>.</td></tr>
+      <tr><td>Geolocation does nothing</td><td>Browser permission denied, or the page is not on HTTPS/localhost.</td><td>Allow location access; geolocation requires a secure context (HTTPS or localhost).</td></tr>
+      <tr><td>Camera does not open</td><td>The device or browser does not support <code>capture</code>, or permission is denied.</td><td>Choose an image file instead; test on a phone with HTTPS.</td></tr>
+      <tr><td>“Request entity too large” / 413</td><td>The base64 selfie or receipt exceeds the host's request limit (Vercel allows about 4.5 MB).</td><td>Compress the image before upload; move to object storage for production.</td></tr>
+      <tr><td>Dates appear one day off</td><td>Timezone conversion between UTC storage and local display.</td><td>Format with a fixed <code>timeZone: "UTC"</code> where dates are date-only, as the leave helpers do.</td></tr>
+      <tr><td>Hydration mismatch warning</td><td>Server and browser rendered different text, often a date or random value.</td><td>Use a fixed locale/timezone, or render time-sensitive values only after mounting.</td></tr>
+      <tr><td>Blank page after deploy</td><td>A runtime error or missing env var.</td><td>Open the Vercel function logs and the browser console; check <code>/api/health</code>.</td></tr>
+      <tr><td>“useSearchParams should be wrapped in Suspense”</td><td>Next.js requires a Suspense boundary for pages that read query parameters.</td><td>This project already wraps verify-otp and reset-password; do the same for any new page that reads search params.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.6 A calm debugging routine</h2>
+  <ol>
+    <li><b>Read the exact error.</b> The first line usually names the file and the problem.</li>
+    <li><b>Reproduce it.</b> Write down the URL, the click, and the input.</li>
+    <li><b>Check the terminal</b> (server logs) and the browser console (client logs).</li>
+    <li><b>Check the network tab.</b> Look at the request URL, status, and JSON response.</li>
+    <li><b>Check the database.</b> Does the record exist? Is the field null?</li>
+    <li><b>Change one thing.</b> Re-run. If it does not help, revert before trying the next idea.</li>
+    <li><b>Search the exact message.</b> Include the framework name and version.</li>
+    <li><b>Ask for help with evidence:</b> error text, steps, expected vs actual, and what you already tried.</li>
+  </ol>
+</section>
+
+<!-- ============================== 16. SECURITY ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 16</p><h1>Security and Production Checklist</h1></div>
+    <span class="tag">Before real users</span>
+  </div>
+  <p class="lead">This app already does many things well. The list below separates what is already implemented from what you should add before handling real employee data.</p>
+
+  <h2>16.1 Already implemented</h2>
+  <table>
+    <thead><tr><th>Control</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Passwords hashed with bcrypt (cost 10)</td><td><code>employee-store.ts</code></td></tr>
+      <tr><td>Session in an <code>httpOnly</code>, <code>sameSite=lax</code>, <code>secure</code>-in-production cookie</td><td><code>auth.ts</code></td></tr>
+      <tr><td>JWT signature verified with a secret; expiry enforced</td><td><code>auth.ts</code></td></tr>
+      <tr><td>OTP stored only as an HMAC hash; 10-minute expiry; 5 attempts; 60-second cooldown</td><td><code>email-otp.ts</code>, <code>employee-store.ts</code></td></tr>
+      <tr><td>Reset token stored only as a SHA-256 hash; 1-hour expiry; single use</td><td><code>password-reset.ts</code></td></tr>
+      <tr><td>Generic forgot-password response (no account enumeration)</td><td><code>app/api/auth/forgot-password/route.ts</code></td></tr>
+      <tr><td>Generic login error (does not reveal whether the email exists)</td><td><code>app/api/auth/login/route.ts</code></td></tr>
+      <tr><td>Server-side validation on every write</td><td><code>lib/*.ts</code></td></tr>
+      <tr><td>Role checks for reviewer actions</td><td><code>ADMIN_EMAILS</code> helpers in API routes</td></tr>
+      <tr><td>HTML escaping in emails</td><td><code>Service/emailService.ts</code></td></tr>
+      <tr><td>Consistent error mapping without leaking stack traces</td><td><code>api-response.ts</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>16.2 Fix before production</h2>
+  <ul class="checklist">
+    <li><b>Set <code>ADMIN_EMAILS</code>.</b> Otherwise every employee is a reviewer in the demo fallback.</li>
+    <li><b>Rotate any key that has ever been pasted into a chat, document, or screenshot.</b> Treat it as compromised.</li>
+    <li><b>Remove the JWT display card</b> (<code>SessionTokenCard</code>) or hide it behind an admin flag. Showing a live session token on screen is a learning feature, not a production feature.</li>
+    <li><b>Add rate limiting</b> to login, OTP verify, resend, and forgot-password. A simple in-memory or Redis-based limiter per IP + email is enough to start.</li>
+    <li><b>Move selfies and receipts to object storage.</b> Store URLs and metadata, not base64 in MongoDB. Enforce type and size limits.</li>
+    <li><b>Replace demo seeding</b> (sample payslips, default courses/surveys) with real HR imports, or make it explicit opt-in.</li>
+    <li><b>Add an audit log</b> for approvals, payroll changes, and admin actions (who, what, when, before/after).</li>
+    <li><b>Use least-privilege database credentials</b> and restrict Network Access as much as your host allows.</li>
+    <li><b>Encrypt sensitive fields at rest</b> if required by policy, and define a retention/deletion policy.</li>
+    <li><b>Back up MongoDB</b> and test a restore. A backup you have never restored is only a hope.</li>
+    <li><b>Add a Content Security Policy</b> and review third-party scripts. This app has no external scripts, which is a good start.</li>
+    <li><b>Keep dependencies updated</b> and run <code>npm audit</code> regularly.</li>
+    <li><b>Use HTTPS everywhere</b> and a custom domain you control.</li>
+    <li><b>Review privacy:</b> employees' location, selfies, salary, and tax data are sensitive. Document why each is collected and who can see it.</li>
+    <li><b>Test with realistic roles:</b> employee, manager, HR, and finance should see different things.</li>
+  </ul>
+
+  <h2>16.3 A simple threat model</h2>
+  <table>
+    <thead><tr><th>Threat</th><th>Impact</th><th>Mitigation already present / to add</th></tr></thead>
+    <tbody>
+      <tr><td>Stolen password</td><td>Account takeover</td><td>bcrypt slows guessing; add rate limiting and optional MFA.</td></tr>
+      <tr><td>Stolen session cookie</td><td>Impersonation for 7 days</td><td>httpOnly prevents JavaScript theft; HTTPS prevents network theft; shorten TTL for sensitive roles.</td></tr>
+      <tr><td>Guessing an OTP</td><td>Account activation by an attacker</td><td>6 digits, 10-minute window, 5 attempts, hashed storage.</td></tr>
+      <tr><td>Email enumeration</td><td>Privacy leak</td><td>Generic login and forgot-password messages.</td></tr>
+      <tr><td>Privilege escalation</td><td>Employee approves their own leave</td><td>Server-side <code>isAdmin</code> checks; set <code>ADMIN_EMAILS</code>.</td></tr>
+      <tr><td>Malicious file upload</td><td>Storage abuse or script injection</td><td>Move to object storage, validate MIME type/size, serve from a separate domain.</td></tr>
+      <tr><td>Injection</td><td>Data corruption</td><td>Prisma parameterises queries; never build raw Mongo queries from user input.</td></tr>
+      <tr><td>Data loss</td><td>Lost HR records</td><td>Atlas backups, tested restores, careful <code>db push</code>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================== 17. CHEAT SHEET ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 17</p><h1>File-by-File Cheat Sheet</h1></div>
+    <span class="tag">“Where do I change…?”</span>
+  </div>
+  <table>
+    <thead><tr><th>I want to change…</th><th>Edit these files</th></tr></thead>
+    <tbody>
+      <tr><td>The sign-up fields or rules</td><td><code>components/SignupForm.tsx</code>, <code>lib/employee.ts</code>, <code>app/api/employees/route.ts</code></td></tr>
+      <tr><td>The login behaviour or messages</td><td><code>components/LoginForm.tsx</code>, <code>app/api/auth/login/route.ts</code></td></tr>
+      <tr><td>OTP length, expiry, or attempts</td><td><code>lib/email-otp.ts</code>, <code>lib/employee-store.ts</code></td></tr>
+      <tr><td>Session lifetime or cookie flags</td><td><code>lib/auth.ts</code></td></tr>
+      <tr><td>Required profile fields</td><td><code>lib/employee.ts</code>, <code>components/EmployeeDetailsForm.tsx</code>, <code>app/api/employee-details/route.ts</code></td></tr>
+      <tr><td>Employee ID prefix or start number</td><td><code>lib/employee-store.ts</code> (<code>EMPLOYEE_ID_PREFIX</code>, <code>EMPLOYEE_ID_START</code>)</td></tr>
+      <tr><td>The workspace navigation</td><td><code>components/WorkspaceHeader.tsx</code></td></tr>
+      <tr><td>Leave types or allowances</td><td><code>lib/leave.ts</code></td></tr>
+      <tr><td>Weekend/holiday counting</td><td><code>lib/leave.ts</code> (<code>countLeaveDays</code>)</td></tr>
+      <tr><td>Office location or fence radius</td><td>Environment variables <code>NEXT_PUBLIC_OFFICE_*</code>; defaults in <code>lib/attendance.ts</code></td></tr>
+      <tr><td>Check-in/out behaviour</td><td><code>lib/attendance-store.ts</code>, <code>app/api/attendance/route.ts</code></td></tr>
+      <tr><td>Payroll formula or tax slabs</td><td><code>lib/payroll-store.ts</code></td></tr>
+      <tr><td>Expense limits or policy flags</td><td><code>lib/expenses-store.ts</code></td></tr>
+      <tr><td>Goal progress formula</td><td><code>lib/performance-store.ts</code></td></tr>
+      <tr><td>Default courses</td><td><code>lib/lms-store.ts</code></td></tr>
+      <tr><td>Default surveys or badges</td><td><code>lib/engagement-store.ts</code></td></tr>
+      <tr><td>Ticket categories or statuses</td><td><code>lib/helpdesk-store.ts</code></td></tr>
+      <tr><td>Email templates</td><td><code>Service/emailService.ts</code></td></tr>
+      <tr><td>Error status codes</td><td><code>lib/api-response.ts</code></td></tr>
+      <tr><td>Colours and spacing</td><td>Tailwind classes in the component; base colours in <code>app/globals.css</code></td></tr>
+      <tr><td>Database fields</td><td><code>prisma/schema.prisma</code>, then <code>npx prisma generate</code> + <code>npm run db:push</code></td></tr>
+      <tr><td>Deployment/Prisma engine settings</td><td><code>next.config.ts</code>, <code>prisma/schema.prisma</code>, <code>package.json</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>17.1 Request flow cheat sheet</h2>
+  <table>
+    <thead><tr><th>You want to…</th><th>Follow this path</th></tr></thead>
+    <tbody>
+      <tr><td>Understand a page</td><td><code>app/&lt;route&gt;/page.tsx</code> → imported component → <code>fetch("/api/...")</code> → <code>app/api/.../route.ts</code> → <code>lib/*-store.ts</code> → Prisma</td></tr>
+      <tr><td>Debug a wrong number</td><td>Start at the component display, then the API response, then the store calculation, then the database value.</td></tr>
+      <tr><td>Add a new module</td><td>Schema model → <code>lib/&lt;name&gt;.ts</code> → <code>lib/&lt;name&gt;-store.ts</code> → <code>app/api/&lt;name&gt;/route.ts</code> → <code>components/&lt;Name&gt;Panel.tsx</code> → <code>app/&lt;name&gt;/page.tsx</code> → link in <code>WorkspaceHeader</code></td></tr>
+      <tr><td>Add a reviewer action</td><td>Add <code>isAdmin()</code> check in the API route, then a conditional UI block based on a <code>canReview</code> prop.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>17.2 Route map (quick reference)</h2>
+  <div class="grid2">
+    <div class="card"><h4>Public</h4><p><code>/</code> signup<br /><code>/login</code><br /><code>/verify-otp</code><br /><code>/forgot-password</code><br /><code>/reset-password</code></p></div>
+    <div class="card"><h4>Signed in</h4><p><code>/complete-profile</code><br /><code>/dashboard</code><br /><code>/attendance</code><br /><code>/leaves</code><br /><code>/payroll</code></p></div>
+    <div class="card"><h4>Signed in (continued)</h4><p><code>/expenses</code><br /><code>/performance</code><br /><code>/learning</code><br /><code>/engagement</code></p></div>
+    <div class="card"><h4>Signed in (continued)</h4><p><code>/directory</code><br /><code>/helpdesk</code></p></div>
+  </div>
+</section>
+
+<!-- ============================== 18. GLOSSARY ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 18</p><h1>Glossary</h1></div>
+    <span class="tag">Plain English</span>
+  </div>
+  <table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><b>API</b></td><td>Application Programming Interface. A defined way for one program to ask another for data or an action. Here, JSON endpoints under <code>/api</code>.</td></tr>
+      <tr><td><b>Route</b></td><td>A URL path the app responds to, such as <code>/login</code> or <code>/api/leaves</code>.</td></tr>
+      <tr><td><b>Component</b></td><td>A reusable piece of UI, written as a function that returns JSX.</td></tr>
+      <tr><td><b>Props</b></td><td>Inputs passed from a parent component to a child.</td></tr>
+      <tr><td><b>State</b></td><td>Values a component remembers and can change, such as the text in an input.</td></tr>
+      <tr><td><b>Hook</b></td><td>A React function such as <code>useState</code> or <code>useEffect</code> that adds behaviour to a component.</td></tr>
+      <tr><td><b>Server component</b></td><td>A component that runs on the server and can read cookies/databases directly.</td></tr>
+      <tr><td><b>Client component</b></td><td>A component marked <code>"use client"</code> that runs in the browser and can handle clicks.</td></tr>
+      <tr><td><b>JSX</b></td><td>HTML-like syntax inside JavaScript/TypeScript.</td></tr>
+      <tr><td><b>TypeScript</b></td><td>JavaScript with type annotations; catches errors at build time.</td></tr>
+      <tr><td><b>JSON</b></td><td>JavaScript Object Notation. A text format for data: <code>{ "name": "Aarav" }</code>.</td></tr>
+      <tr><td><b>HTTP method</b></td><td>The verb of a request: GET (read), POST (create), PATCH (partial update), PUT (replace), DELETE (remove).</td></tr>
+      <tr><td><b>Status code</b></td><td>A number describing the result: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 500 Server Error.</td></tr>
+      <tr><td><b>Cookie</b></td><td>A small piece of data the browser stores and sends with requests. Used here for the session.</td></tr>
+      <tr><td><b>httpOnly</b></td><td>A cookie flag that prevents JavaScript from reading it, which reduces XSS damage.</td></tr>
+      <tr><td><b>JWT</b></td><td>JSON Web Token. A signed token with header, payload, and signature. Used as the session.</td></tr>
+      <tr><td><b>Hash</b></td><td>A one-way transformation of data. You can verify a password by hashing the attempt, but you cannot reverse the hash.</td></tr>
+      <tr><td><b>Salt</b></td><td>Random data added before hashing so identical passwords produce different hashes.</td></tr>
+      <tr><td><b>HMAC</b></td><td>Hash-based message authentication code. A hash combined with a secret, used for OTPs and JWTs.</td></tr>
+      <tr><td><b>ORM</b></td><td>Object-Relational Mapper. Prisma lets you use JavaScript objects instead of raw database queries.</td></tr>
+      <tr><td><b>Schema</b></td><td>The blueprint of the database: models, fields, types, and rules.</td></tr>
+      <tr><td><b>Migration</b></td><td>A versioned database change. This project uses <code>db push</code> instead because MongoDB is schemaless.</td></tr>
+      <tr><td><b>Enum</b></td><td>A fixed set of allowed values.</td></tr>
+      <tr><td><b>DTO</b></td><td>Data Transfer Object. A plain object shaped for the UI, usually with strings instead of dates.</td></tr>
+      <tr><td><b>Environment variable</b></td><td>A configuration value supplied outside the code, such as a database URL or API key.</td></tr>
+      <tr><td><b>Build</b></td><td>The process of compiling the app for production.</td></tr>
+      <tr><td><b>Deploy</b></td><td>Publishing the built app to a server so users can access it.</td></tr>
+      <tr><td><b>Lint</b></td><td>Static analysis that flags suspicious code without running it.</td></tr>
+      <tr><td><b>Serverless</b></td><td>A hosting model where the provider runs your function on demand; you do not manage a server.</td></tr>
+      <tr><td><b>Cold start</b></td><td>The extra delay when a serverless function runs for the first time after being idle.</td></tr>
+      <tr><td><b>Geo-fence</b></td><td>A virtual boundary around a location. Here, a circle around the office.</td></tr>
+      <tr><td><b>Haversine</b></td><td>A formula for distance between two points on a sphere, used for GPS coordinates.</td></tr>
+      <tr><td><b>OKR / KPI</b></td><td>Objectives and Key Results / Key Performance Indicator. Goal-setting frameworks.</td></tr>
+      <tr><td><b>e-NPS</b></td><td>Employee Net Promoter Score. A loyalty metric from “would you recommend us?” answers.</td></tr>
+      <tr><td><b>LMS</b></td><td>Learning Management System. The courses and certification module.</td></tr>
+      <tr><td><b>Regularization</b></td><td>A request to correct a missed or wrong attendance punch.</td></tr>
+      <tr><td><b>Reimbursement</b></td><td>Repayment for money an employee spent on company business.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================== 19. LEARNING PATH ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 19</p><h1>Suggested Learning Path</h1></div>
+    <span class="tag">What to study next</span>
+  </div>
+  <p class="lead">You do not need to learn everything before making changes. Follow this order and build confidence with small, reversible edits.</p>
+
+  <h2>Week 1 — Read and run</h2>
+  <ul>
+    <li>Run the app locally (Section 13) and complete the full signup → OTP → profile → dashboard flow.</li>
+    <li>Open <code>app/page.tsx</code> and <code>components/SignupForm.tsx</code>. Change a label, save, and watch hot reload.</li>
+    <li>Open Prisma Studio and look at the <code>employees</code> collection.</li>
+    <li>Learn the five HTTP methods and the status codes in the glossary.</li>
+  </ul>
+
+  <h2>Week 2 — React and TypeScript basics</h2>
+  <ul>
+    <li>Learn <code>useState</code>, props, event handlers, conditional rendering, and <code>.map()</code>.</li>
+    <li>Add a small read-only field to the profile card (for example job title) and display it.</li>
+    <li>Learn TypeScript basics: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>| null</code>, interfaces, and function signatures.</li>
+    <li>Read <code>lib/employee.ts</code> and trace how a validation error becomes a red message.</li>
+  </ul>
+
+  <h2>Week 3 — Data and APIs</h2>
+  <ul>
+    <li>Add one optional field end-to-end using the checklist in Section 12.7.</li>
+    <li>Read <code>app/api/leaves/route.ts</code> and <code>lib/leave-store.ts</code> side by side.</li>
+    <li>Use the browser Network tab to inspect a request and its JSON response.</li>
+    <li>Write a small test of <code>countLeaveDays()</code> or <code>haversineMeters()</code> using your own script.</li>
+  </ul>
+
+  <h2>Week 4 — Deployment and hardening</h2>
+  <ul>
+    <li>Deploy to Vercel and fix any build errors (Section 14).</li>
+    <li>Add <code>ADMIN_EMAILS</code> and test the reviewer flows with two accounts.</li>
+    <li>Add one security improvement from Section 16.2, such as rate limiting or object storage.</li>
+    <li>Write a short README section describing the feature you added.</li>
+  </ul>
+
+  <h2>Recommended external topics (search these exact names)</h2>
+  <table>
+    <thead><tr><th>Topic</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>“Next.js App Router tutorial”</td><td>Pages, layouts, server/client components, route handlers.</td></tr>
+      <tr><td>“React useState and props”</td><td>The core of every interactive component here.</td></tr>
+      <tr><td>“TypeScript handbook interfaces”</td><td>Read the types in <code>lib/</code> without fear.</td></tr>
+      <tr><td>“Prisma CRUD tutorial”</td><td>Understand <code>findMany</code>, <code>create</code>, <code>update</code>, <code>upsert</code>.</td></tr>
+      <tr><td>“Tailwind CSS utility classes”</td><td>Style changes without writing CSS files.</td></tr>
+      <tr><td>“JWT explained” and “HTTP cookies httpOnly”</td><td>The security model behind the session.</td></tr>
+      <tr><td>“bcrypt password hashing”</td><td>Why passwords are never stored in plain text.</td></tr>
+      <tr><td>“OWASP Top 10”</td><td>The common web security risks and their names.</td></tr>
+      <tr><td>“MongoDB Atlas backup and network access”</td><td>Keep production data safe and reachable.</td></tr>
+      <tr><td>“Vercel environment variables”</td><td>Deploy without leaking secrets.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip"><b>Best way to learn:</b> pick a tiny change you actually want (a new field, a different colour, a new ticket category), implement it end-to-end, and write down what you touched. Ten small complete changes teach more than one giant half-finished refactor.</div>
+</section>
+
+<!-- ============================== 20. APPENDIX ============================== -->
+<section class="section">
+  <div class="pagehead">
+    <div><p class="kicker" style="color:#4f46e5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;">Section 20</p><h1>Appendix</h1></div>
+    <span class="tag">Reference</span>
+  </div>
+
+  <h2>20.1 Command reference</h2>
+  <table>
+    <thead><tr><th>Goal</th><th>Command</th></tr></thead>
+    <tbody>
+      <tr><td>Install dependencies</td><td><code>npm install</code></td></tr>
+      <tr><td>Run the dev server</td><td><code>npm run dev</code></td></tr>
+      <tr><td>Build for production</td><td><code>npm run build</code></td></tr>
+      <tr><td>Run the production build</td><td><code>npm run start</code></td></tr>
+      <tr><td>Lint the code</td><td><code>npm run lint</code></td></tr>
+      <tr><td>Regenerate the Prisma client</td><td><code>npx prisma generate</code> or <code>npm run db:generate</code></td></tr>
+      <tr><td>Push the schema to MongoDB</td><td><code>npm run db:push</code></td></tr>
+      <tr><td>Open Prisma Studio</td><td><code>npm run db:studio</code></td></tr>
+      <tr><td>Generate a secret</td><td><code>node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"</code></td></tr>
+      <tr><td>Check what is on port 5000</td><td><code>Get-NetTCPConnection -LocalPort 5000 -State Listen</code></td></tr>
+      <tr><td>Stop a process by id</td><td><code>Stop-Process -Id &lt;pid&gt; -Force</code></td></tr>
+      <tr><td>See git changes</td><td><code>git status</code></td></tr>
+      <tr><td>Push to GitHub</td><td><code>git push origin main</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>20.2 Environment template (placeholders only)</h2>
+<pre><code># Required
+DATABASE_URL="mongodb+srv://USER:PASSWORD@cluster.mongodb.net/employeedata?retryWrites=true&amp;w=majority"
+AUTH_SECRET="replace-with-a-long-random-string"
+
+# Email (required for OTP and password reset)
+RESEND_API_KEY="re_your_key_here"
+RESEND_FROM_EMAIL="Simple Invoicing &lt;support@yourdomain.com&gt;"
+
+# Recommended
+APP_URL="https://your-app.vercel.app"
+ADMIN_EMAILS="hr@company.com,it@company.com"
+
+# Attendance geo-fence (safe to expose)
+NEXT_PUBLIC_OFFICE_NAME="Head Office"
+NEXT_PUBLIC_OFFICE_LAT="19.076"
+NEXT_PUBLIC_OFFICE_LNG="72.8777"
+NEXT_PUBLIC_OFFICE_RADIUS_M="250"</code></pre>
+
+  <h2>20.3 Smoke-test checklist</h2>
+  <ul class="checklist">
+    <li>Sign-up creates a record with status <code>registered</code> and a sequential <code>EMP-###</code> ID.</li>
+    <li>OTP email arrives; verifying changes status to <code>active</code>.</li>
+    <li>Wrong password shows a generic error; unverified login redirects to verify.</li>
+    <li>First sign-in redirects to <code>/complete-profile</code>.</li>
+    <li>After profile completion, the dashboard shows the correct fields and an Active badge.</li>
+    <li>Logout returns to login and the protected pages redirect.</li>
+    <li>Forgot password sends a link; the link opens reset; the new password works; the old link fails.</li>
+    <li>Leave: apply, see pending balance, cancel, and approve as a reviewer.</li>
+    <li>Attendance: check in with location and selfie, check out, see the history row.</li>
+    <li>Payroll: payslips, tax sheet, and annual totals render.</li>
+    <li>Expenses: a claim over a category limit shows a policy flag.</li>
+    <li>Performance: create a goal, update progress, submit an appraisal.</li>
+    <li>Learning: enroll, set progress to 100, view the certificate.</li>
+    <li>Engagement: send a recognition, submit an e-NPS answer, see the score.</li>
+    <li>Directory: search, select a person, expand the org chart.</li>
+    <li>Helpdesk: raise a ticket, see it in “My Tickets”, update it as a reviewer.</li>
+    <li><code>/api/health</code> returns <code>ok: true</code> and <code>resendConfigured: true</code>.</li>
+  </ul>
+
+  <h2>20.4 What to back up</h2>
+  <ul>
+    <li><b>MongoDB:</b> enable Atlas backups or schedule <code>mongodump</code>.</li>
+    <li><b>Environment variables:</b> store them in a password manager, not in the repository.</li>
+    <li><b>Resend DNS records:</b> document the SPF/DKIM values so a domain migration does not break email.</li>
+    <li><b>This guide and the README:</b> keep them updated when the architecture changes.</li>
+  </ul>
+
+  <h2>20.5 Final mental model</h2>
+  <div class="stack">
+    <div class="layer"><b>1. A page is a folder.</b><span><code>app/payroll/page.tsx</code> becomes <code>/payroll</code>.</span></div>
+    <div class="layer"><b>2. A server page guards and loads.</b><span><code>connection()</code> → <code>getSession()</code> → <code>getEmployeeById()</code> → profile check → load data.</span></div>
+    <div class="layer"><b>3. A client panel interacts.</b><span>State, forms, <code>fetch("/api/...")</code>, then refresh the data.</span></div>
+    <div class="layer"><b>4. A route validates and delegates.</b><span>Parse JSON, check the session, call a store, return JSON with a status code.</span></div>
+    <div class="layer"><b>5. A store enforces the rules.</b><span>Balances, overlaps, policy limits, tax slabs, ownership checks.</span></div>
+    <div class="layer"><b>6. Prisma persists.</b><span>The schema in <code>prisma/schema.prisma</code> defines the collections; the generated client types the queries.</span></div>
+  </div>
+
+  <div class="tip" style="margin-top:18px;"><b>You are not expected to memorise this.</b> Use the Contents page, jump to the section you need, and trace one request at a time. That is exactly how experienced developers navigate an unfamiliar codebase.</div>
+
+  <div class="footer-note">
+    HR Workspace — Complete Beginner's Guide · Version 1.0 · Prepared 7 December 2026<br />
+    Project: EMPLOYEE-FORM · Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Prisma 6 · MongoDB · Resend · Vercel<br />
+    This guide contains no real secrets or connection strings.
+  </div>
+</section>
+
+</div>
+</body>
+</html>
