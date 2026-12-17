@@ -1,4 +1,4 @@
-import type { LeaveRequest as PrismaLeaveRequest, Holiday as PrismaHoliday } from "@/lib/generated/prisma/client";
+import type { LeaveRequest as PrismaLeaveRequest, Holiday as PrismaHoliday } from "@prisma/client";
 import { connectToDatabase, prisma } from "./prisma";
 import { NotFoundError, InvalidInputError } from "./employee-store";
 import {

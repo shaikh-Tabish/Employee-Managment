@@ -4,12 +4,15 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Ensure Prisma query engine binaries from the custom generated client are
-  // traced into Vercel/serverless deployments (fixes "Query Engine not found").
-  // Use explicit route globs so nested API routes (e.g. /api/auth/login) are covered.
+  // Prisma Client is imported from @prisma/client (standard generated location).
+  // Next.js externalizes it automatically; keep these explicit so the query
+  // engine binary is always traced into Vercel/serverless deployments.
+  serverExternalPackages: ["@prisma/client"],
   outputFileTracingIncludes: {
-    "/*": ["./lib/generated/prisma/**/*"],
-    "/api/**/*": ["./lib/generated/prisma/**/*"],
+    "/*": [
+      "node_modules/@prisma/client/**/*",
+      "node_modules/.prisma/client/**/*",
+    ],
   },
   experimental: {
     // Avoid stale HMR hashes from the persistent Turbopack dev cache.

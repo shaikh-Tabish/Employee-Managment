@@ -350,7 +350,9 @@
 ├── app/                  Pages, layouts, and API routes (the Next.js app)
 ├── components/           Reusable React UI pieces (forms, panels, header)
 ├── lib/                  Business logic, validation, database stores, auth
-│   └── generated/prisma/ Auto-generated Prisma client (git-ignored)
+│   └── generated/prisma/ Legacy custom output (git-ignored, no longer used)
+├── node_modules/
+│   └── .prisma/client/   Generated Prisma client + engines (created at install/build)
 ├── Service/              External services (email via Resend)
 ├── prisma/
 │   └── schema.prisma     The database blueprint
@@ -1608,7 +1610,7 @@ npm install</code></pre>
 <pre><code>npm run db:generate
 npm run db:push</code></pre>
   <ul>
-    <li><code>db:generate</code> rebuilds the typed Prisma client in <code>lib/generated/prisma</code>.</li>
+    <li><code>db:generate</code> rebuilds the typed Prisma client in <code>node_modules/.prisma/client</code>, which is imported through <code>@prisma/client</code>.</li>
     <li><code>db:push</code> creates/updates the collections and indexes in MongoDB.</li>
   </ul>
   <p>If <code>db:push</code> cannot connect, check the password, the cluster host, and MongoDB Atlas → Network Access. For local development, adding your current IP (or <code>0.0.0.0/0</code> temporarily) is usually necessary.</p>
@@ -1693,7 +1695,7 @@ npm run db:push</code></pre>
     <li><code>npm run lint</code> passes with no errors.</li>
     <li><code>npm run build</code> passes locally (stop the dev server first).</li>
     <li><code>.env</code>, <code>.env.local</code>, and <code>.env.example</code> are not committed (the <code>.gitignore</code> rule <code>.env*</code> covers them).</li>
-    <li><code>lib/generated/prisma</code> is not committed; it is generated during install/build.</li>
+    <li><code>node_modules/.prisma/client</code> is not committed; it is generated during install/build by <code>prisma generate</code>.</li>
     <li>You have a MongoDB Atlas connection string and the database user's password.</li>
     <li>You have a Resend API key and a verified sender address.</li>
     <li>You generated a strong production <code>AUTH_SECRET</code>.</li>
@@ -1771,24 +1773,29 @@ git push origin main</code></pre>
   </ol>
 
   <h2>14.9 Why the Prisma engine fix works</h2>
-  <p>The Prisma client is generated to a custom folder, <code>lib/generated/prisma</code>. A serverless Linux runtime needs a Linux query engine, not the Windows DLL. Two settings solve it:</p>
+  <p>The app imports Prisma from <code>@prisma/client</code>, the standard generated location. A serverless Linux runtime needs the Linux query engine, not the Windows DLL. Three things make that reliable:</p>
 <pre><code>// prisma/schema.prisma
 generator client {
-  provider      = "prisma-client"
-  output        = "../lib/generated/prisma"
+  provider      = "prisma-client-js"
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 // next.config.ts
+serverExternalPackages: ["@prisma/client"],
 outputFileTracingIncludes: {
-  "/*": ["./lib/generated/prisma/**/*"],
+  "/*": [
+    "node_modules/@prisma/client/**/*",
+    "node_modules/.prisma/client/**/*",
+  ],
 }</code></pre>
   <ul>
     <li><code>binaryTargets</code> tells Prisma to download both the local engine and the Linux engine used by Vercel.</li>
-    <li><code>outputFileTracingIncludes</code> tells Next.js to copy the whole generated folder into the serverless bundle.</li>
-    <li><code>npm run build</code> starts with <code>prisma generate</code>, and <code>postinstall</code> does the same, so the engine exists in the deployment even though the folder is git-ignored.</li>
+    <li><code>serverExternalPackages</code> stops Next.js from bundling Prisma into the route handler. Prisma is loaded with native <code>require()</code> from <code>node_modules</code>, so it can find its own engine.</li>
+    <li><code>outputFileTracingIncludes</code> tells Next.js to copy the Prisma package and engine into the serverless bundle as a safety net.</li>
+    <li><code>npm run build</code> starts with <code>prisma generate</code>, and <code>postinstall</code> does the same, so the engine exists in the deployment even though <code>node_modules</code> is git-ignored.</li>
   </ul>
-  <div class="note"><b>If you ever see “Query Engine for runtime rhel-openssl-3.0.x could not be found” again:</b> confirm these two settings are still present, run <code>npx prisma generate</code>, commit the changes, and redeploy. Do not copy only the Windows DLL.</div>
+  <div class="warn"><b>Why the old custom folder failed:</b> importing from <code>lib/generated/prisma/client</code> made Next.js bundle that file into each API route. Prisma then read <code>import.meta.url</code> from the bundled route instead of from its own folder and looked for the Linux engine in the wrong place. The standard <code>@prisma/client</code> import avoids that entirely.</div>
+  <div class="note"><b>If you ever see “Query Engine for runtime rhel-openssl-3.0.x could not be found” again:</b> confirm code imports <code>PrismaClient</code> from <code>@prisma/client</code>, confirm the settings above, run <code>npx prisma generate</code>, commit, and redeploy. Do not copy only the Windows DLL.</div>
 
   <h2>14.10 Later deployments and rollback</h2>
   <ul>
@@ -1826,7 +1833,7 @@ npm run start   # listens on port 5000 by default</code></pre>
   <table>
     <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
     <tbody>
-      <tr><td>“Query Engine for runtime rhel-openssl-3.0.x could not be found”</td><td>The Linux engine or the generated folder is missing from the deployment.</td><td>Confirm <code>binaryTargets</code> and <code>outputFileTracingIncludes</code>, run <code>npx prisma generate</code>, commit, redeploy.</td></tr>
+      <tr><td>“Query Engine for runtime rhel-openssl-3.0.x could not be found”</td><td>Prisma was imported from a custom bundled folder, or the Linux engine is missing from the deployment.</td><td>Import from <code>@prisma/client</code>, confirm <code>binaryTargets</code>, <code>serverExternalPackages</code>, and <code>outputFileTracingIncludes</code>, run <code>npx prisma generate</code>, commit, redeploy.</td></tr>
       <tr><td><code>EPERM ... query_engine-windows.dll.node</code></td><td>The dev server has the DLL open while you build.</td><td>Stop the dev server, then <code>npm run build</code>.</td></tr>
       <tr><td>“Environment variable not found: DATABASE_URL”</td><td>Prisma CLI cannot see the variable.</td><td>Create <code>.env.local</code> with <code>DATABASE_URL</code>; <code>prisma.config.ts</code> imports <code>dotenv/config</code>. For <code>.env.local</code>, confirm the Prisma version loads it, or temporarily copy the value into <code>.env</code>.</td></tr>
       <tr><td>“Prisma Client did not initialize yet”</td><td>The generated client is stale or missing.</td><td>Run <code>npm run db:generate</code> and restart the dev server.</td></tr>

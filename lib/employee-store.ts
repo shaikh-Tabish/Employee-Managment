@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import {
   Prisma,
   type Employee as PrismaEmployee,
-} from "@/lib/generated/prisma/client";
+} from "@prisma/client";
 import {
   validateEmployeeInput,
   type Employee,

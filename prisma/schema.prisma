@@ -1,6 +1,8 @@
+// Use the standard Prisma Client generator and default output location
+// (node_modules/.prisma/client). Next.js automatically externalizes
+// @prisma/client on the server, so the query engine resolves correctly on Vercel.
 generator client {
-  provider      = "prisma-client"
-  output        = "../lib/generated/prisma"
+  provider      = "prisma-client-js"
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
