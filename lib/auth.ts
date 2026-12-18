@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { AuthConfigurationError } from "./config-error";
 
 export const SESSION_COOKIE = "employee_session";
 
@@ -25,7 +26,7 @@ function getSecret(): string {
   const secret = process.env.AUTH_SECRET?.trim();
   if (secret) return secret;
   if (process.env.NODE_ENV !== "production") return DEV_SECRET;
-  throw new Error("AUTH_SECRET is not configured in environment variables.");
+  throw new AuthConfigurationError("AUTH_SECRET");
 }
 
 function sign(data: string): string {

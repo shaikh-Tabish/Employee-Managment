@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { DatabaseConnectionError } from "./prisma";
+import { AuthConfigurationError } from "./config-error";
 import {
   ConflictError,
   EmailOtpError,
@@ -82,7 +83,8 @@ export function handleApiError(
 
   if (
     err instanceof DatabaseConnectionError ||
-    err instanceof EmailConfigurationError
+    err instanceof EmailConfigurationError ||
+    err instanceof AuthConfigurationError
   ) {
     return NextResponse.json({ error: err.message }, { status: 503 });
   }
@@ -132,11 +134,15 @@ export function handleApiError(
   }
 
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    console.error("[prisma-error]", err);
     return NextResponse.json(
       { error: fallbackMessage },
       { status: 500 }
     );
   }
 
+  // Log unexpected failures so Vercel Runtime Logs show the real cause
+  // instead of only the generic message returned to the browser.
+  console.error("[api-error]", err);
   return NextResponse.json({ error: fallbackMessage }, { status: 500 });
 }

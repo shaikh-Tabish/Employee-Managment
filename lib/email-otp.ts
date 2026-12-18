@@ -1,4 +1,5 @@
 import { createHmac, randomInt } from "node:crypto";
+import { AuthConfigurationError } from "./config-error";
 
 export const EMAIL_OTP_TTL_MS = 10 * 60 * 1000;
 export const EMAIL_OTP_MAX_ATTEMPTS = 5;
@@ -16,7 +17,7 @@ function getOtpSecret(): string {
   const secret = process.env.AUTH_SECRET?.trim();
   if (secret) return secret;
   if (process.env.NODE_ENV !== "production") return DEV_OTP_SECRET;
-  throw new Error("AUTH_SECRET is not configured in environment variables.");
+  throw new AuthConfigurationError("AUTH_SECRET");
 }
 
 /**
