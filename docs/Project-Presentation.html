@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Employee Management System — BRD to Deployment Presentation</title>
+<style>
+  :root {
+    --indigo: #4f46e5;
+    --indigo-dark: #3730a3;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --bg: #f8fafc;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0f172a; font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--ink); }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #deck { transform-origin: center center; transition: transform .15s ease; }
+  .slide {
+    width: 1280px; height: 720px; padding: 46px 58px; background: #fff;
+    display: none; flex-direction: column; position: relative; overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,.45);
+  }
+  .slide.active { display: flex; }
+  .slide::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, var(--indigo), #06b6d4); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo); }
+  h1 { font-size: 42px; line-height: 1.15; margin: 12px 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 30px; line-height: 1.2; margin: 8px 0 6px; letter-spacing: -.015em; }
+  h3 { font-size: 17px; margin: 0 0 6px; color: var(--ink); }
+  p { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 6px 0; }
+  .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 16px; }
+  .body { flex: 1; min-height: 0; }
+  .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; font-size: 12px; color: #94a3b8; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fff; }
+  .card.soft { background: var(--bg); }
+  .card.accent { border-color: #c7d2fe; background: #eef2ff; }
+  .card h3 { color: var(--indigo-dark); }
+  ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  li { margin-bottom: 5px; }
+  li b, strong { color: var(--ink); }
+  code { font-family: "Cascadia Code", Consolas, monospace; font-size: 13px; background: #f1f5f9; color: #1e293b; padding: 1px 5px; border-radius: 5px; }
+  pre { font-family: "Cascadia Code", Consolas, monospace; font-size: 12.5px; line-height: 1.5; background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 12px; overflow: hidden; margin: 8px 0; }
+  pre .k { color: #a5b4fc; } pre .s { color: #86efac; } pre .c { color: #94a3b8; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; background: #eef2ff; color: var(--indigo-dark); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 9px 11px; border-bottom: 2px solid #c7d2fe; }
+  td { padding: 8px 11px; border-bottom: 1px solid var(--line); color: #334155; vertical-align: top; line-height: 1.4; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e0e7ff; color: var(--indigo-dark); }
+  .pill.g { background: #d1fae5; color: #065f46; } .pill.a { background: #fef3c7; color: #92400e; } .pill.r { background: #ffe4e6; color: #9f1239; }
+  .big-num { font-size: 34px; font-weight: 800; color: var(--indigo); line-height: 1; }
+  .step { display: flex; gap: 12px; align-items: flex-start; }
+  .step .n { flex: 0 0 30px; height: 30px; border-radius: 9px; background: var(--indigo); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .arrow { color: var(--indigo); font-weight: 800; text-align: center; font-size: 20px; line-height: 1; }
+  .flowbox { border: 1.5px solid #c7d2fe; background: #eef2ff; border-radius: 12px; padding: 12px 14px; text-align: center; }
+  .flowbox b { display: block; font-size: 15px; color: var(--indigo-dark); }
+  .flowbox span { font-size: 12px; color: var(--muted); }
+  .title-slide { background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4f46e5 100%); color: #fff; justify-content: center; }
+  .title-slide::before { background: linear-gradient(90deg, #38bdf8, #a78bfa); }
+  .title-slide h1 { color: #fff; font-size: 54px; max-width: 980px; }
+  .title-slide p, .title-slide .eyebrow { color: #c7d2fe; }
+  .title-slide .footer { border-color: rgba(255,255,255,.2); color: #a5b4fc; }
+  .meta { display: flex; gap: 18px; margin-top: 26px; font-size: 15px; color: #e0e7ff; }
+  .meta span { border: 1px solid rgba(255,255,255,.25); padding: 7px 14px; border-radius: 999px; }
+  .callout { border-left: 4px solid var(--indigo); background: #eef2ff; padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 14px; color: #312e81; margin-top: 10px; }
+  .callout.g { border-color: var(--emerald); background: #ecfdf5; color: #065f46; }
+  .callout.r { border-color: var(--rose); background: #fff1f2; color: #9f1239; }
+  #controls { position: fixed; bottom: 18px; right: 22px; display: flex; gap: 8px; align-items: center; z-index: 10; }
+  #controls button { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 9px; padding: 7px 13px; font-size: 13px; cursor: pointer; }
+  #counter { color: #cbd5e1; font-size: 13px; margin-right: 4px; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; }
+    #stage { position: static; display: block; overflow: visible; }
+    #deck { transform: none !important; }
+    .slide { display: flex !important; page-break-after: always; break-after: page; box-shadow: none; margin: 0; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    #controls { display: none !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1 -->
+<section class="slide title-slide active">
+  <div class="eyebrow">Final Year / Project Presentation</div>
+  <h1>Employee Management System<br/>&amp; HR Workspace</h1>
+  <p>Complete walkthrough: Business Requirements → Code Architecture → Admin Console → Vercel Deployment</p>
+  <div class="meta">
+    <span>Next.js 16 · React 19 · TypeScript</span>
+    <span>Prisma 6 + MongoDB Atlas</span>
+    <span>Resend · Vercel</span>
+  </div>
+  <div style="flex:1"></div>
+  <div class="footer"><span>Presented by: Shaikh Tabish</span><span>December 2026</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="eyebrow">Agenda</div>
+  <h2>What I will cover today</h2>
+  <div class="body grid g2" style="margin-top:18px">
+    <div class="card"><h3>1. BRD &amp; Requirements</h3><ul><li>Problem statement, goals, scope</li><li>Functional &amp; non-functional requirements</li></ul></div>
+    <div class="card"><h3>2. Technology Stack</h3><ul><li>Every technology and its exact role</li><li>Architecture &amp; request flow</li></ul></div>
+    <div class="card"><h3>3. Code &amp; Data Design</h3><ul><li>Project structure, 21 Prisma models</li><li>Auth, OTP, JWT, sequential IDs</li><li>Pages, API routes, HR modules</li></ul></div>
+    <div class="card"><h3>4. Admin Console</h3><ul><li>Authorized admin-only controls</li><li>Edit designation, department, status</li></ul></div>
+    <div class="card"><h3>5. BRD → Deployment Steps</h3><ul><li>Local setup, env variables, build</li><li>MongoDB Atlas + Vercel deployment</li><li>Real production issues &amp; fixes</li></ul></div>
+    <div class="card"><h3>6. Verification &amp; Live Demo</h3><ul><li>Lint, build, API smoke tests</li><li>End-to-end user journey</li></ul></div>
+  </div>
+  <div class="footer"><span>Employee Management System</span><span>2 / 18</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="eyebrow">BRD · Business Requirements Document</div>
+  <h2>Problem Statement &amp; Project Goals</h2>
+  <div class="body grid g2" style="margin-top:14px">
+    <div class="card soft">
+      <h3>Problems in manual / fragmented HR</h3>
+      <ul>
+        <li>Employee records scattered in spreadsheets; no single source of truth</li>
+        <li>No self-service signup, verification, or secure login</li>
+        <li>Leave, attendance, payroll, and expenses tracked separately</li>
+        <li>No consistent employee ID numbering or audit trail</li>
+        <li>No role-based control over sensitive employee data</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Goals of this system</h3>
+      <ul>
+        <li>One secure web portal for employees and HR</li>
+        <li>Verified signup with email OTP + password login</li>
+        <li>Auto-incrementing <code>EMP-101</code> employee IDs that never reuse deleted IDs</li>
+        <li>Complete HR workspace: attendance, leave, payroll, expenses, performance, learning, engagement, directory, helpdesk</li>
+        <li>Dedicated <b>Admin Console</b> with full employee list and designation control</li>
+        <li>Cloud deployment with zero paid infrastructure</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">Scope: Web application (responsive), role-based access, real database, real transactional email, live cloud hosting. Out of scope: mobile native apps, SMS OTP, third-party payroll APIs.</div>
+  <div class="footer"><span>BRD → Requirements</span><span>3 / 18</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="eyebrow">BRD · Requirements</div>
+  <h2>Functional &amp; Non-Functional Requirements</h2>
+  <div class="body grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Functional (FR)</h3>
+      <ul>
+        <li><b>FR1</b> Signup: name, email, password, confirm password → status <code>registered</code></li>
+        <li><b>FR2</b> 6-digit email OTP verification → status <code>active</code>; resend &amp; attempt limits</li>
+        <li><b>FR3</b> Sign in / sign out; show JWT session token; forgot &amp; reset password</li>
+        <li><b>FR4</b> Complete profile: Mobile No, Age, Department before dashboard</li>
+        <li><b>FR5</b> Employee CRUD, search, sort, stats, CSV export, and sequential ID</li>
+        <li><b>FR6</b> 9 HR workspace modules with employee &amp; reviewer views</li>
+        <li><b>FR7</b> Admin page: view all employees, edit designation / department / status</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Non-Functional (NFR)</h3>
+      <ul>
+        <li><b>Security:</b> bcrypt password hashing, HS256 JWT in <code>httpOnly</code> cookie, HMAC OTP, hashed reset tokens, server-side admin checks</li>
+        <li><b>Data integrity:</b> atomic MongoDB counter for IDs; unique email &amp; employee ID</li>
+        <li><b>Performance:</b> server components + dynamic API routes; connection caching</li>
+        <li><b>Usability:</b> clean Tailwind UI, validation messages, responsive layout</li>
+        <li><b>Reliability:</b> health endpoint, clear 503 config errors, detailed server logs</li>
+        <li><b>Deployability:</b> environment-driven config, Vercel + Atlas free tiers</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>BRD → Requirements</span><span>4 / 18</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="eyebrow">Technology Stack</div>
+  <h2>Technologies Used &amp; Their Roles</h2>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:22%">Technology</th><th style="width:16%">Version</th><th>Role in this project</th></tr></thead>
+      <tbody>
+        <tr><td><b>Next.js (App Router)</b></td><td>16.4.6</td><td>Full-stack framework: server-rendered pages, <code>app/api/**</code> REST routes, middleware-style auth checks, caching, Vercel-native deployment</td></tr>
+        <tr><td><b>React</b></td><td>19.3.0</td><td>Interactive client UI components (forms, tables, panels) with hooks and real-time state updates</td></tr>
+        <tr><td><b>TypeScript</b></td><td>5.x</td><td>Type-safe models, API payloads, and compile-time checks across pages, routes, and stores</td></tr>
+        <tr><td><b>Tailwind CSS</b></td><td>4.3.3</td><td>Utility-first styling for cards, tables, badges, forms, and responsive layouts</td></tr>
+        <tr><td><b>Prisma ORM</b></td><td>6.19.3</td><td>Typed schema (21 models), generated client, safe queries, <code>db push</code>, and raw MongoDB counter command</td></tr>
+        <tr><td><b>MongoDB Atlas</b></td><td>Cloud</td><td>Schema-flexible cloud database <code>employeedata</code> storing employees, counters, and all HR records</td></tr>
+        <tr><td><b>Resend</b></td><td>6.41.0</td><td>Transactional email: OTP verification codes, password reset links, welcome emails</td></tr>
+        <tr><td><b>bcryptjs</b></td><td>3.0.3</td><td>Slow salted hashing of user passwords before storing in DB</td></tr>
+        <tr><td><b>Node.js crypto</b></td><td>Built-in</td><td>HS256 JWT signing, HMAC-SHA256 OTP hashing, SHA-256 reset token hashing, secure randomness</td></tr>
+        <tr><td><b>Vercel + GitHub</b></td><td>Cloud / Git</td><td>Continuous deployment from <code>main</code>, managed env vars, serverless Node functions, production HTTPS</td></tr>
+        <tr><td><b>ESLint</b></td><td>9.x</td><td>Static code quality checks before every build</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>Technology Stack</span><span>5 / 18</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="eyebrow">System Design</div>
+  <h2>Architecture &amp; Request Flow</h2>
+  <div class="body" style="margin-top:10px">
+    <div class="grid g4" style="align-items:center">
+      <div class="flowbox"><b>Browser / User</b><span>React UI + httpOnly session cookie</span></div>
+      <div class="arrow">→</div>
+      <div class="flowbox"><b>Next.js on Vercel</b><span>Server Pages + 35 API Routes</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card accent"><h3>Layer 1 · Presentation</h3><ul><li><code>app/**/page.tsx</code> server pages</li><li><code>components/*.tsx</code> client panels</li><li><code>WorkspaceHeader</code> shared navigation</li></ul></div>
+      <div class="card accent"><h3>Layer 2 · Business Logic</h3><ul><li><code>app/api/**/route.ts</code> validation &amp; HTTP</li><li><code>lib/auth.ts</code>, <code>lib/admin.ts</code></li><li><code>lib/*-store.ts</code> domain rules</li><li><code>lib/api-response.ts</code> error mapping</li></ul></div>
+      <div class="card accent"><h3>Layer 3 · Data &amp; Services</h3><ul><li><code>lib/prisma.ts</code> cached Prisma client</li><li>MongoDB Atlas <code>employeedata</code></li><li><code>Service/emailService.ts</code> → Resend</li></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card soft"><h3>Read / protected page flow</h3>
+        <p><code>connection()</code> → <code>getSession()</code> → <code>getEmployeeById()</code> → profile completeness check → render data from store</p>
+      </div>
+      <div class="card soft"><h3>Write / API flow</h3>
+        <p><code>parseJsonBody()</code> → auth + role check → validate input → Prisma write → <code>handleApiError()</code> maps domain errors to 400 / 401 / 403 / 409 / 503</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Architecture</span><span>6 / 18</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="eyebrow">Codebase Tour</div>
+  <h2>Project Structure</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <pre><span class="c">// Application &amp; UI</span>
+app/
+  page.tsx                <span class="c">landing</span>
+  login/ signup/          <span class="c">auth pages</span>
+  verify-otp/             <span class="c">email OTP</span>
+  forgot-password/
+  reset-password/
+  complete-profile/       <span class="c">mobile, age, dept</span>
+  dashboard/              <span class="c">protected profile</span>
+  attendance/ leaves/     <span class="c">HR modules</span>
+  payroll/ expenses/
+  performance/ learning/
+  engagement/ directory/
+  helpdesk/
+  admin/                  <span class="c">admin console</span>
+  api/                    <span class="c">35 route.ts files</span>
+  health/route.ts</pre>
+    <pre><span class="c">// Shared logic &amp; config</span>
+components/
+  WorkspaceHeader.tsx
+  LoginForm.tsx  SignupForm.tsx
+  AdminPanel.tsx + 10 panels
+lib/
+  prisma.ts      <span class="c">DB connection</span>
+  auth.ts        <span class="c">JWT + cookies</span>
+  admin.ts       <span class="c">ADMIN_EMAILS</span>
+  employee-store.ts
+  admin-store.ts
+  api-response.ts
+  leave.ts attendance.ts ...
+Service/
+  emailService.ts <span class="c">Resend</span>
+prisma/schema.prisma
+docs/ <span class="c">Beginner guide + slides</span></pre>
+  </div>
+  <div class="callout">Convention: pages fetch initial server-side data; client components call REST APIs with <code>fetch()</code> and update local state immediately after a successful response.</div>
+  <div class="footer"><span>Codebase</span><span>7 / 18</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="eyebrow">Database Design</div>
+  <h2>MongoDB Schema — 21 Prisma Models</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Core models</h3>
+      <table>
+        <thead><tr><th>Model</th><th>Key fields / purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>Employee</code></td><td><code>employeeId</code> (unique), <code>email</code> (unique), <code>name</code>, <code>age</code>, <code>phone</code>, <code>department</code>, <code>jobTitle</code>, <code>managerEmployeeId</code>, <code>status</code>, <code>passwordHash</code>, OTP &amp; reset fields</td></tr>
+          <tr><td><code>Counter</code></td><td><code>_id: "employeeId"</code>, <code>seq</code> — atomic sequential ID generator</td></tr>
+          <tr><td><code>LeaveRequest</code></td><td>type, dates, days, reason, status, reviewer note</td></tr>
+          <tr><td><code>AttendanceRecord</code></td><td>check-in/out, geo coordinates, work mode, hours</td></tr>
+          <tr><td><code>Payslip</code>, <code>TaxComputation</code></td><td>salary breakup, deductions, tax slabs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>HR module collections</h3>
+      <ul>
+        <li><b>Attendance:</b> <code>Holiday</code>, <code>Shift</code>, <code>ShiftSchedule</code>, <code>AttendanceRegularization</code></li>
+        <li><b>Leave:</b> <code>LeaveRequest</code> (CASUAL 12, SICK 10, EARNED 15, COMP_OFF 12, WFH 24; weekends excluded; overlap blocked)</li>
+        <li><b>Performance:</b> <code>Goal</code>, <code>Feedback</code>, <code>Appraisal</code></li>
+        <li><b>Learning:</b> <code>Course</code>, <code>CourseEnrollment</code></li>
+        <li><b>Engagement:</b> <code>Recognition</code>, <code>Survey</code>, <code>SurveyResponse</code></li>
+        <li><b>Expenses:</b> <code>TravelRequest</code>, <code>ReimbursementClaim</code></li>
+        <li><b>Helpdesk:</b> <code>Ticket</code></li>
+      </ul>
+      <div class="callout g">MongoDB document model lets each HR module evolve independently while sharing <code>Employee.employeeId</code> as the stable business key.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Database</span><span>8 / 18</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="eyebrow">Security &amp; Authentication</div>
+  <h2>Signup → OTP → Login → Session</h2>
+  <div class="body" style="margin-top:10px">
+    <div class="grid g4" style="align-items:stretch">
+      <div class="card"><span class="pill">1 · Signup</span><h3 style="margin-top:8px">Registered</h3><ul><li>Name, email, password, confirm password</li><li>bcrypt hash stored; status = <code>registered</code></li><li>6-digit OTP generated &amp; emailed via Resend</li></ul></div>
+      <div class="card"><span class="pill a">2 · Verify OTP</span><h3 style="margin-top:8px">Active</h3><ul><li>Only HMAC-SHA256 hash stored</li><li>10-min expiry, max 5 attempts, 60s resend cooldown</li><li>Status changes to <code>active</code></li></ul></div>
+      <div class="card"><span class="pill g">3 · Sign in</span><h3 style="margin-top:8px">JWT Cookie</h3><ul><li>bcrypt.compare password</li><li>HS256 JWT (sub, iat, exp) in <code>httpOnly</code> cookie <code>employee_session</code>, 7-day TTL</li><li><code>AUTH_SECRET</code> required in production</li></ul></div>
+      <div class="card"><span class="pill">4 · Reset / Admin</span><h3 style="margin-top:8px">Protected</h3><ul><li>Forgot password: SHA-256 single-use token, 1-hour expiry, generic responses</li><li>Admin access: strict <code>ADMIN_EMAILS</code> check on every page &amp; API</li></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <pre><span class="c">// lib/auth.ts — session token</span>
+<span class="k">export function</span> createSessionToken(id) {
+  header = { alg: <span class="s">"HS256"</span>, typ: <span class="s">"JWT"</span> }
+  payload = { sub: id, iat, exp: iat + 7d }
+  <span class="k">return</span> `${b64(header)}.${b64(payload)}.${hmac(unsigned)}`
+}</pre>
+      <pre><span class="c">// lib/api-response.ts — consistent errors</span>
+BadRequestError / InvalidInputError → <span class="s">400</span>
+NotFoundError                      → <span class="s">404</span>
+ConflictError / LeaveConflictError → <span class="s">409</span>
+Database / Auth / Email config     → <span class="s">503</span>
+Unexpected → console.error(<span class="s">"[api-error]"</span>) + <span class="s">500</span></pre>
+    </div>
+  </div>
+  <div class="footer"><span>Authentication</span><span>9 / 18</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="eyebrow">Core Business Logic</div>
+  <h2>Sequential Employee IDs &amp; Employee CRUD</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Why an atomic counter?</h3>
+      <ul>
+        <li>Requirement: IDs start at <code>EMP-101</code>, increment by 1, <b>never reuse</b> deleted IDs, keep gaps</li>
+        <li><code>nextEmployeeId()</code> scans existing <code>EMP-*</code> IDs to find the highest, then runs an atomic MongoDB <code>findAndModify</code> on the <code>counters</code> collection with <code>$max</code> + <code>$add: 1</code></li>
+        <li>Concurrent signups cannot receive the same ID</li>
+        <li>Deleting <code>EMP-119</code> leaves the counter at 119; next employee receives <code>EMP-120</code></li>
+      </ul>
+      <pre><span class="k">await</span> prisma.$runCommandRaw({
+  findAndModify: <span class="s">"counters"</span>, query: { _id: <span class="s">"employeeId"</span> },
+  update: [{ $set: { seq: { $add: [
+    { $max: [{ $ifNull: [<span class="s">"$seq"</span>, 0] }, highest] }, 1 ] } } }],
+  upsert: <span class="k">true</span>, new: <span class="k">true</span>
+})</pre>
+    </div>
+    <div class="card">
+      <h3>Employee API surface</h3>
+      <table>
+        <thead><tr><th>Route</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /api/employees</code></td><td>List with search, sort, pagination</td></tr>
+          <tr><td><code>POST /api/employees</code></td><td>Signup: validate, next ID, create, issue OTP</td></tr>
+          <tr><td><code>GET/PATCH/DELETE /api/employees/[id]</code></td><td>Read, edit, remove by Mongo ID or <code>EMP-*</code></td></tr>
+          <tr><td><code>GET /api/employees/stats</code></td><td>Dashboard counts &amp; distributions</td></tr>
+          <tr><td><code>GET /api/employees/export</code></td><td>CSV download</td></tr>
+          <tr><td><code>POST /api/employee-details</code></td><td>Complete Mobile No, Age, Department</td></tr>
+          <tr><td><code>GET /api/auth/session</code></td><td>Session token &amp; current employee</td></tr>
+        </tbody>
+      </table>
+      <div class="callout g">Unverified accounts get <code>403 requiresVerification</code> on login and are redirected to <code>/verify-otp</code>; incomplete profiles go to <code>/complete-profile</code>.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Employee Logic</span><span>10 / 18</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="eyebrow">User Interface</div>
+  <h2>Pages &amp; Reusable Components</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Auth &amp; onboarding pages</h3>
+      <ul>
+        <li><code>/</code> landing with Sign In / Sign Up</li>
+        <li><code>/login</code> → <code>LoginForm</code>: calls <code>/api/auth/login</code>, shows JWT session token, routes admin → <code>/admin</code>, employee → <code>/dashboard</code></li>
+        <li><code>/signup</code> → <code>SignupForm</code>: 4 fields, field-level validation</li>
+        <li><code>/verify-otp</code>, <code>/resend-otp</code>, <code>/forgot-password</code>, <code>/reset-password</code></li>
+        <li><code>/complete-profile</code> → <code>EmployeeDetailsForm</code></li>
+      </ul>
+      <h3 style="margin-top:12px">Shared shell</h3>
+      <ul><li><code>WorkspaceHeader</code>: 11 navigation tabs + <code>LogoutButton</code></li><li><code>SessionTokenCard</code>: displays JWT on dashboard</li></ul>
+    </div>
+    <div class="card">
+      <h3>Protected workspace pages</h3>
+      <table>
+        <thead><tr><th>Page</th><th>Client panel</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>/dashboard</code></td><td><code>SessionTokenCard</code></td><td>Profile, JWT, stats</td></tr>
+          <tr><td><code>/attendance</code></td><td><code>AttendancePanel</code></td><td>Geo check-in/out, shifts</td></tr>
+          <tr><td><code>/leaves</code></td><td><code>LeaveManagement</code></td><td>Apply &amp; review leaves</td></tr>
+          <tr><td><code>/payroll</code></td><td><code>PayrollPanel</code></td><td>Payslips &amp; tax</td></tr>
+          <tr><td><code>/expenses</code></td><td><code>ExpensesPanel</code></td><td>Travel &amp; claims</td></tr>
+          <tr><td><code>/performance</code></td><td><code>PerformancePanel</code></td><td>OKRs, feedback, appraisals</td></tr>
+          <tr><td><code>/learning</code></td><td><code>LearningPanel</code></td><td>Courses &amp; enrollment</td></tr>
+          <tr><td><code>/engagement</code></td><td><code>EngagementPanel</code></td><td>Recognitions &amp; surveys</td></tr>
+          <tr><td><code>/directory</code></td><td><code>DirectoryPanel</code></td><td>Search + interactive org chart</td></tr>
+          <tr><td><code>/helpdesk</code></td><td><code>HelpdeskPanel</code></td><td>Support tickets</td></tr>
+          <tr><td><code>/admin</code></td><td><code>AdminPanel</code></td><td>All employees + edits</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>UI Layer</span><span>11 / 18</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="eyebrow">HR Workspace Modules</div>
+  <h2>Nine Integrated Modules</h2>
+  <div class="body grid g3" style="margin-top:12px">
+    <div class="card soft"><h3>Attendance</h3><ul><li>GPS check-in/out with office radius (<code>NEXT_PUBLIC_OFFICE_LAT/LNG/RADIUS_M</code>)</li><li>Holidays, shifts, schedules, regularizations</li><li>Admin review queue</li></ul></div>
+    <div class="card soft"><h3>Leave</h3><ul><li>5 leave types with yearly allowances</li><li>Weekends excluded, overlapping requests blocked</li><li>Reviewer approve/reject with notes</li></ul></div>
+    <div class="card soft"><h3>Payroll</h3><ul><li>Payslip generation &amp; salary components</li><li>Tax computation views</li></ul></div>
+    <div class="card soft"><h3>Expenses</h3><ul><li>Travel requests &amp; reimbursement claims</li><li>Submission and tracking</li></ul></div>
+    <div class="card soft"><h3>Performance</h3><ul><li>OKRs / KPIs with progress updates</li><li>Peer feedback &amp; appraisals</li></ul></div>
+    <div class="card soft"><h3>Learning</h3><ul><li>Course catalog &amp; enrollments</li><li>Progress tracking</li></ul></div>
+    <div class="card soft"><h3>Engagement</h3><ul><li>Recognitions / awards</li><li>Surveys &amp; responses</li></ul></div>
+    <div class="card soft"><h3>Directory</h3><ul><li>Searchable company directory</li><li>Interactive org chart by <code>managerEmployeeId</code></li></ul></div>
+    <div class="card soft"><h3>Helpdesk</h3><ul><li>Ticket creation &amp; status updates</li><li>Admin manage/view all tickets</li></ul></div>
+  </div>
+  <div class="callout">Reviewer rule: most HR review endpoints check <code>ADMIN_EMAILS</code> (demo fallback allows everyone when unset). The dedicated Admin Console uses <b>strict</b> checks with no fallback.</div>
+  <div class="footer"><span>HR Modules</span><span>12 / 18</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="eyebrow">New Feature · Admin Console</div>
+  <h2>Authorized Admin Page (<code>/admin</code>)</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card accent">
+      <h3>What the admin can do</h3>
+      <ul>
+        <li>See the <b>complete employee list</b> (all 9+ records) with search, department filter, status filter, and summary counts</li>
+        <li>Change each employee’s <b>Designation</b> (<code>jobTitle</code>), <b>Department</b>, and <b>Status</b> (<code>active</code> / <code>registered</code>) and Save</li>
+        <li>Refresh live data; see clear success/error banners</li>
+        <li>On sign-in, admins are routed directly to <code>/admin</code>; “Admin” tab is in the header</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How authorization is enforced</h3>
+      <pre><span class="c">// lib/admin.ts</span>
+getAdminEmails() → split(",") of ADMIN_EMAILS
+isAdminEmail(email) → strict membership check
+<span class="c">// app/api/admin/employees/route.ts</span>
+GET / PATCH:
+  getSession()     → 401 if not signed in
+  isAdminConfigured() → 503 if ADMIN_EMAILS unset
+  isAdminEmail()   → 403 if not admin
+  PATCH → updateAdminEmployee(id, update)</pre>
+      <ul>
+        <li>Server-side check on both the page and API — hiding a button is never the only protection</li>
+        <li>Self-lockout guard: admin cannot deactivate their own account</li>
+        <li><code>ADMIN_EMAILS=shktabish822@gmail.com</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Admin Console</span><span>13 / 18</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="eyebrow">Code Walkthrough</div>
+  <h2>How the Key Files Work Together</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>1 · Database connection — <code>lib/prisma.ts</code></h3>
+      <ul><li>Standard <code>import { PrismaClient } from "@prisma/client"</code></li><li>Single cached client; throws typed <code>DatabaseConnectionError</code> if <code>DATABASE_URL</code> missing</li><li><code>rhel-openssl-3.0.x</code> engine binary included for Vercel Linux</li></ul>
+      <h3 style="margin-top:10px">2 · Protected page pattern</h3>
+      <pre><span class="k">await</span> connection();
+<span class="k">const</span> session = <span class="k">await</span> getSession();
+<span class="k">if</span> (!session) redirect(<span class="s">"/login"</span>);
+<span class="k">const</span> employee = <span class="k">await</span> getEmployeeById(session.employeeId);
+<span class="k">if</span> (!isEmployeeProfileComplete(employee))
+  redirect(<span class="s">"/complete-profile"</span>);</pre>
+    </div>
+    <div class="card">
+      <h3>3 · Health &amp; diagnostics — <code>/api/health</code></h3>
+      <ul><li>Pings MongoDB, reports DB name &amp; readyState</li><li>Shows non-secret <code>databaseConfig</code> (host, user, passwordSet, fingerprint)</li><li>Shows <code>adminEmails</code> and <code>resendConfigured</code></li><li>Used to verify Vercel env vars without exposing secrets</li></ul>
+      <h3 style="margin-top:10px">4 · Next.js production config — <code>next.config.ts</code></h3>
+      <pre>serverExternalPackages: [<span class="s">"@prisma/client"</span>],
+outputFileTracingIncludes: {
+  <span class="s">"/api/**/*"</span>: [
+    <span class="s">"node_modules/@prisma/client/**/*"</span>,
+    <span class="s">"node_modules/.prisma/client/**/*"</span>
+  ]
+}</pre>
+    </div>
+  </div>
+  <div class="footer"><span>Code Walkthrough</span><span>14 / 18</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="eyebrow">Execution Timeline</div>
+  <h2>Step-by-Step: From BRD to Deployment</h2>
+  <div class="body" style="margin-top:10px">
+    <div class="grid g2">
+      <div class="card step"><div class="n">1</div><div><h3>Requirements &amp; stack decision</h3><p>Mapped BRD into auth, employee CRUD, HR modules, admin rules; chose Next.js + TypeScript + Prisma + MongoDB + Resend + Vercel (free tiers).</p></div></div>
+      <div class="card step"><div class="n">2</div><div><h3>Initialize project &amp; schema</h3><p><code>create-next-app</code>, Tailwind, Prisma 6.19.3; wrote 21 models; <code>npx prisma db push</code> to Atlas database <code>employeedata</code>.</p></div></div>
+      <div class="card step"><div class="n">3</div><div><h3>Auth, OTP &amp; profile</h3><p>Built signup, HMAC email OTP, bcrypt, HS256 JWT cookie, verification/reset emails via Resend, and post-login profile completion.</p></div></div>
+      <div class="card step"><div class="n">4</div><div><h3>Employee CRUD &amp; ID counter</h3><p>Atomic <code>findAndModify</code> counter from <code>EMP-101</code>, validation, search/sort, stats, CSV export, welcome email.</p></div></div>
+      <div class="card step"><div class="n">5</div><div><h3>9 HR workspace modules</h3><p>Built stores, API routes, pages, and interactive client panels with reviewer approvals and geo attendance.</p></div></div>
+      <div class="card step"><div class="n">6</div><div><h3>Admin console</h3><p>Strict <code>ADMIN_EMAILS</code> authorization, full employee table, designation/department/status editing, admin login redirect.</p></div></div>
+      <div class="card step"><div class="n">7</div><div><h3>QA &amp; documentation</h3><p><code>npm run lint</code>, <code>npm run build</code>, API smoke tests (401/403/200/PATCH), beginner guide PDF &amp; this presentation.</p></div></div>
+      <div class="card step"><div class="n">8</div><div><h3>GitHub → Vercel production</h3><p>Pushed to <code>main</code>, connected Vercel, configured all env vars for Production, redeployed, verified <code>/api/health</code> and live login.</p></div></div>
+    </div>
+  </div>
+  <div class="footer"><span>BRD → Deployment</span><span>15 / 18</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="eyebrow">Setup &amp; Configuration</div>
+  <h2>Local Development &amp; Environment Variables</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Commands</h3>
+      <pre><span class="c">1. Install &amp; generate client</span>
+npm install
+npm run db:generate
+
+<span class="c">2. Push schema to MongoDB Atlas</span>
+npx prisma db push
+
+<span class="c">3. Run locally (port 5000)</span>
+npm run dev
+
+<span class="c">4. Quality checks</span>
+npm run lint
+npm run build   <span class="c">= prisma generate &amp;&amp; next build</span></pre>
+      <ul><li><code>.env.local</code> / <code>.env</code> are gitignored — secrets never enter GitHub</li><li>Vercel requires its own copy of these variables</li></ul>
+    </div>
+    <div class="card">
+      <h3>Environment variables &amp; roles</h3>
+      <table>
+        <thead><tr><th>Variable</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>DATABASE_URL</code></td><td>MongoDB connection incl. <code>/employeedata</code></td></tr>
+          <tr><td><code>AUTH_SECRET</code></td><td>Signs JWTs &amp; HMAC OTPs (required in production)</td></tr>
+          <tr><td><code>RESEND_API_KEY</code></td><td>Sends OTP, reset &amp; welcome emails</td></tr>
+          <tr><td><code>RESEND_FROM_EMAIL</code></td><td>Verified sender identity</td></tr>
+          <tr><td><code>APP_URL</code></td><td>Base URL for reset links</td></tr>
+          <tr><td><code>ADMIN_EMAILS</code></td><td>Comma-separated admin / reviewer emails</td></tr>
+          <tr><td><code>NEXT_PUBLIC_OFFICE_*</code></td><td>Office geo coordinates &amp; radius for attendance</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Setup</span><span>16 / 18</span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <div class="eyebrow">Production Deployment</div>
+  <h2>Vercel Deployment &amp; Real Issues Solved</h2>
+  <div class="body">
+    <table style="font-size:13px">
+      <thead><tr><th style="width:28%">Issue encountered</th><th style="width:36%">Root cause</th><th>Fix applied</th></tr></thead>
+      <tbody>
+        <tr><td>Prisma <code>rhel-openssl-3.0.x</code> Query Engine missing</td><td>Custom generated client output was bundled by Next.js, breaking Linux native engine path</td><td>Standard <code>@prisma/client</code> import, <code>binaryTargets = ["native","rhel-openssl-3.0.x"]</code>, <code>serverExternalPackages</code>, file tracing</td></tr>
+        <tr><td><code>"Failed to sign in."</code> generic error</td><td>Exceptions swallowed behind generic fallback</td><td><code>AuthConfigurationError</code> → 503, detailed <code>[api-error]</code> / <code>[prisma-error]</code> logs</td></tr>
+        <tr><td><code>SCRAM failure: bad auth</code></td><td>Wrong DB credentials / unencoded special characters in Vercel <code>DATABASE_URL</code></td><td>Correct Atlas credentials, URL-encode password, add <code>/employeedata</code>, Production scope + redeploy</td></tr>
+        <tr><td>DNS SRV <code>no record found</code></td><td>Typo in cluster host (<code>0gwtl9f</code> vs <code>0gwt19f</code>)</td><td>Corrected host; added <code>databaseConfig.fingerprint</code> in <code>/api/health</code></td></tr>
+        <tr><td>Admin access not recognized</td><td><code>ADMIN_EMAILS</code> missing on active Vercel deployment</td><td>Set for Production, redeploy, expose <code>adminEmails</code> in health; admins redirect to <code>/admin</code></td></tr>
+      </tbody>
+    </table>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card soft"><h3>Atlas checklist</h3><ul><li>Network Access allows Vercel (<code>0.0.0.0/0</code>)</li><li>DB user has read/write</li><li>Connection string starts <code>mongodb+srv://</code></li></ul></div>
+      <div class="card soft"><h3>Vercel checklist</h3><ul><li>All env vars checked for <b>Production</b></li><li>Redeploy after every env change</li><li>Deploy from <code>main</code></li></ul></div>
+      <div class="card soft"><h3>Verify</h3><ul><li><code>/api/health</code> → <code>ok: true</code></li><li>Matching DB <code>fingerprint</code></li><li><code>adminEmails</code> contains admin email</li></ul></div>
+    </div>
+  </div>
+  <div class="footer"><span>Deployment</span><span>17 / 18</span></div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <div class="eyebrow">Verification &amp; Demo</div>
+  <h2>Testing, Live Walkthrough &amp; Summary</h2>
+  <div class="body grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Verification performed</h3>
+      <ul>
+        <li><span class="pill g">PASS</span> <code>npm run lint</code> — 0 errors</li>
+        <li><span class="pill g">PASS</span> <code>npm run build</code> — all 11 pages + 35 API routes compiled</li>
+        <li><span class="pill g">PASS</span> Admin API smoke tests: <code>401</code> unauthenticated, <code>403</code> non-admin, <code>200</code> with 9 employees for admin</li>
+        <li><span class="pill g">PASS</span> <code>PATCH</code> designation/department + revert returned <code>200</code></li>
+        <li><span class="pill g">PASS</span> <code>/api/health</code> DB ping &amp; diagnostics</li>
+      </ul>
+      <h3 style="margin-top:12px">Live demo flow</h3>
+      <ul>
+        <li>Sign up → receive OTP → verify → complete profile</li>
+        <li>Sign in as employee → browse HR modules</li>
+        <li>Sign in as <code>shktabish822@gmail.com</code> → land on <code>/admin</code> → edit a designation → Save</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li><b>End-to-end real app:</b> real auth, real database, real emails, real cloud hosting</li>
+        <li><b>Security by design:</b> hashed passwords, signed httpOnly sessions, hashed OTP/reset tokens, strict server-side admin authorization</li>
+        <li><b>Data integrity:</b> atomic sequential IDs without reuse</li>
+        <li><b>Modular architecture:</b> 21 Prisma models, 9 HR modules, 35 REST routes, reusable React panels</li>
+        <li><b>Production hardened:</b> diagnostics, traced Prisma engine, env-driven config, free-tier deployment</li>
+      </ul>
+      <div class="callout" style="margin-top:16px"><b>Thank you!</b> Questions &amp; live demo welcome.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Summary &amp; Q&amp;A</span><span>18 / 18</span></div>
+</section>
+
+</div></div>
+
+<div id="controls">
+  <span id="counter">1 / 18</span>
+  <button id="prev" type="button">← Prev</button>
+  <button id="next" type="button">Next →</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let index = 0;
+  const deck = document.getElementById('deck');
+  const counter = document.getElementById('counter');
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${scale})`;
+  }
+  function show(i) {
+    index = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === index));
+    counter.textContent = `${index + 1} / ${slides.length}`;
+  }
+  document.getElementById('prev').onclick = () => show(index - 1);
+  document.getElementById('next').onclick = () => show(index + 1);
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(index + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(index - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  window.addEventListener('resize', fit);
+  fit(); show(0);
+</script>
+</body>
+</html>
