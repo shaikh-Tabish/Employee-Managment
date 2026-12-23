@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/engagement", label: "Engagement" },
   { href: "/directory", label: "Directory" },
   { href: "/helpdesk", label: "Helpdesk" },
+  { href: "/admin", label: "Admin" },
 ];
 
 export default function WorkspaceHeader({
