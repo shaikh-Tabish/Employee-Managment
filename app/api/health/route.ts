@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse, connection } from "next/server";
 import { connectToDatabase } from "@/lib/prisma";
+import { getAdminEmails } from "@/lib/admin";
 
 /**
  * Reports non-secret details of the DATABASE_URL actually loaded by this
@@ -48,6 +49,7 @@ export async function GET() {
       database: databaseConfig.database ?? "employeedata",
       readyState: 1,
       resendConfigured,
+      adminEmails: getAdminEmails(),
       databaseConfig,
       timestamp: new Date().toISOString(),
     });
@@ -59,6 +61,7 @@ export async function GET() {
         ok: false,
         error: message,
         resendConfigured,
+        adminEmails: getAdminEmails(),
         databaseConfig,
         timestamp: new Date().toISOString(),
       },

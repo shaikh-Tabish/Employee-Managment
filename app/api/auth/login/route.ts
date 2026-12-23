@@ -10,6 +10,7 @@ import {
   sessionCookieOptions,
 } from "@/lib/auth";
 import { findEmployeeForLogin } from "@/lib/employee-store";
+import { isAdminEmail } from "@/lib/admin";
 
 export async function POST(request: NextRequest) {
   try {
@@ -46,7 +47,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const response = NextResponse.json({ employee });
+    const response = NextResponse.json({
+      employee,
+      isAdmin: isAdminEmail(employee.email),
+    });
     response.cookies.set(
       SESSION_COOKIE,
       createSessionToken(employee.id),

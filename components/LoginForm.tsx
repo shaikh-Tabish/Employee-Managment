@@ -34,6 +34,7 @@ export default function LoginForm() {
         employee?: Employee;
         requiresVerification?: boolean;
         email?: string;
+        isAdmin?: boolean;
       };
 
       if (response.status === 403 && payload.requiresVerification) {
@@ -49,11 +50,17 @@ export default function LoginForm() {
         return;
       }
 
-      // New and incomplete accounts finish their profile before the dashboard.
+      // New and incomplete accounts finish their profile before the workspace.
+      // Admins land directly on the admin console.
+      const profileComplete =
+        payload.employee !== undefined &&
+        isEmployeeProfileComplete(payload.employee);
       router.replace(
-        payload.employee && isEmployeeProfileComplete(payload.employee)
-          ? "/dashboard"
-          : "/complete-profile"
+        !profileComplete
+          ? "/complete-profile"
+          : payload.isAdmin
+            ? "/admin"
+            : "/dashboard"
       );
       router.refresh();
     } catch {

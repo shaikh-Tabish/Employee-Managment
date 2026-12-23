@@ -3,20 +3,23 @@
  * Unlike the HR reviewer helpers (which fall back to allowing everyone in demo
  * mode), admin access requires ADMIN_EMAILS to be explicitly configured.
  */
+export function getAdminEmails(): string[] {
+  return Array.from(
+    new Set(
+      (process.env.ADMIN_EMAILS ?? "")
+        .split(",")
+        .map((value) => value.trim().toLowerCase())
+        .filter(Boolean)
+    )
+  );
+}
+
 export function isAdminConfigured(): boolean {
-  return Boolean(process.env.ADMIN_EMAILS?.trim());
+  return getAdminEmails().length > 0;
 }
 
 export function isAdminEmail(email: string | null | undefined): boolean {
-  const raw = process.env.ADMIN_EMAILS?.trim();
-  if (!raw) return false;
-
-  const allowed = new Set(
-    raw
-      .split(",")
-      .map((value) => value.trim().toLowerCase())
-      .filter(Boolean)
-  );
-
-  return Boolean(email && allowed.has(email.trim().toLowerCase()));
+  const allowed = getAdminEmails();
+  if (allowed.length === 0) return false;
+  return Boolean(email && allowed.includes(email.trim().toLowerCase()));
 }
